@@ -1,6 +1,6 @@
-/* Service worker: app shell in cache, funzionamento offline completo.
-   Cambia CACHE a ogni aggiornamento dei dati delle linee guida. */
-const CACHE = 'intervallo-v1.2.0';
+/* Service worker: app shell cache for offline use.
+   Update CACHE whenever the guideline data changes. */
+const CACHE = 'intervalra-english-v1.2.0';
 const SHELL = ['./', './index.html', './app.css', './app.js', './rules.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {

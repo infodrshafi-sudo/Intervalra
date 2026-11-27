@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Intervallo — sospensione antitrombotici e blocchi</title>
-<meta name="description" content="Calcolo dell'intervallo libero da terapia prima di un blocco neurassiale o periferico. ASRA PM 5ª ed. 2025 e ESAIC/ESRA 2022.">
-<meta name="theme-color" content="#14202b">
+<title>Intervalra – English | Regional Anaesthesia & Anticoagulation</title>
+<meta name="description" content="Clinical decision-support reference for antithrombotic management before neuraxial and peripheral regional anaesthesia. ASRA PM 5th edition 2025 and ESAIC/ESRA 2022.">
+<meta name="theme-color" content="#0e2932">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
@@ -20,10 +20,10 @@
 
 <header class="masthead">
   <div class="wrap">
-    <h1>Intervallo</h1>
+    <h1>Intervalra <span class="edition">ENGLISH EDITION</span></h1>
     <p class="sub">
-      Sospensione degli antitrombotici prima del blocco<br>
-      Fonti: <b>ASRA PM 5ª ed. 2025</b> · <b>ESAIC/ESRA 2022</b> — <span id="ver"></span>
+      Regional anaesthesia &amp; anticoagulation<br>
+      Guidelines: <b>ASRA PM 5th ed. 2025</b> · <b>ESAIC/ESRA 2022</b> — <span id="ver"></span>
     </p>
   </div>
 </header>
@@ -31,47 +31,47 @@
 <main class="wrap">
 
   <nav class="tabs" id="tabs" role="tablist">
-    <button type="button" role="tab" data-view="interval" class="on" aria-selected="true">Intervallo<span>quando posso pungere</span></button>
-    <button type="button" role="tab" data-view="bridge" aria-selected="false">Embricazione<span>serve il ponte?</span></button>
+    <button type="button" role="tab" data-view="interval" class="on" aria-selected="true">Drug-free interval<span>When can I perform the block?</span></button>
+    <button type="button" role="tab" data-view="bridge" aria-selected="false">Bridging<span>Is bridging indicated?</span></button>
   </nav>
 
   <div id="viewInterval">
 
   <!-- ---------------- INPUT ---------------- -->
   <section class="panel">
-    <h2>Procedura</h2>
+    <h2>Procedure</h2>
 
     <div class="field">
-      <span class="lbl">Tipo di blocco</span>
+      <span class="lbl">Block type</span>
       <div class="seg" id="segBlock"></div>
       <p class="hint" id="blockEx"></p>
     </div>
   </section>
 
   <section class="panel">
-    <h2>Farmaco</h2>
+    <h2>Medication</h2>
 
     <div class="field">
-      <label for="drug">Molecola</label>
+      <label for="drug">Drug</label>
       <select id="drug"></select>
       <p class="hint" id="drugGroup"></p>
     </div>
 
     <div class="field">
-      <span class="lbl">Classe di dose</span>
+      <span class="lbl">Dose category</span>
       <div class="seg" id="segDose"></div>
       <p class="hint" id="doseHint"></p>
     </div>
 
     <div class="field">
-      <label for="last">Ultima assunzione o somministrazione</label>
+      <label for="last">Last dose or administration</label>
       <input type="datetime-local" id="last">
     </div>
   </section>
 
   </div><!-- /viewInterval -->
 
-  <!-- ---------------- EMBRICAZIONE ---------------- -->
+  <!-- ---------------- BRIDGING ---------------- -->
   <div id="viewBridge" hidden>
     <section class="panel">
       <h2>Scenario</h2>
@@ -82,86 +82,86 @@
 
     <div id="modeVka">
       <section class="panel">
-        <h2>Procedura</h2>
+        <h2>Procedure</h2>
         <div class="field">
-          <label for="procDate">Data e ora previste della procedura</label>
+          <label for="procDate">Planned procedure date and time</label>
           <input type="datetime-local" id="procDate">
         </div>
         <div class="field">
-          <span class="lbl">Indicazione all'anticoagulante orale</span>
+          <span class="lbl">Indication for oral anticoagulation</span>
           <div class="seg" id="segInd"></div>
         </div>
       </section>
       <section class="panel" id="panelInd">
-        <h2>Stratificazione del rischio tromboembolico</h2>
+        <h2>Thromboembolic risk stratification</h2>
         <div id="indFields"></div>
       </section>
     </div>
 
     <div id="modeDapt" hidden>
       <section class="panel">
-        <h2>Rimozione del catetere</h2>
+        <h2>Catheter removal</h2>
         <div class="field">
-          <label for="remDate">Data e ora previste della rimozione</label>
+          <label for="remDate">Planned removal date and time</label>
           <input type="datetime-local" id="remDate">
         </div>
         <div class="field">
-          <span class="lbl">Antiaggregante da sostituire con il ponte</span>
+          <span class="lbl">Antiplatelet agent to replace with bridging agent</span>
           <div class="seg" id="segP2y"></div>
         </div>
         <div class="field">
-          <span class="lbl">Agente ponte</span>
+          <span class="lbl">Bridging agent</span>
           <div class="seg" id="segAgent"></div>
         </div>
         <div class="field">
-          <label for="selAc">Anticoagulante concomitante</label>
+          <label for="selAc">Concomitant anticoagulant</label>
           <select id="selAc"></select>
         </div>
         <div class="chk">
           <input type="checkbox" id="chkLoad">
-          <div><label for="chkLoad">Dose di carico di aspirina + clopidogrel appena somministrata</label>
-          <p class="hint">Scenario a sé: ESAIC prevede la rimozione immediata, prima che il clopidogrel raggiunga il pieno effetto.</p></div>
+          <div><label for="chkLoad">Aspirin + clopidogrel loading dose just administered</label>
+          <p class="hint">Separate scenario: ESAIC provides for immediate catheter removal, before clopidogrel reaches its full effect.</p></div>
         </div>
       </section>
     </div>
   </div>
 
-  <!-- ---------------- PAZIENTE ---------------- -->
+  <!-- ---------------- PATIENT ---------------- -->
   <section class="panel" id="panelPt">
-    <h2>Paziente</h2>
+    <h2>Patient details</h2>
 
     <div class="field row">
       <div>
-        <label for="age">Età (anni)</label>
+        <label for="age">Age (years)</label>
         <input type="number" id="age" min="16" max="110" inputmode="numeric" placeholder="—">
       </div>
       <div>
-        <span class="lbl">Sesso</span>
+        <span class="lbl">Sex</span>
         <div class="seg" id="segSex">
-          <div><input type="radio" name="sex" id="sexM" value="M"><label for="sexM">Uomo</label></div>
-          <div><input type="radio" name="sex" id="sexF" value="F"><label for="sexF">Donna</label></div>
+          <div><input type="radio" name="sex" id="sexM" value="M"><label for="sexM">Male</label></div>
+          <div><input type="radio" name="sex" id="sexF" value="F"><label for="sexF">Female</label></div>
         </div>
       </div>
     </div>
 
     <div class="field row">
       <div>
-        <label for="weight">Peso (kg)</label>
+        <label for="weight">Weight (kg)</label>
         <input type="number" id="weight" min="25" max="250" step="0.5" inputmode="decimal" placeholder="—">
       </div>
       <div>
-        <label for="height">Altezza (cm)</label>
-        <input type="number" id="height" min="120" max="220" inputmode="numeric" placeholder="opzionale">
+        <label for="height">Height (cm)</label>
+        <input type="number" id="height" min="120" max="220" inputmode="numeric" placeholder="Optional">
       </div>
     </div>
 
     <div class="field row">
       <div>
-        <label for="cr">Creatininemia</label>
+        <label for="cr">Serum creatinine</label>
         <input type="number" id="cr" min="0.1" step="0.01" inputmode="decimal" placeholder="—">
       </div>
       <div>
-        <label for="crUnit">Unità</label>
+        <label for="crUnit">Unit</label>
         <select id="crUnit">
           <option value="mgdl">mg/dL</option>
           <option value="umol">µmol/L</option>
@@ -172,16 +172,16 @@
     <div class="crcl" id="crclBox" hidden></div>
   </section>
 
-  <!-- ---------------- ESITO ---------------- -->
+  <!-- ---------------- RESULT ---------------- -->
   <div id="out"></div>
 
-  <!-- ---------------- AVVISO ---------------- -->
+  <!-- ---------------- SAFETY NOTICE ---------------- -->
   <section class="warn">
-    <h2>Prima di usarlo</h2>
-    <p><b>Strumento di supporto decisionale, non prescrittivo.</b> Non sostituisce il giudizio clinico né la lettura del documento originale. Verifica sempre il valore sulla fonte prima di applicarlo a un paziente.</p>
-    <p>Entrambe le linee guida ripetono che la decisione di eseguire un blocco nel paziente in terapia antitrombotica è individuale e non universalizzabile, e che la rarità dell’ematoma spinale impedisce studi randomizzati: quasi tutte le raccomandazioni si fondano su farmacocinetica, serie di casi e consenso di esperti.</p>
-    <p><b>Fuori scope:</b> gestione delle emergenze, terapie antitrombotiche combinate, paziente pediatrico. L’embricazione è nella scheda dedicata. Se il paziente assume più antitrombotici, vale l’intervallo <b>più lungo</b> fra quelli dei singoli farmaci (ESAIC R19, 1C).</p>
-    <p>Nessun dato inserito esce da questo dispositivo: il calcolo è interamente locale e nulla viene salvato o trasmesso.</p>
+    <h2>Important safety information</h2>
+    <p><b>Clinical decision-support tool, not a prescribing tool.</b> It does not replace clinical judgement or consultation of the original guideline. Always verify recommendations against the source before applying them to a patient.</p>
+    <p>Both guidelines emphasize that the decision to perform a block in a patient receiving antithrombotic therapy must be individualized. The rarity of spinal haematoma makes randomized trials difficult; most recommendations are based on pharmacokinetics, case series and expert consensus.</p>
+    <p><b>Outside scope:</b> emergency management, combined antithrombotic therapies and paediatric patients. Bridging is covered in the dedicated tab. If a patient takes more than one antithrombotic drug, use the <b>longest</b> interval among the individual drugs (ESAIC R19, 1C).</p>
+    <p>No entered data leaves this device: all calculations are performed locally, and nothing is saved or transmitted.</p>
   </section>
 
   <p class="colophon" id="colophon"></p>

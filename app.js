@@ -2,7 +2,7 @@
 'use strict';
 
 var R = globalThis.INTERVALLO_RULES;
-if (!R) { console.error('rules.js non caricato: controlla l\'ordine dei tag <script> in index.html'); return; }
+if (!R) { console.error('rules.js not caricato: controlla l\'ordine dei tag <script> in index.html'); return; }
 var META = R.META, DRUGS = R.DRUGS, BLOCKS = R.BLOCKS,
     SUPERFICIAL_CLASS = R.SUPERFICIAL_CLASS, SUPERFICIAL_ESAIC = R.SUPERFICIAL_ESAIC,
     BRIDGE = R.BRIDGE;
@@ -16,7 +16,7 @@ const state = { view: 'interval', block: 'deep', drug: DRUGS[0].id, dose: null, 
                 bmode: 'vka', p2y: 'clopidogrel', agent: 'tirofiban', ac: 'none', load: false };
 
 /* ============================================================
-   1. Funzione renale — Cockcroft-Gault
+   1. function renal — Cockcroft-Gault
    ============================================================ */
 function ibwDevine(sex, hCm) {
   const over = Math.max(0, hCm / 2.54 - 60);
@@ -28,18 +28,18 @@ function computeCrCl({ age, sex, weight, height, cr, unit }) {
   const scr = unit === 'umol' ? cr / 88.4 : cr;
   if (scr <= 0) return null;
 
-  let w = weight, basis = 'peso reale', adjusted = false, bmi = null;
+  let w = weight, basis = 'actual body weight', adjusted = false, bmi = null;
   if (height) {
     bmi = weight / Math.pow(height / 100, 2);
     const ibw = ibwDevine(sex, height);
     if (bmi >= 30 && weight > ibw) {
       w = ibw + 0.4 * (weight - ibw);
       adjusted = true;
-      basis = 'peso corretto ' + w.toFixed(1) + ' kg — IBW Devine ' + ibw.toFixed(1) + ' kg + 0,4 × eccesso · BMI ' + bmi.toFixed(1);
+      basis = 'adjusted body weight ' + w.toFixed(1) + ' kg — Devine IBW ' + ibw.toFixed(1) + ' kg + 0,4 × excess weight · BMI ' + bmi.toFixed(1);
     } else if (weight < ibw) {
-      basis = 'peso reale — inferiore all’IBW (' + ibw.toFixed(1) + ' kg) · BMI ' + bmi.toFixed(1);
+      basis = 'actual body weight — inferiore all’IBW (' + ibw.toFixed(1) + ' kg) · BMI ' + bmi.toFixed(1);
     } else {
-      basis = 'peso reale · BMI ' + bmi.toFixed(1);
+      basis = 'actual body weight · BMI ' + bmi.toFixed(1);
     }
   }
   const crcl = ((140 - age) * w * (sex === 'F' ? 0.85 : 1)) / (72 * scr);
@@ -47,7 +47,7 @@ function computeCrCl({ age, sex, weight, height, cr, unit }) {
 }
 
 /* ============================================================
-   2. Valutazione delle regole
+   2. assessment of the regole
    ============================================================ */
 function matches(when, ctx) {
   if (when.crclMin !== undefined && !(ctx.crcl >= when.crclMin)) return false;
@@ -56,7 +56,7 @@ function matches(when, ctx) {
   return true;
 }
 
-/* {r} | {missing:[…]} | {absent:true} — mai un fallthrough silenzioso */
+/* {r} | {missing:[…]} | {absent:true} — mai a fallthrough silenzioso */
 function evaluate(list, ctx) {
   if (!list || !list.length) return { absent: true };
   let needCrcl = false, needAge = false;
@@ -65,12 +65,12 @@ function evaluate(list, ctx) {
     if (row.when.ageMin !== undefined) needAge = true;
   }
   const missing = [];
-  if (needCrcl && (ctx.crcl === null || ctx.crcl === undefined)) missing.push('clearance della creatinina');
-  if (needAge && (ctx.age === null || ctx.age === undefined)) missing.push('età');
+  if (needCrcl && (ctx.crcl === null || ctx.crcl === undefined)) missing.push('creatinine clearance');
+  if (needAge && (ctx.age === null || ctx.age === undefined)) missing.push('age');
   if (missing.length) return { missing };
 
   for (const row of list) if (matches(row.when, ctx)) return { r: row.r };
-  return { missing: ['un dato che non riesco a determinare'] };
+  return { missing: ['a value that cannot be determined'] };
 }
 
 function hoursOf(r) {
@@ -93,11 +93,11 @@ function fmtDur(h) {
   if (h <= 0) return '0';
   const t = Math.round(h * 60);
   const d = Math.floor(t / 1440), hh = Math.floor((t % 1440) / 60), mm = t % 60;
-  if (d > 0) return d + ' g ' + hh + ' h';
+  if (d > 0) return d + ' d ' + hh + ' h';
   if (hh > 0) return hh + ' h ' + String(mm).padStart(2, '0') + ' min';
   return mm + ' min';
 }
-const DAYS = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 function fmtWhen(d) {
   const p = n => String(n).padStart(2, '0');
   return DAYS[d.getDay()] + ' ' + p(d.getDate()) + '/' + p(d.getMonth() + 1) + ' · ' + p(d.getHours()) + ':' + p(d.getMinutes());
@@ -106,11 +106,11 @@ function label(r) {
   if (!r) return '—';
   switch (r.type) {
     case 'hours': return r.value + ' h';
-    case 'days': return r.value + ' ' + (r.value === 1 ? 'giorno' : 'giorni');
-    case 'range': return r.unit === 'd' ? r.min + '–' + r.max + ' giorni' : r.min + '–' + r.max + ' h';
-    case 'zero': return 'nessun intervallo';
-    case 'lab': return 'valore di laboratorio';
-    case 'against': return 'blocco sconsigliato';
+    case 'days': return r.value + ' ' + (r.value === 1 ? 'day' : 'days');
+    case 'range': return r.unit === 'd' ? r.min + '–' + r.max + ' days' : r.min + '–' + r.max + ' h';
+    case 'zero': return 'no interval';
+    case 'lab': return 'laboratory value';
+    case 'against': return 'block not recommended';
   }
   return '—';
 }
@@ -183,18 +183,18 @@ function renderCrCl(pt, wanted) {
   if (!res) {
     if (!wanted) { box.hidden = true; return null; }
     const miss = [];
-    if (!pt.age) miss.push('età');
-    if (!pt.sex) miss.push('sesso');
-    if (!pt.weight) miss.push('peso');
-    if (!pt.cr) miss.push('creatininemia');
+    if (!pt.age) miss.push('age');
+    if (!pt.sex) miss.push('sex');
+    if (!pt.weight) miss.push('weight');
+    if (!pt.cr) miss.push('serum creatinine');
     box.hidden = false;
-    box.innerHTML = '<b>Clearance non calcolabile.</b><div class="m">Cockcroft-Gault richiede: ' + miss.join(', ') + '.</div>';
+    box.innerHTML = '<b>Creatinine clearance cannot be calculated.</b><div class="m">Cockcroft–Gault requires: ' + miss.join(', ') + '.</div>';
     return null;
   }
   box.hidden = false;
   const notes = ['Cockcroft-Gault · ' + res.basis];
-  if (res.adjusted) notes.push('La correzione del peso nell’obeso è una scelta di questa app, non prevista dalle linee guida. Senza correzione la ClCr risulterebbe sovrastimata e l’intervallo troppo corto.');
-  if (res.noHeight) notes.push('Altezza non inserita: uso il peso reale. Nell’obeso la ClCr può risultare sovrastimata.');
+  if (res.adjusted) notes.push('The adjusted-weight method in obesity is an app-specific choice and is not specified by the guidelines. Without this adjustment, CrCl may be overestimated and the interval may be too short.');
+  if (res.noHeight) notes.push('Height not entered: actual body weight is used. In obesity, CrCl may be overestimated.');
   box.innerHTML = '<span class="v">' + res.crcl.toFixed(0) + ' <small>mL/min</small></span>' +
     '<div class="m">' + notes.map(esc).join('<br>') + '</div>';
   return res.crcl;
@@ -216,11 +216,11 @@ function srcCard(name, ev, key) {
   const s = META.sources[key];
   const cite = '<div class="cite">' + esc(s.full) + ' · doi:' + esc(s.doi) + '</div>';
   if (ev.absent) return '<div class="src"><div class="src-head"><span class="src-name">' + esc(name) + '</span>' +
-    '<span class="src-val">non trattato</span></div><div class="src-body">' +
-    '<p style="font-family:var(--sans);font-size:13px;color:var(--ink-3)">Questo farmaco non rientra nella ricerca sistematica di questa linea guida.</p>' + cite + '</div></div>';
+    '<span class="src-val">not addressed</span></div><div class="src-body">' +
+    '<p style="font-family:var(--sans);font-size:13px;color:var(--ink-3)">This drug was not included in this guideline\'s systematic review.</p>' + cite + '</div></div>';
   if (ev.missing) return '<div class="src"><div class="src-head"><span class="src-name">' + esc(name) + '</span>' +
-    '<span class="src-val">dato mancante</span></div><div class="src-body">' +
-    '<p style="font-family:var(--sans);font-size:13px;color:var(--ink-3)">L’intervallo dipende da: ' + esc(ev.missing.join(', ')) + '. Senza questo dato non calcolo.</p>' + cite + '</div></div>';
+    '<span class="src-val">missing data</span></div><div class="src-body">' +
+    '<p style="font-family:var(--sans);font-size:13px;color:var(--ink-3)">The interval depends on: ' + esc(ev.missing.join(', ')) + '. Without this information, no interval is calculated.</p>' + cite + '</div></div>';
   const r = ev.r;
   return '<div class="src"><div class="src-head"><span class="src-name">' + esc(name) + '</span>' +
     '<span class="src-val">' + esc(label(r)) + '</span></div><div class="src-body">' +
@@ -243,26 +243,26 @@ function renderInterval() {
     const cls = SUPERFICIAL_CLASS[d.id] || 'range';
     out.innerHTML =
       '<div class="verdict is-clear"><div class="v-head">' +
-        '<div class="v-state">Nessun intervallo richiesto</div>' +
+        '<div class="v-state">No interval required</div>' +
         '<div class="v-num">0<u>h</u></div>' +
-        '<div class="v-line">Per un <b>blocco nervoso superficiale</b> ESAIC non applica intervalli liberi da terapia, qualunque sia il farmaco e la dose. Il criterio è la <b>comprimibilità della sede</b>, non l’orologio.</div>' +
+        '<div class="v-line">For a <b>superficial peripheral nerve block</b>, ESAIC does not apply drug-free intervals, regardless of the drug or dose. The determining factor is <b>site compressibility</b>, not elapsed time.</div>' +
       '</div>' +
-      '<div class="v-gate"><b>Verifica prima la classificazione.</b> La distanza dalla cute non è il criterio: la stessa tecnica può essere profonda o superficiale a seconda di approccio, anatomia e BMI. Nel dubbio, applica le regole del blocco profondo.</div></div>' +
+      '<div class="v-gate"><b>Check the block classification first.</b> Distance from the skin is not the criterion: the same technique may be deep or superficial depending on the approach, anatomy and BMI. If uncertain, apply the rules for a deep block.</div></div>' +
       '<div class="guide">' +
         '<div class="src"><div class="src-head"><span class="src-name">ESAIC/ESRA · 2022, Tab. 4</span>' +
-        '<span class="src-val">' + (cls === 'zero' ? '0 h' : 'range terapeutico') + '</span></div>' +
+        '<span class="src-val">' + (cls === 'zero' ? '0 h' : 'range therapeutic') + '</span></div>' +
         '<div class="src-body"><p>' + esc(SUPERFICIAL_ESAIC[cls]) + '<span class="grade">1C / 2C</span></p>' +
         '<div class="cite">' + esc(META.sources.E.full) + ' · doi:' + esc(META.sources.E.doi) + '</div></div></div>' +
         '<div class="src"><div class="src-head"><span class="src-name">ASRA PM · 5ª ed. 2025</span>' +
-        '<span class="src-val">caso per caso</span></div>' +
-        '<div class="src-body"><p>Per le tecniche di plesso o nervo periferico diverse da quelle profonde, ASRA suggerisce di decidere esecuzione, gestione e rimozione del catetere in base alla comprimibilità della sede, alla vascolarizzazione e alle conseguenze di un eventuale sanguinamento. Non fissa intervalli.<span class="grade">IIC</span></p>' +
+        '<span class="src-val">case by case</span></div>' +
+        '<div class="src-body"><p>For plexus or peripheral nerve techniques other than deep blocks, ASRA suggests basing the decision to perform the block and manage or remove a catheter on site compressibility, vascularity and the consequences of potential bleeding. not fissa intervals.<span class="grade">IIC</span></p>' +
         '<div class="cite">' + esc(META.sources.A.full) + ' · doi:' + esc(META.sources.A.doi) + '</div></div></div>' +
       '</div>' +
-      '<div class="panel"><h2>Da tenere presente</h2><ul class="note-list">' +
+      '<div class="panel"><h2>Da tenere present</h2><ul class="note-list">' +
         '<li>' + esc(BLOCKS.superficial.note) + '</li>' +
-        '<li>L’ecoguida riduce le punture vascolari ed è raccomandata nei pazienti in terapia anticoagulante o antiaggregante, ma <b>non modifica</b> gli intervalli liberi da terapia (ESAIC R35, 1C).</li>' +
-        '<li>Su 498 blocchi PECS ecoguidati consecutivi si sono osservati 8 ematomi, 5 dei quali in pazienti sotto antiaggreganti o anticoagulanti: i blocchi di piano fasciale ecoguidati non sono esenti da rischio (ESAIC).</li>' +
-        '<li>I blocchi profondi ad alto rischio (plesso lombare, sciatico parasacrale, infraclavicolare) sono controindicati con gli inibitori del P2Y12 e vanno eseguiti con aspirina ad alta dose solo se l’analisi rischio–beneficio resta favorevole (ESAIC).</li>' +
+        '<li>Ultrasound guidance reduces vascular punctures and is recommended in patients receiving anticoagulant or antiplatelet therapy, but it <b>does not change</b> drug-free intervals (ESAIC R35, 1C).</li>' +
+        '<li>In a consecutive series of 498 ultrasound-guided PECS blocks, 8 haematomas were observed, 5 in patients receiving antiplatelet or anticoagulant therapy: ultrasound-guided fascial plane blocks are not risk-free (ESAIC).</li>' +
+        '<li>High-risk deep blocks (lumbar plexus, parasacral sciatic, infraclavicular) are contraindicated with P2Y12 inhibitors and should be performed with high-dose aspirin only if the risk–benefit assessment remains favourable (ESAIC).</li>' +
       '</ul></div>';
     stopTick();
     return;
@@ -279,8 +279,8 @@ function renderInterval() {
   const pt = readPatient();
   const crcl = renderCrCl(pt, wantsRenal);
   $('#panelPt').querySelector('h2').textContent = wantsRenal
-    ? 'Paziente — la funzione renale cambia l’intervallo'
-    : 'Paziente — non modifica l’intervallo di questo farmaco';
+    ? 'Patient — renal function changes the interval'
+    : 'Patient — renal function does not change this drug\'s interval';
 
   if (doseObj && doseObj.unavailable) {
     out.innerHTML = '<div class="empty">' + esc(doseObj.unavailable) + '</div>';
@@ -298,37 +298,37 @@ function renderInterval() {
   let head = '', bar = '', gate = '', flag = '', cls = 'is-lab';
 
   if (evA.missing) {
-    head = '<div class="v-state">Manca un dato</div>' +
-      '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">Non calcolo</div>' +
-      '<div class="v-line">Per ' + esc(d.label) + ' l’intervallo dipende da: <b>' + esc(evA.missing.join(', ')) + '</b>. Preferisco fermarmi piuttosto che darti un numero costruito su un’ipotesi.</div>';
+    head = '<div class="v-state">Missing information</div>' +
+      '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">Cannot calculate</div>' +
+      '<div class="v-line">For ' + esc(d.label) + ' the interval depends on: <b>' + esc(evA.missing.join(', ')) + '</b>. It is safer to stop than to provide a number based on an assumption.</div>';
   } else if (evA.absent) {
-    head = '<div class="v-state">Non trattato da ASRA</div>' +
+    head = '<div class="v-state">Not addressed by ASRA</div>' +
       '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">—</div>' +
-      '<div class="v-line">Vedi sotto la posizione ESAIC/ESRA.</div>';
+      '<div class="v-line">See the ESAIC/ESRA position below.</div>';
   } else {
     const rA = evA.r;
     const st = stateOf(rA, lastDose, now);
     cls = { stop: 'is-stop', lab: 'is-lab', gate: 'is-lab', wait: 'is-wait', clear: 'is-clear', zero: 'is-clear', nodate: 'is-lab', none: 'is-lab' }[st.k];
 
     if (st.k === 'stop') {
-      head = '<div class="v-state">Blocco sconsigliato</div>' +
-        '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">Non eseguire</div>' +
+      head = '<div class="v-state">Block not recommended</div>' +
+        '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">Do not perform</div>' +
         '<div class="v-line">' + esc(rA.text) + '</div>';
-      if (rA.escape) gate = '<div class="v-gate"><b>Unica via d’uscita.</b> ' + esc(d.assay || 'Documentare l’assenza di attività anticoagulante residua con il dosaggio appropriato.') + '</div>';
+      if (rA.escape) gate = '<div class="v-gate"><b>Only possible exception.</b> ' + esc(d.assay || 'Document the absence of residual anticoagulant activity using the appropriate assay.') + '</div>';
     } else if (st.k === 'lab') {
-      head = '<div class="v-state">Serve un valore, non un’attesa</div>' +
-        '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">Dosaggio</div>' +
+      head = '<div class="v-state">A laboratory value is required, not a waiting period</div>' +
+        '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">Assay</div>' +
         '<div class="v-line">' + esc(rA.text) + '</div>';
       gate = '<div class="v-gate"><b>Soglia.</b> ' + esc(d.assay || d.gate || '') + '</div>';
     } else if (st.k === 'zero') {
-      head = '<div class="v-state">Nessun intervallo richiesto</div>' +
+      head = '<div class="v-state">No interval required</div>' +
         '<div class="v-num">0<u>h</u></div>' +
         '<div class="v-line">' + esc(rA.text) + '</div>';
     } else if (st.k === 'nodate') {
       const L = label(rA);
-      head = '<div class="v-state">Intervallo richiesto</div>' +
-        '<div class="v-num">' + esc(L.replace(/\s*(h|giorni?)$/, '')) + '<u>' + (L.indexOf('h') > -1 ? 'h' : 'gg') + '</u></div>' +
-        '<div class="v-line">Inserisci l’ora dell’ultima assunzione per sapere quando il blocco diventa eseguibile.</div>';
+      head = '<div class="v-state">Required interval</div>' +
+        '<div class="v-num">' + esc(L.replace(/\s*(h|days?)$/, '')) + '<u>' + (L.indexOf('h') > -1 ? 'h' : 'days') + '</u></div>' +
+        '<div class="v-line">Enter the time of the last dose to determine when the block may be performed.</div>';
     } else {
       const need = st.need;
       const pct = Math.max(0, Math.min(100, (st.elapsed / need) * 100));
@@ -336,54 +336,54 @@ function renderInterval() {
       const tick = minH ? Math.min(100, (minH / need) * 100) : null;
 
       if (st.k === 'wait') {
-        head = '<div class="v-state">Attendere</div>' +
+        head = '<div class="v-state">Wait</div>' +
           '<div class="v-num">' + esc(fmtDur(st.remain)) + '</div>' +
-          '<div class="v-line">Blocco eseguibile da <b class="mono">' + esc(fmtWhen(st.target)) + '</b>. Intervallo richiesto <b>' + esc(label(rA)) + '</b>, trascorse <b>' + esc(fmtDur(st.elapsed)) + '</b>.</div>';
+          '<div class="v-line">Block may be performed from <b class="mono">' + esc(fmtWhen(st.target)) + '</b>. Required interval <b>' + esc(label(rA)) + '</b>, trascorse <b>' + esc(fmtDur(st.elapsed)) + '</b>.</div>';
       } else if (st.k === 'gate') {
-        head = '<div class="v-state">Tempo trascorso — manca il valore</div>' +
-          '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">Serve il test</div>' +
-          '<div class="v-line">Trascorse <b>' + esc(fmtDur(st.elapsed)) + '</b>: l’intervallo di <b>' + esc(label(rA)) + '</b> è coperto. Il tempo però non basta.</div>';
+        head = '<div class="v-state">Time elapsed — laboratory value still required</div>' +
+          '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">Test required</div>' +
+          '<div class="v-line">Trascorse <b>' + esc(fmtDur(st.elapsed)) + '</b>: the interval of <b>' + esc(label(rA)) + '</b> has elapsed. Time alone is not sufficient.</div>';
         gate = '<div class="v-gate"><b>Condizione da soddisfare.</b> ' + esc(d.gate || '') + '</div>';
       } else {
-        head = '<div class="v-state">Intervallo coperto</div>' +
+        head = '<div class="v-state">Interval completed</div>' +
           '<div class="v-num">' + esc(fmtDur(st.elapsed)) + '</div>' +
-          '<div class="v-line">Trascorse dall’ultima somministrazione. L’intervallo richiesto è <b>' + esc(label(rA)) + '</b>, raggiunto <b class="mono">' + esc(fmtWhen(st.target)) + '</b>.</div>';
+          '<div class="v-line">Elapsed since the last administration. The required interval is <b>' + esc(label(rA)) + '</b>, raggiunto <b class="mono">' + esc(fmtWhen(st.target)) + '</b>.</div>';
       }
 
       bar = '<div class="bar-zone"><div class="bar"><div class="fill" style="width:' + pct.toFixed(1) + '%"></div>' +
         (tick !== null && tick < 100 ? '<div style="position:absolute;top:0;bottom:0;left:' + tick.toFixed(1) + '%;width:2px;background:#fff"></div>' : '') +
         '</div><div class="bar-ends">' +
-        '<div>Ultima dose<b>' + esc(fmtWhen(lastDose)) + '</b></div>' +
+        '<div>Last dose<b>' + esc(fmtWhen(lastDose)) + '</b></div>' +
         '<div>Soglia<b>' + esc(fmtWhen(st.target)) + '</b></div></div>' +
-        (tick !== null && tick < 100 ? '<p class="hint" style="margin-top:8px">La tacca segna l’estremo inferiore del range (' + esc(label(rA)) + '). L’app calcola sull’estremo <b>superiore</b>: è la scelta più conservativa, coerente con l’impostazione antiemorragica di ASRA.</p>' : '') +
+        (tick !== null && tick < 100 ? '<p class="hint" style="margin-top:8px">The marker indicates the lower end of the range (' + esc(label(rA)) + '). The app calculates using the <b>upper</b> end of the range: this is the more conservative choice, consistent with ASRA\'s bleeding-avoidance approach.</p>' : '') +
         '</div>';
     }
 
-    /* divergenza fra le fonti */
+    /* divergenza fra the fonti */
     const hA = hoursOf(rA), hE = evE.r ? hoursOf(evE.r) : null;
     if (rA.type === 'against' && evE.r && evE.r.type !== 'against') {
-      flag = '<div class="v-flag"><b>Le due fonti divergono, e la divergenza pesa.</b> ASRA sconsiglia il blocco in questa condizione. ESAIC è meno restrittiva: ' +
+      flag = '<div class="v-flag"><b>The two guidelines differ, and the difference is clinically important.</b> ASRA advises against the block in this situation. ESAIC is less restrictive: ' +
         (evE.r.type === 'lab'
-          ? 'consente la procedura se il dosaggio appropriato rientra nel range normale del laboratorio locale (2C).'
-          : 'indica ' + esc(label(evE.r)) + '.') +
-        ' La decisione è tua e va motivata in cartella.</div>';
+          ? 'allows the procedure if the appropriate assay is within the local laboratory\'s normal range (2C).'
+          : 'indicates ' + esc(label(evE.r)) + '.') +
+        ' The decision must be individualized and documented in the clinical record.</div>';
     } else if (evE.r && hA !== null && hE !== null && Math.abs(hA - hE) > 0.5) {
       const longer = hE > hA ? 'ESAIC/ESRA' : 'ASRA';
       const lh = Math.max(hA, hE);
-      flag = '<div class="v-flag"><b>Le due fonti divergono.</b> ASRA ' + esc(label(rA)) + ' · ESAIC/ESRA ' + esc(label(evE.r)) + '. ' + esc(longer) +
-        ' è più conservativa: applicando il valore più lungo l’intervallo diventa <b>' + esc(fmtDur(lh)) + '</b>' +
-        (lastDose && !isNaN(lastDose.getTime()) ? ', cioè dalle <b class="mono">' + esc(fmtWhen(new Date(lastDose.getTime() + lh * 3600e3))) + '</b>' : '') + '.</div>';
+      flag = '<div class="v-flag"><b>The two guidelines differ.</b> ASRA ' + esc(label(rA)) + ' · ESAIC/ESRA ' + esc(label(evE.r)) + '. ' + esc(longer) +
+        ' is more conservative: using the longer interval, the required time becomes <b>' + esc(fmtDur(lh)) + '</b>' +
+        (lastDose && !isNaN(lastDose.getTime()) ? ', that is, from <b class="mono">' + esc(fmtWhen(new Date(lastDose.getTime() + lh * 3600e3))) + '</b>' : '') + '.</div>';
     } else if (evE.r && evE.r.type === 'lab' && rA.type !== 'lab') {
-      flag = '<div class="v-flag"><b>Le due fonti divergono.</b> Con questa funzione renale ESAIC non fissa un intervallo: chiede il rientro del dosaggio nel range normale del laboratorio locale. ASRA mantiene ' + esc(label(rA)) + '.</div>';
+      flag = '<div class="v-flag"><b>The two guidelines differ.</b> With this renal function, ESAIC does not specify a fixed interval; it requires the assay to return to the local laboratory\'s normal range. ASRA retains ' + esc(label(rA)) + '.</div>';
     } else if (evE.r && evE.r.type === 'against' && rA.type !== 'against') {
-      flag = '<div class="v-flag"><b>Le due fonti divergono.</b> ESAIC non raccomanda la procedura neurassiale in questa condizione; ASRA indica ' + esc(label(rA)) + '.</div>';
+      flag = '<div class="v-flag"><b>The two guidelines differ.</b> ESAIC does not recommend the neuraxial procedure in this situation; ASRA specifies ' + esc(label(rA)) + '.</div>';
     } else if (evE.absent) {
-      flag = '<div class="v-flag">ESAIC/ESRA non include questo farmaco nella ricerca sistematica: il dato viene solo da ASRA.</div>';
+      flag = '<div class="v-flag">ESAIC/ESRA did not include this drug in its systematic review; this information is based on ASRA only.</div>';
     }
 
     if (rA.ageInferred) {
-      flag += '<div class="v-flag"><b>Inferenza dell’app.</b> ASRA distingue “giovane” e “anziano” senza definirli numericamente. Qui la soglia è fissata a <b>75 anni</b>: è una scelta di questa app, non un dato della linea guida. Con ' +
-        (pt.age === null ? '—' : pt.age) + ' anni ricadi nella fascia <b>' + (pt.age >= 75 ? 'anziano' : 'giovane') + '</b>. Verifica sul documento.</div>';
+      flag += '<div class="v-flag"><b>App-specific inference.</b> ASRA distinguishes “younger” and “older” patients without defining them numerically. This app uses <b>75 years</b> as its threshold; this is an app-specific choice, not a guideline statement. At age ' +
+        (pt.age === null ? '—' : pt.age) + ' years, the patient is classified as <b>' + (pt.age >= 75 ? 'older' : 'younger') + '</b>. Verify against the original guideline.</div>';
     }
   }
 
@@ -395,28 +395,28 @@ function renderInterval() {
     '<div class="verdict ' + cls + '"><div class="v-head">' + head + '</div>' + bar + gate + flag + '</div>' +
     '<div class="guide">' + srcCard('ASRA PM · 5ª ed. 2025', evA, 'A') + srcCard('ESAIC/ESRA · 2022', evE, 'E') + '</div>' +
 
-    '<details class="more"><summary>Dopo il blocco</summary><div class="more-body">' +
-      (resume ? '<h3>Ripresa della terapia</h3><p>' + esc(resume.text) + (resume.grade && resume.grade !== '—' ? ' <span class="grade">' + esc(resume.grade) + '</span>' : '') + '</p>' : '') +
-      (cath ? '<h3>Catetere in sede</h3><p>' + esc(cath) + '</p>' : '') +
+    '<details class="more"><summary>After the block</summary><div class="more-body">' +
+      (resume ? '<h3>Resumption of therapy</h3><p>' + esc(resume.text) + (resume.grade && resume.grade !== '—' ? ' <span class="grade">' + esc(resume.grade) + '</span>' : '') + '</p>' : '') +
+      (cath ? '<h3>Catheter in situ</h3><p>' + esc(cath) + '</p>' : '') +
       '<h3>Sorveglianza</h3>' +
-      '<p>Vigilanza post-procedurale per qualunque deficit neurologico nuovo o progressivo: lombalgia nuova o ingravescente, ipostenia o parestesie agli arti inferiori, disturbi vescicali o intestinali, durata o estensione del blocco non spiegabili dalla farmacodinamica dell’anestetico locale. Valutazioni regolari da personale addestrato per almeno 24 h dall’intervento, più a lungo nei pazienti ad alto rischio. Un deficit sospetto impone esame neurologico specialistico e imaging immediato (RM come gold standard). Se indicata, la decompressione chirurgica va eseguita entro 6 h (ESAIC R40, 1C/2C).</p>' +
-      '<p>Nella serie di Vandermeulen il 13 % dei pazienti con ematoma spinale non presentava alcun fattore di rischio identificabile: le linee guida non eliminano la complicanza, spostano la probabilità.</p>' +
+      '<p>After the procedure, monitor for any new or progressive neurological deficit: new or worsening back pain, lower-limb weakness or paraesthesia, bladder or bowel dysfunction, or a block duration or extent not explained by the local anaesthetic pharmacodynamics. Regular assessments by trained staff are recommended for at least 24 hours after the procedure, and longer in high-risk patients. A suspected deficit requires immediate specialist neurological assessment and imaging (MRI is the gold standard). If indicated, surgical decompression should be performed within 6 hours (ESAIC R40, 1C/2C).</p>' +
+      '<p>In the Vandermeulen series, 13% of patients with spinal haematoma had no identifiable risk factor: guidelines do not eliminate the complication; they modify its probability.</p>' +
     '</div></details>' +
 
-    (extra.length ? '<details class="more"><summary>Note farmacologiche</summary><div class="more-body"><ul class="note-list">' +
+    (extra.length ? '<details class="more"><summary>Pharmacological notes</summary><div class="more-body"><ul class="note-list">' +
       extra.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div></details>' : '') +
 
-    '<details class="more"><summary>Come legge questa app</summary><div class="more-body">' +
-      '<h3>Fonte primaria</h3>' +
-      '<p>Il conto alla rovescia usa <b>ASRA PM 5ª ed.</b> Quando ESAIC/ESRA diverge la differenza viene segnalata, ma l’app non sceglie al posto tuo.</p>' +
-      '<h3>Metodo delle linee guida</h3>' +
-      '<p>Gli intervalli derivano dalla farmacocinetica: ASRA usa <b>2 × t½</b> per le dosi basse (residuo ≈ 25 %) e <b>5 × t½</b> per le dosi alte (residuo 3–6 %), con l’emivita del paziente insufficiente renale quando presente. ESAIC usa 2 × t½ per le basse e 4–5 × t½ per le alte. Nessuna raccomandazione supera il livello di evidenza II: RCT su una complicanza così rara non esistono, e ESAIC classifica <b>tutta</b> la certezza dell’evidenza come GRADE C.</p>' +
+    '<details class="more"><summary>How to read this app</summary><div class="more-body">' +
+      '<h3>Primary source</h3>' +
+      '<p>The countdown uses <b>ASRA PM 5th edition</b> as its primary source. Differences with ESAIC/ESRA are flagged, but the app does not choose between them for you.</p>' +
+      '<h3>Guideline methodology</h3>' +
+      '<p>Intervals are derived from pharmacokinetics: ASRA uses <b>2 × t½</b> for low doses (≈25% residual) and <b>5 × t½</b> for high doses (3–6% residual), using the half-life associated with renal impairment where applicable. ESAIC uses 2 × t½ for low doses and 4–5 × t½ for high doses. No recommendation exceeds evidence level II: randomized trials for such a rare complication are not available, and ESAIC grades <b>all</b> evidence certainty as GRADE C.</p>' +
       '<h3>Range</h3>' +
-      '<p>Quando la linea guida indica un range (es. clopidogrel 5–7 giorni) l’app calcola sull’estremo superiore e segna l’inferiore con una tacca.</p>' +
-      '<h3>Classe di dose</h3>' +
-      '<p>“Bassa” e “alta” sostituiscono “profilattica” e “terapeutica” dalla 5ª edizione: la stessa dose può essere terapeutica in un paziente e profilattica in un altro. Insufficienza renale, basso peso, età avanzata e inibitori della P-gp possono rendere “alta” una dose nominalmente bassa.</p>' +
-      '<h3>Cosa non fa</h3>' +
-      '<p>Non gestisce terapie combinate, emergenze né il paziente pediatrico. Per l’embricazione c’è la scheda dedicata. Non conosce il rischio trombotico del tuo paziente, che è l’altra metà della decisione. In gravidanza ASRA suggerisce di applicare le stesse raccomandazioni della paziente non gravida (IIC), con possibili eccezioni nella partoriente ad alto rischio trombotico che necessiti di un intervento urgente.</p>' +
+      '<p>When a guideline specifies a range (e.g. clopidogrel 5–7 days), the app calculates using the upper end and marks the lower end with a tick.</p>' +
+      '<h3>Dose category</h3>' +
+      '<p>“Low” and “high” replace “prophylactic” and “therapeutic” from the 5th edition: the same dose may be therapeutic in one patient and prophylactic in another. Renal impairment, low body weight, older age and P-gp inhibitors may make a nominally low dose function as a high dose.</p>' +
+      '<h3>What this tool does not do</h3>' +
+      '<p>This tool does not manage combined therapies, emergencies or paediatric patients. Bridging has a dedicated tab. It does not know the patient\'s thrombotic risk, which is the other half of the decision. In pregnancy, ASRA suggests applying the same recommendations as for non-pregnant patients (IIC), with possible exceptions in a parturient at high thrombotic risk who requires urgent intervention.</p>' +
     '</div></details>';
 
   startTick();
@@ -424,7 +424,7 @@ function renderInterval() {
 
 
 /* ============================================================
-   8. Embricazione — stratificazione del rischio (ASRA Tab. 3)
+   8. Bridging — stratificazione del risk (ASRA Tab. 3)
    ============================================================ */
 var RANK = { low: 1, moderate: 2, high: 3 };
 
@@ -433,39 +433,39 @@ function assessRisk(ind, v) {
   var add = function (level, text) { hits.push({ level: level, text: text }); };
 
   if (ind === 'valve') {
-    if (v.vstroke) add('high', 'Ictus o TIA negli ultimi 3 mesi');
+    if (v.vstroke) add('high', 'Stroke or TIA within the last 3 months');
     if (v.vtype === 'cage') add('high', 'Protesi caged ball o tilting disc');
-    if (v.vtype === 'mvr') add(v.vrf ? 'high' : 'moderate', 'Protesi mitralica meccanica ' + (v.vrf ? 'con' : 'senza') + ' fattori di rischio maggiori per ictus');
-    if (v.vtype === 'avr') add(v.vrf ? 'moderate' : 'low', 'Protesi aortica bileaflet ' + (v.vrf ? 'con' : 'senza') + ' fattori di rischio maggiori per ictus');
+    if (v.vtype === 'mvr') add(v.vrf ? 'high' : 'moderate', 'Mechanical mitral valve ' + (v.vrf ? 'with' : 'without') + ' major stroke risk factors');
+    if (v.vtype === 'avr') add(v.vrf ? 'moderate' : 'low', 'Protesi aortica bileaflet ' + (v.vrf ? 'with' : 'without') + ' major stroke risk factors');
   }
 
   if (ind === 'af') {
     var s = v.chads;
-    if (s === null || s === undefined || s === '') return { missing: 'il punteggio CHA₂DS₂-VASc' };
-    if (v.astroke) add('high', 'Ictus o TIA negli ultimi 3 mesi');
-    if (v.arheum) add('high', 'Cardiopatia valvolare reumatica');
+    if (s === null || s === undefined || s === '') return { missing: 'the punteggio CHA₂DS₂-VASc' };
+    if (v.astroke) add('high', 'Stroke or TIA within the last 3 months');
+    if (v.arheum) add('high', 'Rheumatic valvular heart disease');
     if (s >= 7) add('high', 'CHA₂DS₂-VASc ' + s + ' (≥ 7)');
     else if (s >= 5) add('moderate', 'CHA₂DS₂-VASc ' + s + ' (5–6)');
-    else if (s >= 1 && !v.aprior) add('low', 'CHA₂DS₂-VASc ' + s + ' (1–4), senza pregresso ictus o TIA');
-    else if (s >= 1 && v.aprior) gap = 'La Tabella 3 colloca nel rischio basso i punteggi CHA₂DS₂-VASc 1–4 solo in assenza di pregresso ictus o TIA. Con un pregresso ictus/TIA e punteggio ' + s + ' il paziente non ricade in nessuna delle tre fasce definite. Non lo classifico.';
-    else gap = 'La Tabella 3 non contempla un CHA₂DS₂-VASc di 0: la fascia bassa parte da 1. Non lo classifico.';
+    else if (s >= 1 && !v.aprior) add('low', 'CHA₂DS₂-VASc ' + s + ' (1–4), without pregresso ictus o TIA');
+    else if (s >= 1 && v.aprior) gap = 'Table 3 classifies CHA₂DS₂-VASc scores of 1–4 as low risk only in the absence of previous stroke or TIA. With a previous stroke/TIA and a score of ' + s + ' the patient does not fall into any of the three defined categories. No risk category is assigned.';
+    else gap = 'Table 3 does not include a CHA₂DS₂-VASc score of 0: the low-risk category starts at 1. No risk category is assigned.';
   }
 
   if (ind === 'vte') {
-    if (v.when === 'm1') add('high', 'TEV nell’ultimo mese');
-    if (v.when === 'm3') add('high', 'TEV negli ultimi 3 mesi');
-    if (v.when === 'm12') add('moderate', 'TEV fra 3 e 12 mesi fa');
-    if (v.when === 'old') add('low', 'TEV da oltre 12 mesi');
-    if (v.thromb === 'severe') add('high', 'Trombofilia severa');
-    if (v.thromb === 'mild') add('moderate', 'Trombofilia non severa');
-    if (v.apl) add('high', 'Anticorpi antifosfolipidi');
-    if (v.cancer === 'high') add('high', 'Neoplasia attiva ad alto rischio di TEV');
-    if (v.cancer === 'recent') add('moderate', 'Neoplasia attiva o anamnesi recente');
-    if (v.recur) add('moderate', 'TEV ricorrente');
+    if (v.when === 'm1') add('high', 'VTE nell’ultimo month');
+    if (v.when === 'm3') add('high', 'VTE negli ultimi 3 months');
+    if (v.when === 'm12') add('moderate', 'VTE 3–12 months ago');
+    if (v.when === 'old') add('low', 'VTE da oltre 12 months');
+    if (v.thromb === 'severe') add('high', 'Thrombophilia severe');
+    if (v.thromb === 'mild') add('moderate', 'Thrombophilia not severe');
+    if (v.apl) add('high', 'Antiphospholipid antibodies');
+    if (v.cancer === 'high') add('high', 'Active cancer with high VTE risk');
+    if (v.cancer === 'recent') add('moderate', 'Active cancer or recent history of cancer');
+    if (v.recur) add('moderate', 'Recurrent VTE');
   }
 
   if (gap) return { gap: gap, hits: hits };
-  if (!hits.length) return { missing: 'i dati dell’indicazione' };
+  if (!hits.length) return { missing: 'the indication details' };
 
   var level = hits.reduce(function (m, h) { return RANK[h.level] > RANK[m] ? h.level : m; }, 'low');
   return { level: level, hits: hits };
@@ -489,7 +489,7 @@ function bridgeDecision(ind, v, level) {
 }
 
 /* ============================================================
-   9. Embricazione — costruzione dei controlli
+   9. Bridging — costruzione dei controlli
    ============================================================ */
 function buildInd() {
   var box = $('#segInd');
@@ -539,7 +539,7 @@ function buildIndFields() {
 }
 
 /* ============================================================
-   10. Embricazione — render
+   10. Bridging — render
    ============================================================ */
 var DAYMS = 86400000;
 function atHour(d, h) { var x = new Date(d.getTime()); x.setHours(h, 0, 0, 0); return x; }
@@ -554,16 +554,16 @@ function renderVka() {
   var pt = readPatient();
   var crcl = renderCrCl(pt, true);
   $('#panelPt').hidden = false;
-  $('#panelPt').querySelector('h2').textContent = 'Paziente — serve il peso per l’EBPM e la ClCr per il prerequisito';
+  $('#panelPt').querySelector('h2').textContent = 'Patient — weight is required for LMWH dosing and CrCl for the prerequisite assessment';
 
-  /* --- dato mancante / non classificabile --- */
+  /* --- missing data / non classificabile --- */
   if (res.missing || res.gap) {
     out.innerHTML =
       '<div class="verdict is-lab"><div class="v-head">' +
-        '<div class="v-state">' + (res.gap ? 'Fuori dalla tabella' : 'Manca un dato') + '</div>' +
-        '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">' + (res.gap ? 'Non classifico' : 'Non calcolo') + '</div>' +
-        '<div class="v-line">' + esc(res.gap || ('Inserisci ' + res.missing + ' per stratificare il rischio.')) + '</div>' +
-      '</div>' + (res.gap ? '<div class="v-gate"><b>Cosa fare.</b> La stratificazione della Tabella 3 è dichiarata dagli autori come punto di partenza empirico, da combinare con il giudizio clinico. Qui il giudizio clinico è l’unica cosa che resta: valuta il caso con il cardiologo o l’ematologo.</div>' : '') +
+        '<div class="v-state">' + (res.gap ? 'Fuori dalla tabella' : 'Missing information') + '</div>' +
+        '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">' + (res.gap ? 'Not classified' : 'Cannot calculate') + '</div>' +
+        '<div class="v-line">' + esc(res.gap || ('Enter ' + res.missing + ' to stratify thromboembolic risk.')) + '</div>' +
+      '</div>' + (res.gap ? '<div class="v-gate"><b>Cosa fare.</b> The authors describe Table 3 risk stratification as an empirical starting point to be combined with clinical judgement. Clinical judgement is essential here: assess the case with the cardiologist or haematologist.</div>' : '') +
       '</div>';
     stopTick(); return;
   }
@@ -575,30 +575,30 @@ function renderVka() {
 
   /* --- verdetto --- */
   var head =
-    '<div class="v-state">Rischio tromboembolico ' + esc(BRIDGE.levels[level].label.toLowerCase()) + '</div>' +
+    '<div class="v-state">Thromboembolic risk ' + esc(BRIDGE.levels[level].label.toLowerCase()) + '</div>' +
     '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">' +
-      (bridging === 'no' ? 'Non embricare' : bridging === 'consider' ? 'Valuta il ponte' : 'Ponte indicato') + '</div>' +
+      (bridging === 'no' ? 'Do not bridge' : bridging === 'consider' ? 'Consider bridging' : 'Bridging indicated') + '</div>' +
     '<div class="v-line">' + esc(BRIDGE.levels[level].def) + '.' +
     '<ul class="why">' + res.hits.map(function (h) {
       return '<li>' + esc(h.text) + ' <span class="tl-tag">' + esc(BRIDGE.levels[h.level].label) + '</span></li>';
     }).join('') + '</ul></div>';
 
-  /* --- divergenza fra regola generica ACCP e regola indicazione-specifica ASRA.
-         Confronto la DIREZIONE (embrico / non embrico), non l'etichetta:
-         "si può usare" e "si può considerare" concordano. --- */
+  /* --- divergenza fra regola generica ACCP and regola indicazione-specifica ASRA.
+         Confronto the DIREZIONE (embrico / non embrico), non l'etichetta:
+         "may be used" and "may be considered" agree. --- */
   var perm = function (x) { return x === 'yes' || x === 'consider'; };
   var flag = '';
   if (dec.specific && perm(dec.specific) !== perm(dec.generic)) {
-    var what = ind === 'valve' ? 'le protesi valvolari' : 'il TEV';
+    var what = ind === 'valve' ? 'mechanical heart valves' : 'VTE';
     if (!perm(dec.generic) && perm(dec.specific)) {
-      flag = '<div class="v-flag"><b>Due regole ASRA, due risposte.</b> La regola generica — che riprende ACCP — embrica <b>solo</b> nel rischio alto, e qui il rischio è ' +
-        esc(BRIDGE.levels[level].label.toLowerCase()) + ': non embricherebbe. Il testo specifico per ' + what +
-        ' è più permissivo e ' + (dec.specific === 'yes' ? 'considera il bridging ragionevole' : 'lo fa considerare') +
-        '. L’app segue la regola specifica perché è più circostanziata, ma la divergenza è reale ed è nello stesso documento.</div>';
+      flag = '<div class="v-flag"><b>Two ASRA rules, two different answers.</b> The generic rule — derived from ACCP — recommends bridging <b>only</b> for high risk; here the risk is ' +
+        esc(BRIDGE.levels[level].label.toLowerCase()) + ': it would not recommend bridging. The indication-specific text for ' + what +
+        ' is more permissive and ' + (dec.specific === 'yes' ? 'considers bridging reasonable' : 'allows bridging to be considered') +
+        '. The app follows the indication-specific rule because it is more specific, but the difference is real and appears within the same document.</div>';
     } else {
-      flag = '<div class="v-flag"><b>Due regole ASRA, due risposte.</b> La regola generica classifica questo paziente ad alto rischio, dove il bridging <b>può essere usato</b>. Il testo specifico per ' + what +
-        ' però elenca condizioni precise per il ponte, e nessuna è soddisfatta qui: il rischio alto deriva da un criterio che quel testo non menziona. ' +
-        'L’app segue la regola specifica, ma la contraddizione è reale ed è nello stesso documento: valuta il caso.</div>';
+      flag = '<div class="v-flag"><b>Two ASRA rules, two different answers.</b> The generic rule classifies this patient as high risk, where bridging <b>may be used</b>. However, the indication-specific text for ' + what +
+        ' lists specific conditions for bridging, and none is met here: the high-risk classification is based on a criterion not mentioned in that text. ' +
+        'The app follows the indication-specific rule, but the contradiction is real and occurs within the same document: assess the individual case.</div>';
     }
   }
 
@@ -606,37 +606,37 @@ function renderVka() {
   var tl = '';
   if (bridging === 'no') {
     tl = '<div class="tl">' +
-      step(proc ? new Date(proc.getTime() - 5 * DAYMS) : null, 'G−5', 'Ultima dose di warfarin', 'Sospendere 5 giorni prima della data scelta.', true) +
-      step(null, 'INR', 'Controllo dell’INR', 'Misurato e normalizzato secondo il range del laboratorio locale prima della puntura.', false, true) +
-      step(proc, 'G 0', 'Blocco', 'Nessuna eparina di ponte, né prima né dopo. Nell’intervallo periprocedurale è indicata un’adeguata tromboprofilassi per TVP.', true) +
+      step(proc ? new Date(proc.getTime() - 5 * DAYMS) : null, 'G−5', 'Last warfarin dose', 'Withhold 5 days before the selected date.', true) +
+      step(null, 'INR', 'INR check', 'Measured and normalized according to the local laboratory reference range before needle placement.', false, true) +
+      step(proc, 'G 0', 'Block', 'No heparin bridging before or after the procedure. Appropriate DVT thromboprophylaxis is indicated during the peri-procedural period.', true) +
       '</div>' +
-      '<div class="v-gate"><b>Perché no.</b> ' + esc(BRIDGE.protocol.accp) + '</div>';
+      '<div class="v-gate"><b>Why not.</b> ' + esc(BRIDGE.protocol.accp) + '</div>';
   } else {
     var g5 = proc ? new Date(proc.getTime() - 5 * DAYMS) : null;
     var lastL = proc ? atHour(new Date(proc.getTime() - DAYMS), 8) : null;
     var gapH = proc && lastL ? (proc - lastL) / 3600e3 : null;
-    var dose = pt.weight ? (pt.weight * 1).toFixed(0) + ' mg ×2/die (1 mg/kg × ' + pt.weight + ' kg)' : null;
+    var dose = pt.weight ? (pt.weight * 1).toFixed(0) + ' mg twice daily (1 mg/kg × ' + pt.weight + ' kg)' : null;
 
     tl = '<div class="tl">' +
-      step(g5, 'G−5', 'Ultima dose di warfarin', 'Scegliere prima la data della procedura, poi sospendere il warfarin 5 giorni prima.', true) +
-      step(null, 'INR-guidato', 'Inizio EBPM', 'L’enoxaparina si inizia <b>quando l’INR è sceso sotto il limite inferiore del range target</b>. Non è un giorno fisso del calendario: l’app non lo inventa. ' + (dose ? 'Dose: <b>' + esc(dose) + '</b>.' : '<b>Inserisci il peso</b> per la dose.'), false, true) +
-      step(lastL, 'G−1', 'Ultima dose di EBPM', 'La mattina del giorno precedente la procedura.', true) +
-      step(proc, 'G 0', 'Blocco', 'INR misurato e normalizzato. Vale anche l’intervallo dell’EBPM a dose alta: almeno 24 h.', true) +
+      step(g5, 'G−5', 'Last warfarin dose', 'Select the procedure date first, then withhold warfarin 5 days beforehand.', true) +
+      step(null, 'INR-guided', 'Start LMWH', 'Start enoxaparin <b>when the INR falls below the lower limit of the target range</b>. This is not a fixed calendar day; the app does not invent one. ' + (dose ? 'Dose: <b>' + esc(dose) + '</b>.' : '<b>Enter the patient\'s weight</b> to calculate the dose.'), false, true) +
+      step(lastL, 'G−1', 'Last LMWH dose', 'On the morning of the day before the procedure.', true) +
+      step(proc, 'G 0', 'Block', 'INR measured and normalized. The high-dose LMWH interval also applies: at least 24 hours.', true) +
       '</div>';
 
     var pre = [];
-    if (crcl !== null && crcl < 30) pre.push('<b>ClCr ' + crcl.toFixed(0) + ' mL/min: sotto la soglia di 30.</b> ASRA indica di usare in alternativa ENF endovena.');
-    if (pt.weight === null) pre.push('Serve il peso per la dose di enoxaparina.');
-    tl += '<div class="v-gate"><b>Prerequisiti EBPM.</b> ' + esc(BRIDGE.protocol.prereq) +
+    if (crcl !== null && crcl < 30) pre.push('<b>CrCl ' + crcl.toFixed(0) + ' mL/min: below the threshold of 30.</b> ASRA indicates IV UFH as an alternative.');
+    if (pt.weight === null) pre.push('The patient\'s weight is required to calculate the enoxaparin dose.');
+    tl += '<div class="v-gate"><b>LMWH prerequisites.</b> ' + esc(BRIDGE.protocol.prereq) +
       (pre.length ? '<br><br>' + pre.join('<br>') : '') + '</div>';
 
     if (gapH !== null && gapH < 24) {
-      tl += '<div class="v-flag"><b>Le due regole ASRA si scontrano sull’orologio.</b> Ultima EBPM la mattina del giorno prima (assumo le 08:00) e procedura alle ' +
-        esc(fmtWhen(proc).split('· ')[1]) + ' danno <b>' + esc(fmtDur(gapH)) + '</b> di intervallo: sotto le <b>24 h</b> richieste per l’EBPM a dose alta. Anticipa l’ultima dose o sposta la procedura. ' +
-        '<br><br><b>Inferenza dell’app:</b> ASRA scrive “la mattina”, senza un’ora. Ho assunto le 08:00.</div>';
+      tl += '<div class="v-flag"><b>The two ASRA rules conflict on timing.</b> Last LMWH dose on the morning of the previous day (assumed to be 08:00) and the procedure at ' +
+        esc(fmtWhen(proc).split('· ')[1]) + ' give an interval of <b>' + esc(fmtDur(gapH)) + '</b>: less than the <b>24 hours</b> required for high-dose LMWH. Give the last dose earlier or postpone the procedure. ' +
+        '<br><br><b>App-specific assumption:</b> ASRA says “in the morning” without specifying a time. 08:00 has been assumed.</div>';
     } else if (gapH !== null) {
-      tl += '<div class="v-gate" style="background:var(--clear-bg);border-left-color:var(--clear)"><b style="color:var(--clear)">Le due regole sono coerenti.</b> Ultima EBPM la mattina del giorno prima (assumo le 08:00) → <b>' +
-        esc(fmtDur(gapH)) + '</b> fino alla procedura: le 24 h richieste per l’EBPM a dose alta sono coperte. <br><br><b>Inferenza dell’app:</b> ASRA scrive “la mattina”, senza un’ora. Ho assunto le 08:00.</div>';
+      tl += '<div class="v-gate" style="background:var(--clear-bg);border-left-color:var(--clear)"><b style="color:var(--clear)">The two rules are consistent.</b> Last LMWH dose on the morning of the previous day (assumed 08:00) → <b>' +
+        esc(fmtDur(gapH)) + '</b> until the procedure: the required 24 hours for high-dose LMWH are covered. <br><br><b>App-specific assumption:</b> ASRA says “in the morning” without specifying a time. 08:00 has been assumed.</div>';
     }
   }
 
@@ -645,34 +645,34 @@ function renderVka() {
 
     '<div class="guide">' +
       '<div class="src"><div class="src-head"><span class="src-name">ASRA PM · 5ª ed., Tab. 3</span>' +
-      '<span class="src-val">rischio ' + esc(BRIDGE.levels[level].label.toLowerCase()) + '</span></div><div class="src-body">' +
+      '<span class="src-val">risk ' + esc(BRIDGE.levels[level].label.toLowerCase()) + '</span></div><div class="src-body">' +
       '<p>' + esc(BRIDGE.protocol.accp) + (dec.specificText ? ' ' + esc(dec.specificText) : '') + '</p>' +
-      '<div class="cite">' + esc(META.sources.A.full) + ' · doi:' + esc(META.sources.A.doi) + '<br>Tab. 3 adattata da Douketis et al.</div></div></div>' +
-      (ind === 'valve' || ind === 'af' ? '<div class="src"><div class="src-head"><span class="src-name">Fattori di rischio maggiori per ictus</span><span class="src-val">nota † Tab. 3</span></div>' +
+      '<div class="cite">' + esc(META.sources.A.full) + ' · doi:' + esc(META.sources.A.doi) + '<br>Table 3 adapted from Douketis et al.</div></div></div>' +
+      (ind === 'valve' || ind === 'af' ? '<div class="src"><div class="src-head"><span class="src-name">Major stroke risk factors</span><span class="src-val">nota † Tab. 3</span></div>' +
         '<div class="src-body"><p>' + esc(BRIDGE.strokeRF) + '</p></div></div>' : '') +
-      (ind === 'vte' ? '<div class="src"><div class="src-head"><span class="src-name">Neoplasia ad alto rischio di TEV</span><span class="src-val">nota ‡ Tab. 3</span></div>' +
+      (ind === 'vte' ? '<div class="src"><div class="src-head"><span class="src-name">Cancer with high VTE risk</span><span class="src-val">nota ‡ Tab. 3</span></div>' +
         '<div class="src-body"><p>' + esc(BRIDGE.cancerHigh) + '</p></div></div>' : '') +
     '</div>' +
 
-    '<details class="more" open><summary>Fase post-operatoria — qui le fonti si contraddicono</summary><div class="more-body">' +
+    '<details class="more" open><summary>Postoperative phase — the guidelines conflict here</summary><div class="more-body">' +
       '<h3>ASRA <span class="grade">' + esc(BRIDGE.post.asra.grade) + '</span></h3>' +
       '<p>' + esc(BRIDGE.post.asra.restart) + '</p><p>' + esc(BRIDGE.post.asra.catheter) + '</p>' +
       '<h3>ESAIC/ESRA <span class="grade">' + esc(BRIDGE.post.esaic.grade) + '</span></h3>' +
       '<p>' + esc(BRIDGE.post.esaic.text) + '</p>' +
       '<p style="font-family:var(--mono);font-size:11px;color:var(--ink-3)">' + esc(BRIDGE.post.esaic.rec) + '</p>' +
-      '<h3>Ripresa dell’EBPM terapeutica</h3><p>' + esc(BRIDGE.post.lmwhResume) + '</p>' +
+      '<h3>Ripresa dell’LMWH therapeutic</h3><p>' + esc(BRIDGE.post.lmwhResume) + '</p>' +
     '</div></details>' +
 
-    '<div class="diverge"><b>La contraddizione, in chiaro.</b> ' + esc(BRIDGE.post.divergence) + '</div>' +
+    '<div class="diverge"><b>The contradiction, clearly stated.</b> ' + esc(BRIDGE.post.divergence) + '</div>' +
 
-    '<div class="v-flag" style="border-radius:var(--r);border:1px solid var(--wait);border-left-width:3px;margin-bottom:12px"><b>Un buco nelle fonti.</b> ' + esc(BRIDGE.post.gap) + '</div>' +
+    '<div class="v-flag" style="border-radius:var(--r);border:1px solid var(--wait);border-left-width:3px;margin-bottom:12px"><b>An evidence gap.</b> ' + esc(BRIDGE.post.gap) + '</div>' +
 
-    '<details class="more"><summary>Cosa questo modulo non fa</summary><div class="more-body">' +
+    '<details class="more"><summary>What this module does not do</summary><div class="more-body">' +
       '<p>' + esc(BRIDGE.scope) + '</p>' +
-      '<h3>La tabella è un punto di partenza, non un verdetto</h3>' +
-      '<p>Gli autori di ASRA dichiarano la Tabella 3 come stratificazione <b>empirica</b>, da combinare con il giudizio clinico che incorpora i fattori individuali del paziente e quelli legati alla chirurgia. L’app calcola la fascia; non conosce il rischio emorragico dell’intervento, che è l’altra metà della decisione.</p>' +
-      '<h3>Il bridging non è neutro</h3>' +
-      '<p>ASRA registra che l’entusiasmo per il bridging si è raffreddato: il rischio tromboembolico non è sempre migliorato, mentre i tassi di sanguinamento perioperatorio sono aumentati. Per questo il default di questo modulo è <b>non embricare</b>, e il ponte compare solo quando le fonti lo sostengono.</p>' +
+      '<h3>The table is a starting point, not a verdict</h3>' +
+      '<p>ASRA describes Table 3 as an <b>empirical</b> risk stratification to be combined with clinical judgement, including patient-specific and surgery-related factors. The app calculates the category; it does not know the bleeding risk of the operation, which is the other half of the decision.</p>' +
+      '<h3>Bridging is not neutral</h3>' +
+      '<p>ASRA notes that enthusiasm for bridging has declined: thromboembolic risk has not consistently improved, while perioperative bleeding rates have increased. Therefore, the default in this module is <b>do not bridge</b>; bridging is shown only where supported by the cited sources.</p>' +
     '</div></details>';
 
   stopTick();
@@ -686,15 +686,15 @@ function step(when, tag, title, desc, key, soft) {
 
 
 /* ============================================================
-   10b. Ponte antiaggregante — ESAIC R17/R20 + farmacologia ASRA
+   10b. Antiplatelet bridging — ESAIC R17/R20 + farmacologia ASRA
    ============================================================ */
 function buildMode() {
   var box = $('#segMode');
   box.innerHTML =
     '<div><input type="radio" name="bmode" id="bm-vka" value="vka" checked>' +
-    '<label for="bm-vka">Anticoagulante orale<span class="s">AVK → EBPM, prima del blocco</span></label></div>' +
+    '<label for="bm-vka">Oral anticoagulant<span class="s">VKA → LMWH, before the block</span></label></div>' +
     '<div><input type="radio" name="bmode" id="bm-dapt" value="dapt">' +
-    '<label for="bm-dapt">Doppia antiaggregazione<span class="s">catetere in sede → tirofiban / cangrelor</span></label></div>';
+    '<label for="bm-dapt">Dual antiplatelet therapy<span class="s">catheter in situ → tirofiban / cangrelor</span></label></div>';
   box.onchange = function (e) {
     state.bmode = e.target.value;
     $('#modeVka').hidden = state.bmode !== 'vka';
@@ -718,7 +718,7 @@ function buildDapt() {
   Object.keys(D.agents).forEach(function (k) {
     var d = el('div');
     d.innerHTML = '<input type="radio" name="agent" id="ag-' + k + '" value="' + k + '" ' + (state.agent === k ? 'checked' : '') + '>' +
-      '<label for="ag-' + k + '">' + esc(D.agents[k].label) + '<span class="s">stop ' + D.agents[k].stop + ' h prima</span></label>';
+      '<label for="ag-' + k + '">' + esc(D.agents[k].label) + '<span class="s">stop ' + D.agents[k].stop + ' hours before</span></label>';
     g.appendChild(d);
   });
   g.onchange = function (e) { state.agent = e.target.value; render(); };
@@ -743,11 +743,11 @@ function renderDapt() {
   if (state.load) {
     out.innerHTML =
       '<div class="verdict is-clear"><div class="v-head">' +
-        '<div class="v-state">Finestra aperta adesso</div>' +
-        '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">Rimuovi subito</div>' +
-        '<div class="v-line">' + esc(D.loading) + ' Nessun ponte: la finestra è farmacocinetica e si chiude da sola.</div>' +
+        '<div class="v-state">Window open now</div>' +
+        '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">Remove immediately</div>' +
+        '<div class="v-line">' + esc(D.loading) + ' No bridge: this is a pharmacokinetic window that closes on its own.</div>' +
       '</div>' +
-      '<div class="v-gate"><b>Il conto alla rovescia è già partito.</b> Il vantaggio esiste solo finché il clopidogrel non ha raggiunto il pieno effetto. ESAIC non quantifica questa finestra e l’app non la inventa: ASRA colloca lo steady state a 2–15 h con un carico di 300–600 mg. Se l’occasione è passata, togli la spunta e usa il ponte.</div></div>' +
+      '<div class="v-gate"><b>The countdown has already started.</b> The opportunity exists only until the clopidogrel reaches its full effect. ESAIC does not quantify this window and the app does not invent one: ASRA places steady state at 2–15 hours after a 300–600 mg loading dose. If this window has passed, clear the checkbox and use the bridging pathway.</div></div>' +
       srcDapt(D) + daptTail(D);
     stopTick(); return;
   }
@@ -759,36 +759,36 @@ function renderDapt() {
   var lead = events[0].h;
 
   var tl = '<div class="tl">' +
-    '<div class="tl-step soft"><div class="tl-dot"></div><div class="tl-when">Per tutto il ponte</div>' +
-    '<div class="tl-t">Aspirina 100 mg</div><div class="tl-d">' + esc(D.aspirin) + '</div></div>' +
+    '<div class="tl-step soft"><div class="tl-dot"></div><div class="tl-when">Throughout bridging</div>' +
+    '<div class="tl-t">Aspirin 100 mg</div><div class="tl-d">' + esc(D.aspirin) + '</div></div>' +
     events.map(function (e) {
       return step(rem ? new Date(rem.getTime() - e.h * 3600e3) : null, '−' + e.h + ' h', e.t, esc(e.d), e.key);
     }).join('') +
-    step(rem, 'Rimozione', 'Rimozione del catetere', 'Monitoraggio neurologico dopo la rimozione. ' + esc(D.monitor), true) +
-    step(rem, 'Dopo', 'Ripresa dell’antiaggregante orale', esc(D.next) + ' ' + esc(D.nextDose), false, true) +
+    step(rem, 'Removal', 'Catheter removal', 'Neurological monitoring after removal. ' + esc(D.monitor), true) +
+    step(rem, 'After', 'Restart oral antiplatelet therapy', esc(D.next) + ' ' + esc(D.nextDose), false, true) +
     '</div>';
 
-  /* interazione recettoriale con il cangrelor */
+  /* interazione recettoriale con the cangrelor */
   var flag = '';
   if (state.agent === 'cangrelor') {
     var blocked = D.p2y12[state.p2y].blockedByCangrelor;
-    flag = '<div class="' + (blocked ? 'v-flag' : 'v-gate') + '"><b>' + esc(D.p2y12[state.p2y].label) + ' + cangrelor: attenzione al recettore.</b> ' +
+    flag = '<div class="' + (blocked ? 'v-flag' : 'v-gate') + '"><b>' + esc(D.p2y12[state.p2y].label) + ' + cangrelor: receptor interaction.</b> ' +
       (blocked ? D.cangrelorInteraction.blocked : D.cangrelorInteraction.ok) +
-      '<br><br>Qui le due fonti si incastrano bene: il cangrelor si ferma ' + ag.stop + ' h prima della rimozione (ESAIC) e ' +
+      '<br><br>The two sources align here: cangrelor is stopped ' + ag.stop + ' hours before catheter removal (ESAIC) and ' +
       (blocked
-        ? 'il ' + esc(D.p2y12[state.p2y].label.toLowerCase()) + ' va dato subito dopo la sospensione (ASRA) — ma ESAIC vuole la dose successiva solo <b>dopo</b> la rimozione. Le due si conciliano dando il ' + esc(D.p2y12[state.p2y].label.toLowerCase()) + ' <b>al momento della rimozione</b>' + (rem ? ', cioè alle <b class="mono">' + esc(fmtWhen(rem)) + '</b>' : '') + ': è la prima occasione che soddisfa entrambe.'
-        : 'il ticagrelor può essere ripreso già durante l’infusione (ASRA), ma ESAIC vuole la dose successiva solo dopo la rimozione. Vale il vincolo più restrittivo: dopo la rimozione.') +
+        ? 'the ' + esc(D.p2y12[state.p2y].label.toLowerCase()) + ' should be given immediately after discontinuation (ASRA), but ESAIC requires the next dose only <b>after</b> removal. The two recommendations can be reconciled by giving ' + esc(D.p2y12[state.p2y].label.toLowerCase()) + ' <b>at the time of catheter removal</b>' + (rem ? '; that is, at <b class="mono">' + esc(fmtWhen(rem)) + '</b>' : '') + ': this is the first time that satisfies both recommendations.'
+        : 'ticagrelor may be restarted during the infusion (ASRA), but ESAIC requires the next dose only after catheter removal. The more restrictive condition applies: restart after removal.') +
       '</div>';
   }
   flag += '<div class="v-gate">' + esc(ag.cross) + '</div>';
 
   out.innerHTML =
     '<div class="verdict is-wait"><div class="v-head">' +
-      '<div class="v-state">Ponte antiaggregante</div>' +
-      '<div class="v-num">' + esc(fmtDur(lead)) + '<u>di preavviso</u></div>' +
-      '<div class="v-line">È l’anticipo con cui devi iniziare a fermare le cose per arrivare alla rimozione' +
-      (rem ? ' delle <b class="mono">' + esc(fmtWhen(rem)) + '</b>' : '') + '. Lo detta ' + esc(events[0].t.replace('Stop ', '')) + '.' +
-      (rem ? ' Prima azione: <b class="mono">' + esc(fmtWhen(new Date(rem.getTime() - lead * 3600e3))) + '</b>.' : ' Inserisci l’ora della rimozione per gli orari.') +
+      '<div class="v-state">Antiplatelet bridging</div>' +
+      '<div class="v-num">' + esc(fmtDur(lead)) + '<u>lead time</u></div>' +
+      '<div class="v-line">This is how far in advance you need to start withholding the relevant agents before catheter removal' +
+      (rem ? ' for <b class="mono">' + esc(fmtWhen(rem)) + '</b>' : '') + '. The timing is determined by ' + esc(events[0].t.replace('Stop ', '')) + '.' +
+      (rem ? ' First action: <b class="mono">' + esc(fmtWhen(new Date(rem.getTime() - lead * 3600e3))) + '</b>.' : ' Enter the removal time to calculate the schedule.') +
       '</div></div>' + tl + flag + '</div>' + srcDapt(D) + daptTail(D);
   stopTick();
 }
@@ -805,12 +805,12 @@ function srcDapt(D) {
 
 function daptTail(D) {
   return '<div class="v-flag" style="border-radius:var(--r);border:1px solid var(--wait);border-left-width:3px;margin-bottom:12px">' +
-    '<b>Tutto 2C.</b> ' + esc(D.gap) + '</div>' +
-    '<details class="more"><summary>Lo scenario</summary><div class="more-body">' +
+    '<b>All recommendations are grade 2C.</b> ' + esc(D.gap) + '</div>' +
+    '<details class="more"><summary>The scenario</summary><div class="more-body">' +
     '<p>' + esc(D.scenario) + '</p>' +
-    '<h3>Ripresa del cangrelor</h3><p>' + esc(D.cangrelorInteraction.restart) + '</p>' +
-    '<h3>Blocchi profondi ad alto rischio</h3><p>I blocchi di plesso lombare, sciatico parasacrale e infraclavicolare sono controindicati con gli inibitori del P2Y12. Con aspirina ad alta dose vanno eseguiti solo se l’analisi rischio–beneficio resta favorevole. [ESAIC]</p>' +
-    '<h3>Catetere in sede sotto altri parenterali</h3><p>Per inibitori diretti della trombina parenterali, prostaglandine o inibitori GP IIb/IIIa a indicazione urgente con catetere in sede, ESAIC raccomanda gestione interdisciplinare, dosaggi di laboratorio e monitoraggio neurologico. Il catetere può essere rimosso dopo aver sospeso i farmaci a breve durata d’azione per 4–5 emivite (per esempio argatroban 4 h, prostaciclina 1 h). [E, R21, 2C]</p>' +
+    '<h3>Restarting cangrelor</h3><p>' + esc(D.cangrelorInteraction.restart) + '</p>' +
+    '<h3>High-risk deep blocks</h3><p>Lumbar plexus, parasacral sciatic and infraclavicular blocks are contraindicated with P2Y12 inhibitors. With high-dose aspirin, they should be performed only if the risk–benefit assessment remains favourable. [ESAIC]</p>' +
+    '<h3>Catheter in situ with other parenteral agents</h3><p>For urgent indications involving parenteral direct thrombin inhibitors, prostaglandins or GP IIb/IIIa inhibitors while a catheter is in place, ESAIC recommends multidisciplinary management, laboratory assays and neurological monitoring. The catheter may be removed after short-acting drugs have been withheld for 4–5 half-lives (e.g. argatroban 4 hours, prostacyclin 1 hour). [E, R21, 2C]</p>' +
     '</div></details>';
 }
 
@@ -854,12 +854,12 @@ if (typeof document !== 'undefined' && document.querySelector('#segBlock')) {
   $('#crUnit').addEventListener('change', render);
   $('#segSex').addEventListener('change', render);
 
-  $('#ver').textContent = 'dati v' + META.version;
+  $('#ver').textContent = 'data version ' + META.version;
   $('#colophon').innerHTML =
-    'Intervallo v' + META.version + ' · dati aggiornati al ' + META.built + '<br>' +
+    'Intervalra v' + META.version + ' · data updated ' + META.built + '<br>' +
     esc(META.sources.A.full) + ' · doi:' + esc(META.sources.A.doi) + '<br>' +
     esc(META.sources.E.full) + ' · doi:' + esc(META.sources.E.doi) + '<br>' +
-    'Nessun testo delle linee guida è riprodotto verbatim: i contenuti sono parafrasi in italiano.';
+    'No guideline text is reproduced verbatim; the content is paraphrased in English.';
 
   render();
 

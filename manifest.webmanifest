@@ -1,19 +1,42 @@
 {
-  "name": "Intervallo — sospensione antitrombotici e blocchi",
-  "short_name": "Intervallo",
-  "description": "Intervallo libero da terapia prima di un blocco neurassiale o periferico. ASRA PM 5ª ed. 2025 e ESAIC/ESRA 2022.",
+  "name": "Intervalra – English | Regional Anaesthesia & Anticoagulation",
+  "short_name": "Intervalra",
+  "description": "Clinical reference for antithrombotic management before neuraxial and peripheral regional anaesthesia. ASRA PM 5th edition 2025 and ESAIC/ESRA 2022.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#eff2f1",
-  "theme_color": "#14202b",
-  "lang": "it",
-  "categories": ["medical", "productivity"],
+  "background_color": "#f2f7f7",
+  "theme_color": "#0e2932",
+  "lang": "en",
+  "categories": [
+    "medical",
+    "productivity"
+  ],
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

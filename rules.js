@@ -1,5 +1,5 @@
 /* ============================================================
-   rules.js — dati delle linee guida, separati dalla UI.
+   rules.js — dati delle linee guida, separati dalla IU.
    Fonti codificate:
    [A] Kopp SL, Vandermeulen E, McBane RD, Perlas A, Leffert L, Horlocker T.
        Regional anesthesia in the patient receiving antithrombotic or
@@ -10,36 +10,36 @@
        Eur J Anaesthesiol 2022;39:100-132. doi:10.1097/EJA.0000000000001600
 
    NOTA: nessun testo delle linee guida e' riprodotto verbatim.
-   I contenuti testuali sono parafrasi in italiano; i valori numerici,
-   le soglie e i gradi di raccomandazione sono dati fattuali.
+   I contenuti testuali are English paraphrases; i values numerici,
+   the soglie e i gradi di raccomandazione are dati fattuali.
    ============================================================ */
 
 const META = {
-  version: '1.2.0',
+  version: '1.2.0-en',
   built: '2026-07-17',
   sources: {
     A: {
-      short: 'ASRA PM, 5ª ed.',
+      short: 'ASRA PM, 5th ed.',
       full: 'Kopp SL et al. Reg Anesth Pain Med 2025;0:1–29',
       doi: '10.1136/rapm-2024-105766',
-      note: 'Pubblicata online il 29/01/2025 (con correction notice). Supera la 4ª ed. 2018.'
+      note: 'Published online on 29 Jan 2025 (with correction notice). Supersedes the 4th edition (2018).'
     },
     E: {
       short: 'ESAIC/ESRA',
       full: 'Kietaibl S et al. Eur J Anaesthesiol 2022;39:100–132',
       doi: '10.1097/EJA.0000000000001600',
-      note: 'Linee guida europee congiunte, 2022.'
+      note: 'Joint European guidelines, 2022.'
     }
   }
 };
 
 /* ------------------------------------------------------------
    TIPI DI RISULTATO
-   hours   : intervallo fisso in ore
-   days    : intervallo fisso in giorni
-   range   : intervallo min–max (unit: 'h' | 'd')
-   lab     : nessun intervallo fisso, serve un valore di laboratorio
-   against : blocco sconsigliato (con eventuale via d'uscita)
+   hours   : interval fisso in hours
+   days    : interval fisso in days
+   range   : interval min–max (unit: 'h' | 'd')
+   lab     : no interval fisso, is required a value di laboratorio
+   against : block not recommended (with eventuale via d'uscita)
    zero    : nessun intervallo richiesto
    ------------------------------------------------------------ */
 
@@ -53,7 +53,7 @@ const T = {
 };
 
 /* `when` : condizioni valutate in ordine, la prima che matcha vince.
-   crclMin = ClCr >= n ; crclMax = ClCr < n ; ageMin = eta >= n */
+   crclMin = CrCl >= n ; crclMax = CrCl < n ; ageMin = eta >= n */
 
 const DRUGS = [
 
@@ -62,314 +62,314 @@ const DRUGS = [
     id: 'apixaban',
     label: 'Apixaban',
     brand: 'Eliquis',
-    group: 'DOAC — inibitore diretto del fattore Xa',
+    group: 'DOAC — direct factor Xa inhibitor',
     renal: 'optional',
-    assay: 'Livello plasmatico di apixaban < 30 ng/mL, oppure attività anti-Xa ≤ 0,1 UI/mL.',
+    assay: 'Apixaban plasma level < 30 ng/mL, or anti-Xa activity ≤ 0.1 IU/mL.',
     doses: [
-      { id: 'low', label: 'Dose bassa', hint: '2,5 mg ×2/die — profilassi TVP dopo PTA/PTG; riduzione del rischio di recidiva di TVP/EP dopo terapia iniziale.' },
-      { id: 'high', label: 'Dose alta', hint: '5 mg ×2/die (FANV) · 10 mg ×2/die ×7 gg poi 5 mg ×2/die (trattamento TVP/EP) · 2,5 mg ×2/die se ≥2 fra: età ≥80, peso <60 kg, creatinina ≥1,5 mg/dL.' }
+      { id: 'low', label: 'Low dose', hint: '2.5 mg twice daily — DVT prophylaxis after hip/knee arthroplasty; reduction of recurrent DVT/PE risk after initial treatment.' },
+      { id: 'high', label: 'High dose', hint: '5 mg twice daily (NVAF) · 10 mg twice daily for 7 days, then 5 mg twice daily (DVT/PE treatment) · 2.5 mg twice daily if ≥2 apply: age ≥80, weight <60 kg, creatinine ≥1.5 mg/dL.' }
     ],
     deep: {
       low: {
-        A: [{ when: {}, r: T.h(36, { grade: 'IIC', text: 'Sospendere la dose bassa di apixaban almeno 36 h prima del blocco neurassiale o profondo. Se l’intervallo è < 36 h, valutare il dosaggio plasmatico o l’attività anti-Xa.' }) }],
-        E: [{ when: {}, r: T.h(36, { grade: '1C', text: 'Ultima assunzione almeno 36 h prima della procedura neurassiale.' }) }]
+        A: [{ when: {}, r: T.h(36, { grade: 'IIC', text: 'Withhold low-dose apixaban for at least 36 hours before a neuraxial or deep block. If the interval is < 36 hours, consider a plasma drug level or anti-Xa activity.' }) }],
+        E: [{ when: {}, r: T.h(36, { grade: '1C', text: 'Last dose at least 36 hours before the neuraxial procedure.' }) }]
       },
       high: {
-        A: [{ when: {}, r: T.h(72, { grade: 'IIC', text: 'Sospendere la dose alta di apixaban almeno 72 h prima del blocco neurassiale o profondo. Se l’intervallo è < 72 h, valutare il dosaggio plasmatico o l’attività anti-Xa. Nessun aggiustamento per funzione renale previsto da ASRA per l’apixaban.' }) }],
+        A: [{ when: {}, r: T.h(72, { grade: 'IIC', text: 'Withhold high-dose apixaban for at least 72 hours before a neuraxial or deep block. If the interval is < 72 hours, consider a plasma drug level or anti-Xa activity. ASRA does not specify a renal-function adjustment for apixaban.' }) }],
         E: [
-          { when: { crclMax: 30 }, r: T.lab({ grade: '2C', text: 'Con ClCr < 30 mL/min la procedura può essere eseguita se il dosaggio di laboratorio appropriato rientra nel range normale del laboratorio locale.' }) },
-          { when: {}, r: T.h(72, { grade: '1C', text: 'Ultima assunzione almeno 72 h prima della procedura neurassiale.' }) }
+          { when: { crclMax: 30 }, r: T.lab({ grade: '2C', text: 'With CrCl < 30 mL/min, the procedure may be performed if the appropriate laboratory assay is within the local laboratory\'s normal range.' }) },
+          { when: {}, r: T.h(72, { grade: '1C', text: 'Last dose at least 72 hours before the neuraxial procedure.' }) }
         ]
       }
     },
     resume: {
-      low: { A: { text: 'Puntura o rimozione del catetere almeno 6 h prima della prima dose postoperatoria.', grade: 'IIC' } },
-      high: { A: { text: 'Puntura o rimozione del catetere almeno 24 h prima della prima dose postoperatoria.', grade: 'IIC' } }
+      low: { A: { text: 'Needle placement or catheter removal at least 6 hours before the first postoperative dose.', grade: 'IIC' } },
+      high: { A: { text: 'Needle placement or catheter removal at least 24 hours before the first postoperative dose.', grade: 'IIC' } }
     },
     catheter: {
-      low: 'Se una dose bassa viene somministrata inavvertitamente con catetere in sede: sospendere ≥ 36 h prima della rimozione, oppure documentare livello < 30 ng/mL o anti-Xa ≤ 0,1 UI/mL. [A, IIC]',
-      high: 'Se una dose alta viene somministrata inavvertitamente con catetere in sede: sospendere ≥ 72 h prima della rimozione, oppure documentare livello < 30 ng/mL o anti-Xa ≤ 0,1 UI/mL. [A, IIC]'
+      low: 'If a low dose is inadvertently administered with a catheter in place: withhold for at least 36 hours before removal, or document a drug level < 30 ng/mL or anti-Xa ≤ 0.1 IU/mL. [A, IIC]',
+      high: 'If a high dose is inadvertently administered with a catheter in place: withhold for at least 72 hours before removal, or document a drug level < 30 ng/mL or anti-Xa ≤ 0.1 IU/mL. [A, IIC]'
     },
-    extra: ['Puntura traumatica: il produttore raccomanda di ritardare di 48 h la dose successiva di apixaban. [A]']
+    extra: ['Traumatic needle placement: the manufacturer recommends delaying the next apixaban dose by 48 hours. [A]']
   },
 
   {
     id: 'rivaroxaban',
     label: 'Rivaroxaban',
     brand: 'Xarelto',
-    group: 'DOAC — inibitore diretto del fattore Xa',
+    group: 'DOAC — direct factor Xa inhibitor',
     renal: 'required',
-    assay: 'Livello plasmatico di rivaroxaban < 30 ng/mL, oppure attività anti-Xa ≤ 0,1 UI/mL.',
+    assay: 'Rivaroxaban plasma level < 30 ng/mL, or anti-Xa activity ≤ 0.1 IU/mL.',
     doses: [
-      { id: 'low', label: 'Dose bassa', hint: '10 mg/die (profilassi TVP dopo PTA/PTG; profilassi VTE nel paziente medico; recidiva TVP/EP) · 2,5 mg ×2/die + ASA (CAD/PAD).' },
-      { id: 'high', label: 'Dose alta', hint: '20 mg/die (FANV; 15 mg/die se ClCr 15–50) · 15 mg ×2/die ×21 gg poi 20 mg/die (trattamento TVP/EP).' }
+      { id: 'low', label: 'Low dose', hint: '10 mg/day (DVT prophylaxis after hip/knee arthroplasty; VTE prophylaxis in medically ill patients; recurrent DVT/PE) · 2.5 mg twice daily + aspirin (CAD/PAD).' },
+      { id: 'high', label: 'High dose', hint: '20 mg/day (NVAF; 15 mg/day if CrCl 15–50) · 15 mg twice daily for 21 days, then 20 mg/day (DVT/PE treatment).' }
     ],
     deep: {
       low: {
         A: [
-          { when: { crclMax: 30 }, r: T.h(30, { grade: 'IIC', text: 'Con ClCr < 30 mL/min sospendere la dose bassa di rivaroxaban almeno 30 h prima del blocco.' }) },
-          { when: {}, r: T.h(24, { grade: 'IIC', text: 'Sospendere la dose bassa di rivaroxaban almeno 24 h prima del blocco neurassiale o profondo. Se l’intervallo è < 24 h, valutare il dosaggio plasmatico o l’anti-Xa.' }) }
+          { when: { crclMax: 30 }, r: T.h(30, { grade: 'IIC', text: 'With CrCl < 30 mL/min, withhold low-dose rivaroxaban for at least 30 hours before the block.' }) },
+          { when: {}, r: T.h(24, { grade: 'IIC', text: 'Withhold low-dose rivaroxaban for at least 24 hours before a neuraxial or deep block. If the interval is < 24 hours, consider a plasma drug level or anti-Xa assay.' }) }
         ],
         E: [
-          { when: { crclMax: 30 }, r: T.h(30, { grade: '1C', text: 'Con ClCr < 30 mL/min ultima assunzione almeno 30 h prima.' }) },
-          { when: {}, r: T.h(24, { grade: '1C', text: 'Ultima assunzione almeno 24 h prima della procedura neurassiale.' }) }
+          { when: { crclMax: 30 }, r: T.h(30, { grade: '1C', text: 'With CrCl < 30 mL/min, the last dose should be at least 30 hours before the procedure.' }) },
+          { when: {}, r: T.h(24, { grade: '1C', text: 'Last dose at least 24 hours before the neuraxial procedure.' }) }
         ]
       },
       high: {
-        A: [{ when: {}, r: T.h(72, { grade: 'IIC', text: 'Sospendere la dose alta di rivaroxaban almeno 72 h prima del blocco neurassiale o profondo. Se l’intervallo è < 72 h, valutare il dosaggio plasmatico o l’anti-Xa. Nessun aggiustamento per funzione renale previsto da ASRA per la dose alta.' }) }],
+        A: [{ when: {}, r: T.h(72, { grade: 'IIC', text: 'Withhold high-dose rivaroxaban for at least 72 hours before a neuraxial or deep block. If the interval is < 72 hours, consider a plasma drug level or anti-Xa assay. ASRA does not specify a renal adjustment for the high dose.' }) }],
         E: [
-          { when: { crclMax: 30 }, r: T.lab({ grade: '2C', text: 'Con ClCr < 30 mL/min la procedura può essere eseguita se il dosaggio di laboratorio appropriato rientra nel range normale del laboratorio locale.' }) },
-          { when: {}, r: T.h(72, { grade: '1C', text: 'Ultima assunzione almeno 72 h prima della procedura neurassiale.' }) }
+          { when: { crclMax: 30 }, r: T.lab({ grade: '2C', text: 'With CrCl < 30 mL/min, the procedure may be performed if the appropriate laboratory assay is within the local laboratory\'s normal range.' }) },
+          { when: {}, r: T.h(72, { grade: '1C', text: 'Last dose at least 72 hours before the neuraxial procedure.' }) }
         ]
       }
     },
     resume: {
-      low: { A: { text: 'Puntura o rimozione del catetere almeno 6 h prima della prima dose postoperatoria.', grade: 'IIC' } },
-      high: { A: { text: 'Puntura o rimozione del catetere almeno 24 h prima della prima dose postoperatoria.', grade: 'IIC' } }
+      low: { A: { text: 'Needle placement or catheter removal at least 6 hours before the first postoperative dose.', grade: 'IIC' } },
+      high: { A: { text: 'Needle placement or catheter removal at least 24 hours before the first postoperative dose.', grade: 'IIC' } }
     },
     catheter: {
-      low: 'Dose bassa somministrata inavvertitamente con catetere in sede: sospendere ≥ 24 h (30 h se ClCr < 30) prima della rimozione, oppure documentare livello < 30 ng/mL o anti-Xa ≤ 0,1 UI/mL. [A, IIC]',
-      high: 'Dose alta somministrata inavvertitamente con catetere in sede: sospendere ≥ 72 h prima della rimozione, oppure documentare livello < 30 ng/mL o anti-Xa ≤ 0,1 UI/mL. [A, IIC]'
+      low: 'If a low dose is inadvertently administered with a catheter in place: withhold for ≥24 hours (30 hours if CrCl <30) before removal, or document a drug level <30 ng/mL or anti-Xa ≤0.1 IU/mL. [A, IIC]',
+      high: 'If a high dose is inadvertently administered with a catheter in place: withhold for ≥72 hours before removal, or document a drug level <30 ng/mL or anti-Xa ≤0.1 IU/mL. [A, IIC]'
     },
-    extra: ['Puntura traumatica: il produttore raccomanda di ritardare di 24 h la dose successiva di rivaroxaban. [A]']
+    extra: ['Traumatic needle placement: the manufacturer recommends delaying the next rivaroxaban dose by 24 hours. [A]']
   },
 
   {
     id: 'edoxaban',
     label: 'Edoxaban',
     brand: 'Lixiana / Savaysa',
-    group: 'DOAC — inibitore diretto del fattore Xa',
+    group: 'DOAC — direct factor Xa inhibitor',
     renal: 'optional',
-    assay: 'Livello plasmatico di edoxaban < 30 ng/mL, oppure attività anti-Xa ≤ 0,1 UI/mL.',
+    assay: 'Edoxaban plasma level < 30 ng/mL, or anti-Xa activity ≤ 0.1 IU/mL.',
     doses: [
-      { id: 'low', label: 'Dose bassa', hint: 'Non esiste un’indicazione approvata per edoxaban a dose bassa.', unavailable: 'ASRA 5ª ed. rileva che non esiste indicazione approvata per l’edoxaban a dose bassa. Seleziona “Dose alta”.' },
-      { id: 'high', label: 'Dose alta', hint: '60 mg/die (FANV, ClCr >50–≤95; non usare se ClCr >95) · 30 mg/die se ClCr 15–50, peso ≤60 kg o inibitori della P-gp · trattamento TVP/EP 60 mg/die.' }
+      { id: 'low', label: 'Low dose', hint: 'There is no approved indication for low-dose edoxaban.', unavailable: 'ASRA 5th edition notes that there is no approved indication for low-dose edoxaban. Select “High dose”.' },
+      { id: 'high', label: 'High dose', hint: '60 mg/day (NVAF, CrCl >50–≤95; do not use if CrCl >95) · 30 mg/day if CrCl 15–50, body weight ≤60 kg or P-gp inhibitors · DVT/PE treatment 60 mg/day.' }
     ],
     deep: {
       high: {
-        A: [{ when: {}, r: T.h(72, { grade: 'IIC', text: 'Sospendere la dose alta di edoxaban almeno 72 h prima del blocco neurassiale o profondo. Se l’intervallo è < 72 h, valutare il dosaggio plasmatico o l’anti-Xa. Mancano dati specifici sull’edoxaban: la raccomandazione si basa sul profilo farmacocinetico e sull’opinione di esperti.' }) }],
+        A: [{ when: {}, r: T.h(72, { grade: 'IIC', text: 'Withhold high-dose edoxaban for at least 72 hours before a neuraxial or deep block. If the interval is < 72 hours, consider a plasma drug level or anti-Xa assay. Specific edoxaban data are lacking; this recommendation is based on pharmacokinetics and expert opinion.' }) }],
         E: [
-          { when: { crclMax: 30 }, r: T.lab({ grade: '2C', text: 'Con ClCr < 30 mL/min la procedura può essere eseguita se il dosaggio di laboratorio appropriato rientra nel range normale del laboratorio locale.' }) },
-          { when: {}, r: T.h(72, { grade: '1C', text: 'Ultima assunzione almeno 72 h prima della procedura neurassiale.' }) }
+          { when: { crclMax: 30 }, r: T.lab({ grade: '2C', text: 'With CrCl < 30 mL/min, the procedure may be performed if the appropriate laboratory assay is within the local laboratory\'s normal range.' }) },
+          { when: {}, r: T.h(72, { grade: '1C', text: 'Last dose at least 72 hours before the neuraxial procedure.' }) }
         ]
       }
     },
     resume: {
-      high: { A: { text: 'Puntura o rimozione del catetere almeno 24 h prima della prima dose postoperatoria.', grade: 'IIC' } }
+      high: { A: { text: 'Needle placement or catheter removal at least 24 hours before the first postoperative dose.', grade: 'IIC' } }
     },
     catheter: {
-      high: 'Dose alta somministrata inavvertitamente con catetere in sede: sospendere ≥ 72 h prima della rimozione, oppure documentare livello < 30 ng/mL o anti-Xa ≤ 0,1 UI/mL. [A, IIC]'
+      high: 'If a high dose is inadvertently administered with a catheter in place: withhold for ≥72 hours before removal, or document a drug level <30 ng/mL or anti-Xa ≤0.1 IU/mL. [A, IIC]'
     },
-    extra: ['ASRA non riporta raccomandazioni sulla puntura traumatica per l’edoxaban. [A]']
+    extra: ['ASRA does not provide recommendations on traumatic needle placement for edoxaban. [A]']
   },
 
-  /* ===================== DOAC — inibitore diretto della trombina ===================== */
+  /* ===================== DOAC — direct thrombin inhibitor ===================== */
   {
     id: 'dabigatran',
     label: 'Dabigatran',
     brand: 'Pradaxa',
-    group: 'DOAC — inibitore diretto della trombina',
+    group: 'DOAC — direct thrombin inhibitor',
     renal: 'required',
-    assay: 'Livello plasmatico di dabigatran < 30 ng/mL (dTT). PT e aPTT non sono utilizzabili per quantificarlo.',
+    assay: 'Dabigatran plasma level < 30 ng/mL (dTT). PT and aPTT cannot be used to quantify dabigatran.',
     doses: [
-      { id: 'low', label: 'Dose bassa', hint: '110 mg il 1º giorno poi 220 mg/die — profilassi TVP/EP dopo PTA (ClCr > 30).' },
-      { id: 'high', label: 'Dose alta', hint: '150 mg ×2/die (FANV, ClCr > 30; trattamento TVP/EP) · 75 mg ×2/die se ClCr 15–30 o ClCr 30–50 con inibitori P-gp.' }
+      { id: 'low', label: 'Low dose', hint: '110 mg on day 1, then 220 mg/day — DVT/PE prophylaxis after hip arthroplasty (CrCl >30).' },
+      { id: 'high', label: 'High dose', hint: '150 mg twice daily (NVAF, CrCl >30; DVT/PE treatment) · 75 mg twice daily if CrCl 15–30 or CrCl 30–50 with P-gp inhibitors.' }
     ],
     deep: {
       low: {
         A: [
-          { when: { crclMax: 30 }, r: T.against({ grade: 'IIC', escape: true, text: 'Con ClCr < 30 mL/min ASRA sconsiglia il blocco neurassiale o profondo, a meno che non sia disponibile un dosaggio plasmatico di dabigatran < 30 ng/mL.' }) },
-          { when: {}, r: T.h(48, { grade: 'IIC', text: 'Sospendere la dose bassa di dabigatran almeno 48 h prima del blocco neurassiale o profondo. Se l’intervallo è < 48 h, valutare il dosaggio plasmatico.' }) }
+          { when: { crclMax: 30 }, r: T.against({ grade: 'IIC', escape: true, text: 'With CrCl <30 mL/min, ASRA advises against neuraxial or deep blocks unless a dabigatran plasma level <30 ng/mL is available.' }) },
+          { when: {}, r: T.h(48, { grade: 'IIC', text: 'Withhold low-dose dabigatran for at least 48 hours before a neuraxial or deep block. If the interval is < 48 hours, consider a plasma drug level.' }) }
         ],
-        E: [{ when: {}, r: T.h(48, { grade: '1C', text: 'Ultima assunzione almeno 48 h prima della procedura neurassiale.' }) }]
+        E: [{ when: {}, r: T.h(48, { grade: '1C', text: 'Last dose at least 48 hours before the neuraxial procedure.' }) }]
       },
       high: {
         A: [
-          { when: { crclMax: 30 }, r: T.against({ grade: 'IIC', escape: true, text: 'Con ClCr < 30 mL/min ASRA sconsiglia il blocco neurassiale o profondo, a meno che non sia disponibile un dosaggio plasmatico di dabigatran < 30 ng/mL.' }) },
-          { when: { crclMin: 30, crclMax: 50 }, r: T.h(120, { grade: 'IIC', text: 'Con ClCr 30–49 mL/min sospendere la dose alta di dabigatran per 120 h prima del blocco. Se l’intervallo è < 120 h, valutare il dosaggio plasmatico.' }) },
-          { when: { crclMin: 50 }, r: T.h(72, { grade: 'IIC', text: 'Con ClCr ≥ 50 mL/min sospendere la dose alta di dabigatran almeno 72 h prima del blocco. Se l’intervallo è < 72 h, valutare il dosaggio plasmatico.' }) }
+          { when: { crclMax: 30 }, r: T.against({ grade: 'IIC', escape: true, text: 'With CrCl <30 mL/min, ASRA advises against neuraxial or deep blocks unless a dabigatran plasma level <30 ng/mL is available.' }) },
+          { when: { crclMin: 30, crclMax: 50 }, r: T.h(120, { grade: 'IIC', text: 'With CrCl 30–49 mL/min, withhold high-dose dabigatran for 120 hours before the block. If the interval is <120 hours, consider a plasma drug level.' }) },
+          { when: { crclMin: 50 }, r: T.h(72, { grade: 'IIC', text: 'With CrCl ≥50 mL/min, withhold high-dose dabigatran for at least 72 hours before the block. If the interval is <72 hours, consider a plasma drug level.' }) }
         ],
         E: [
-          { when: { crclMax: 50 }, r: T.lab({ grade: '2C', text: 'Con ClCr < 50 mL/min la procedura può essere eseguita se il tempo di trombina rientra nel range normale del laboratorio locale (o livello < 30 ng/mL).' }) },
-          { when: {}, r: T.h(72, { grade: '1C', text: 'Ultima assunzione almeno 72 h prima della procedura neurassiale.' }) }
+          { when: { crclMax: 50 }, r: T.lab({ grade: '2C', text: 'With CrCl <50 mL/min, the procedure may be performed if thrombin time is within the local laboratory\'s normal range (or drug level <30 ng/mL).' }) },
+          { when: {}, r: T.h(72, { grade: '1C', text: 'Last dose at least 72 hours before the neuraxial procedure.' }) }
         ]
       }
     },
     resume: {
-      low: { A: { text: 'Puntura o rimozione del catetere almeno 6 h prima della prima dose postoperatoria.', grade: 'IIC' } },
-      high: { A: { text: 'Puntura o rimozione del catetere almeno 24 h prima della prima dose postoperatoria.', grade: 'IIC' } }
+      low: { A: { text: 'Needle placement or catheter removal at least 6 hours before the first postoperative dose.', grade: 'IIC' } },
+      high: { A: { text: 'Needle placement or catheter removal at least 24 hours before the first postoperative dose.', grade: 'IIC' } }
     },
     catheter: {
-      low: 'Dose bassa somministrata inavvertitamente con catetere in sede: sospendere ≥ 48 h prima della rimozione, oppure documentare livello < 30 ng/mL. [A, IIC]',
-      high: 'Dose alta somministrata inavvertitamente con catetere in sede: sospendere ≥ 72 h (120 h se ClCr 30–49) prima della rimozione, oppure documentare livello < 30 ng/mL. [A, IIC]'
+      low: 'If a low dose is inadvertently administered with a catheter in place: withhold for ≥48 hours before removal, or document a drug level <30 ng/mL. [A, IIC]',
+      high: 'If a high dose is inadvertently administered with a catheter in place: withhold for ≥72 hours (120 hours if CrCl 30–49) before removal, or document a drug level <30 ng/mL. [A, IIC]'
     },
-    extra: ['ASRA non riporta raccomandazioni sulla puntura traumatica per il dabigatran. [A]']
+    extra: ['ASRA does not provide recommendations on traumatic needle placement for dabigatran. [A]']
   },
 
-  /* ===================== AVK ===================== */
+  /* ===================== VKA ===================== */
   {
     id: 'warfarin',
     label: 'Warfarin',
     brand: 'Coumadin',
-    group: 'Antagonista della vitamina K',
+    group: 'Vitamin K antagonist',
     renal: 'no',
-    gate: 'INR misurato e normalizzato secondo il range del laboratorio locale.',
-    doses: [{ id: 'std', label: 'Dose terapeutica', hint: 'Qualsiasi dose in terapia cronica.' }],
+    gate: 'INR measured and normalized according to the local laboratory reference range.',
+    doses: [{ id: 'std', label: 'Therapeutic dose', hint: 'Any dose used for chronic therapy.' }],
     deep: {
       std: {
-        A: [{ when: {}, r: T.d(5, { grade: 'IB', gate: true, text: 'Sospendere il warfarin 5 giorni prima della procedura programmata e misurare l’INR, che deve essere normalizzato (range normale del laboratorio locale) prima della puntura. Il tempo non basta: serve il valore.' }) }],
-        E: [{ when: {}, r: T.d(5, { grade: '1C/2C', gate: true, text: 'La procedura neurassiale va eseguita quando l’AVK è sospeso e l’INR è rientrato nel range normale del laboratorio locale (es. 1,1), indipendentemente dall’INR target. Proposta un’ultima assunzione 5 giorni prima (2C). Un INR < 1,5 può essere accettabile nel singolo paziente dopo analisi rischio–beneficio (2C).' }) }]
+        A: [{ when: {}, r: T.d(5, { grade: 'IB', gate: true, text: 'Withhold warfarin for 5 days before the planned procedures and measure the INR. The INR must be normalized (within the local laboratory\'s normal range) before needle placement. Time alone is not sufficient; the laboratory value is required.' }) }],
+        E: [{ when: {}, r: T.d(5, { grade: '1C/2C', gate: true, text: 'Perform the neuraxial procedures after the VKA has been withheld and the INR has returned to the local laboratory\'s normal range (e.g. 1.1), irrespective of the target INR. A last dose 5 days before is suggested (2C). An INR < 1.5 may be acceptable in an individual patient after risk–benefit assessment (2C).' }) }]
       }
     },
     resume: {
-      std: { A: { text: 'Rimuovere i cateteri neurassiali con INR < 1,5. Con INR 1,5–3 il rischio di mantenere il catetere è ignoto: mantenere o rimuovere con cautela monitorando INR e durata della terapia. Con INR > 3 ridurre o sospendere la dose se il catetere è in sede (grado IA). Valutazione neurologica per almeno 48 h dopo la rimozione.', grade: 'IIC/IA' } }
+      std: { A: { text: 'Remove neuraxial catheters with an INR < 1.5. With an INR of 1.5–3, the risk of maintaining the catheter is unknown: maintain or remove cautiously while monitoring the INR and duration of therapy. With an INR > 3, reduce or withhold the dose if the catheter is in place (grade IA). Perform neurological assessment for at least 48 hours after removal.', grade: 'IIC/IA' } }
     },
     catheter: {
-      std: 'Durante analgesia peridurale con warfarin a dose bassa: monitorare l’INR quotidianamente. Test neurologici sensitivo-motori di routine; soluzione analgesica calibrata per minimizzare il blocco motorio. [A, IIC/IC]'
+      std: 'During epidural analgesia with low-dose warfarin: monitor the INR daily. Perform routine sensory and motor neurological testing; adjust the analgesic solution to minimize motor block. [A, IIC/IC]'
     },
     extra: [
-      'INR ≤ 1,4 in pazienti mai esposti al warfarin non comporta aumento del rischio di sanguinamento spinale. [A]',
-      'Acenocumarolo (Sintrom): ESAIC propone un’ultima assunzione 3 giorni prima; fenprocumone 7 giorni. Il criterio resta l’INR normalizzato. [E, 2C]'
+      'INR ≤1.4 in patients never exposed to warfarin does not increase the risk of spinal bleeding. [A]',
+      'Acenocoumarol (Sintrom): ESAIC suggests a last dose 3 days before; phenprocoumon 7 days before. A normalized INR remains the criterion. [E, 2C]'
     ]
   },
 
-  /* ===================== EBPM ===================== */
+  /* ===================== LMWH ===================== */
   {
     id: 'lmwh-low',
-    label: 'EBPM — dose bassa',
+    label: 'LMWH — low dose',
     brand: 'Enoxaparina, dalteparina, nadroparina, tinzaparina',
-    group: 'Eparina a basso peso molecolare',
+    group: 'Low-molecular-weight heparin',
     renal: 'required',
-    assay: 'Attività anti-Xa ≤ 0,1 UI/mL (livello accettabile non determinato; ASRA suggerisce questa soglia).',
-    doses: [{ id: 'std', label: 'Dose bassa (profilattica)', hint: 'Enoxaparina 40 mg/die o 30 mg ×2/die · dalteparina 5000 UI/die · ESAIC: ≤ 50 UI anti-Xa/kg/die.' }],
+    assay: 'Anti-Xa activity ≤ 0.1 IU/mL (an acceptable level has not been established; ASRA suggests this threshold).',
+    doses: [{ id: 'std', label: 'Low dose (prophylactic)', hint: 'Enoxaparina 40 mg/day o 30 mg twice daily · dalteparina 5000 IU/die · ESAIC: ≤ 50 IU anti-Xa/kg/die.' }],
     deep: {
       std: {
-        A: [{ when: {}, r: T.h(12, { grade: 'IC', text: 'La puntura deve avvenire almeno 12 h dopo la dose bassa di EBPM. Se l’intervallo è < 12 h, valutare l’attività anti-Xa (2C). ASRA non prevede un prolungamento fisso per l’insufficienza renale, ma suggerisce di considerare l’anti-Xa residuo nell’anziano, nel grande obeso e nell’insufficienza renale severa.' }) }],
+        A: [{ when: {}, r: T.h(12, { grade: 'IC', text: 'Needle placement should occur at least 12 hours after a low dose of LMWH. If the interval is < 12 hours, consider anti-Xa activity (2C). ASRA does not specify a fixed extension for renal impairment, but suggests considering residual anti-Xa activity in older adults, patients with severe obesity, and those with severe renal impairment.' }) }],
         E: [
-          { when: { crclMax: 30 }, r: T.h(24, { grade: '1C', text: 'Con ClCr < 30 mL/min dimezzare la dose bassa di EBPM oppure raddoppiare l’intervallo libero a 24 h.' }) },
-          { when: {}, r: T.h(12, { grade: '1C', text: 'Ultima somministrazione almeno 12 h prima della procedura neurassiale.' }) }
+          { when: { crclMax: 30 }, r: T.h(24, { grade: '1C', text: 'With CrCl < 30 mL/min, halve the low dose of LMWH or double the drug-free interval to 24 hours.' }) },
+          { when: {}, r: T.h(12, { grade: '1C', text: 'Last administration at least 12 hours before the neuraxial procedure.' }) }
         ]
       }
     },
     resume: {
-      std: { A: { text: 'Dose bassa ×2/die: prima dose il giorno successivo e comunque ≥ 12 h dopo la puntura; il catetere va rimosso prima di iniziare l’EBPM e la somministrazione ritardata di 4 h dopo la rimozione. Dose bassa monosomministrazione: prima dose ≥ 12 h dopo la puntura, seconda non prima di 24 h dalla prima; il catetere può essere mantenuto e va rimosso 12 h dopo l’ultima dose, con dose successiva ≥ 4 h dopo la rimozione.', grade: 'IC' } }
+      std: { A: { text: 'Low dose twice daily: give the first dose the following day and at least 12 hours after needle placement; remove the catheter before starting LMWH and delay administration for 4 hours after removal. Once-daily low dose: first dose ≥12 hours after needle placement, second dose no sooner than 24 hours after the first; the catheter may remain in place and should be removed 12 hours after the last dose, with the next dose ≥4 hours after removal.', grade: 'IC' } }
     },
     catheter: {
-      std: 'Con catetere neurassiale in sede è sconsigliata la somministrazione concomitante di farmaci che alterano l’emostasi (antiaggreganti, eparina standard, destrano), qualunque sia il regime di EBPM (grado IA). Se la terapia con EBPM è > 4 giorni, controllare la conta piastrinica prima della puntura (grado IC). [A]'
+      std: 'With a neuraxial catheter in place, concomitant administration of drugs that affect haemostasis (antiplatelet agents, standard heparin, dextran) is discouraged, regardless of the LMWH regimen (grade IA). If LMWH therapy exceeds 4 days, check the platelet count before needle placement (grade IC). [A]'
     },
-    extra: ['Sangue durante il posizionamento di ago o catetere: non impone il rinvio dell’intervento, ma si suggerisce di ritardare di 24 h l’inizio dell’EBPM, discutendone con il chirurgo. [A, IIC]']
+    extra: ['Blood encountered during needle or catheter placement does not require cancellation of surgery, but delaying LMWH initiation by 24 hours is suggested, after discussion with the surgeon. [A, IIC]']
   },
 
   {
     id: 'lmwh-high',
-    label: 'EBPM — dose alta',
+    label: 'LMWH — high dose',
     brand: 'Enoxaparina, dalteparina, tinzaparina',
-    group: 'Eparina a basso peso molecolare',
+    group: 'Low-molecular-weight heparin',
     renal: 'required',
-    assay: 'Attività anti-Xa ≤ 0,1 UI/mL (livello accettabile non determinato; ASRA suggerisce questa soglia).',
-    doses: [{ id: 'std', label: 'Dose alta (terapeutica / bridging)', hint: 'Enoxaparina 1 mg/kg ×2/die o 1,5 mg/kg/die · dalteparina 120 UI/kg ×2/die o 200 UI/kg/die · tinzaparina 175 UI/kg/die · ESAIC: > 50 UI anti-Xa/kg/die.' }],
+    assay: 'Anti-Xa activity ≤ 0.1 IU/mL (an acceptable level has not been established; ASRA suggests this threshold).',
+    doses: [{ id: 'std', label: 'High dose (therapeutic / bridging)', hint: 'Enoxaparina 1 mg/kg twice daily o 1,5 mg/kg/die · dalteparina 120 IU/kg twice daily o 200 IU/kg/die · tinzaparina 175 IU/kg/die · ESAIC: > 50 IU anti-Xa/kg/die.' }],
     deep: {
       std: {
-        A: [{ when: {}, r: T.h(24, { grade: 'IC', text: 'Con dosi alte (terapeutiche) di EBPM la puntura o il posizionamento del catetere vanno ritardati di almeno 24 h. Se l’intervallo è < 24 h, considerare l’anti-Xa, in particolare oltre i 75 anni e con ClCr ≤ 30 mL/min (IIC). Con insufficienza renale moderata (ClCr 30–49) o severa (< 30) l’ultima dose andrebbe dimezzata.' }) }],
+        A: [{ when: {}, r: T.h(24, { grade: 'IC', text: 'With high (therapeutic) LMWH doses, needle placement or catheter insertion should be delayed for at least 24 hours. If the interval is < 24 hours, consider anti-Xa testing, particularly in patients over 75 years and with CrCl ≤ 30 mL/min (IIC). In moderate (CrCl 30–49) or severe (< 30) renal impairment, the last dose should be halved.' }) }],
         E: [
-          { when: { crclMax: 30 }, r: T.h(48, { grade: '1C', text: 'Con ClCr < 30 mL/min dimezzare la dose alta di EBPM oppure raddoppiare l’intervallo libero a 48 h; in alternativa attendere il valore target di laboratorio (anti-Xa ≤ 0,1 UI/mL).' }) },
-          { when: {}, r: T.h(24, { grade: '1C', text: 'Ultima somministrazione almeno 24 h prima della procedura neurassiale.' }) }
+          { when: { crclMax: 30 }, r: T.h(48, { grade: '1C', text: 'With CrCl < 30 mL/min, halve the high dose of LMWH or double the drug-free interval to 48 hours; alternatively, wait until the laboratory target is reached (anti-Xa ≤ 0.1 IU/mL).' }) },
+          { when: {}, r: T.h(24, { grade: '1C', text: 'Last administration at least 24 hours before the neuraxial procedure.' }) }
         ]
       }
     },
     resume: {
-      std: { A: { text: 'L’EBPM a dose alta può essere ripresa 24 h dopo chirurgia non ad alto rischio emorragico e 48–72 h dopo chirurgia ad alto rischio emorragico. I cateteri neurassiali vanno rimossi 4 h prima della prima dose postoperatoria, e la prima dose postoperatoria va data almeno 24 h dopo la puntura o il posizionamento del catetere — vale l’intervallo più lungo fra i due.', grade: 'IC' } }
+      std: { A: { text: 'High-dose LMWH may be restarted 24 hours after surgery that is not at high bleeding risk and 48–72 hours after high-bleeding-risk surgery. Remove neuraxial catheters 4 hours before the first postoperative dose; the first postoperative dose must also be at least 24 hours after needle placement or catheter insertion — use whichever interval is longer.', grade: 'IC' } }
     },
     catheter: {
-      std: 'ESAIC: EBPM ad alta dose, AVK, DOAC ed eparina non frazionata ad alta dose non vanno somministrati con un catetere neurassiale in sede; nel frattempo si può usare una dose bassa di EBPM. [E, 2C]'
+      std: 'ESAIC: high-dose LMWH, VKA, DOACs and high-dose unfractionated heparin should not be administered while a neuraxial catheter is in place; low-dose LMWH may be used in the meantime. [E, 2C]'
     },
     extra: [
-      'Studi osservazionali recenti: una quota significativa di pazienti mantiene anti-Xa dosabile a 24 h dall’ultima dose alta. In un trial prospettico 2023 (n=103) il tempo mediano perché l’anti-Xa scendesse sotto 0,2 UI/mL è risultato 31,5 h. [A]',
-      'Terapia con EBPM > 4 giorni: controllare la conta piastrinica prima della puntura (rischio di HIT). [A, IC]'
+      'Recent observational studies: a significant proportion of patients have measurable anti-Xa activity 24 hours after the last high dose. In a 2023 prospective trial (n=103), the median time for anti-Xa to fall below 0.2 IU/mL was 31.5 hours. [A]',
+      'LMWH therapy >4 days: check the platelet count before needle placement (risk of HIT). [A, IC]'
     ]
   },
 
-  /* ===================== ENF ===================== */
+  /* ===================== UFH ===================== */
   {
     id: 'ufh-iv',
-    label: 'ENF endovenosa',
-    brand: 'Eparina sodica e.v.',
-    group: 'Eparina non frazionata',
+    label: 'IV unfractionated heparin',
+    brand: 'IV sodium heparin',
+    group: 'Unfractionated heparin',
     renal: 'no',
-    gate: 'Stato coagulativo valutato e normale (aPTT / anti-Xa / ACT nel range del laboratorio locale).',
-    doses: [{ id: 'std', label: 'Infusione o boli e.v.', hint: 'Qualsiasi regime endovenoso.' }],
+    gate: 'Coagulation status assessed and normal (aPTT / anti-Xa / ACT within the local laboratory reference range).',
+    doses: [{ id: 'std', label: 'IV infusion or bolus', hint: 'Any intravenous regimen.' }],
     deep: {
       std: {
-        A: [{ when: {}, r: T.range(4, 6, 'h', { grade: 'IA', gate: true, text: 'Sospendere l’infusione di eparina per almeno 4–6 h e verificare che lo stato coagulativo sia normale prima del blocco neurassiale o profondo. Ritardare la risomministrazione e.v. di almeno 1 h dopo la puntura.' }) }],
-        E: [{ when: {}, r: T.h(6, { grade: '2C', gate: true, text: 'ENF ad alta dose: la procedura può essere eseguita quando anti-Xa, aPTT o ACT sono rientrati nel range normale del laboratorio locale; è proposta un’ultima somministrazione e.v. almeno 6 h prima. Per ENF a dose bassa e.v. (≤ 100 UI/kg/die): 4 h.' }) }]
+        A: [{ when: {}, r: T.range(4, 6, 'h', { grade: 'IA', gate: true, text: 'Stop the heparin infusion for at least 4–6 hours and verify normal coagulation status before a neuraxial or deep block. Delay IV re-administration for at least 1 hour after needle placement.' }) }],
+        E: [{ when: {}, r: T.h(6, { grade: '2C', gate: true, text: 'High-dose UFH: the procedure may be performed when anti-Xa, aPTT or ACT have returned to the local laboratory\'s normal range; a last IV administration at least 6 hours beforehand is suggested. For low-dose IV UFH (≤100 IU/kg/day): 4 hours.' }) }]
       }
     },
     resume: {
-      std: { A: { text: 'Ritardare l’eparina e.v. di almeno 1 h dopo il posizionamento dell’ago. Rimuovere il catetere 4–6 h dopo l’ultima dose e dopo valutazione dello stato coagulativo; rieparinizzare 1 h dopo la rimozione. Monitorare il paziente nel postoperatorio per il blocco motorio e usare la minima concentrazione di anestetico locale utile a evidenziare precocemente un ematoma.', grade: 'IA' } }
+      std: { A: { text: 'Delay IV heparin for at least 1 hour after needle placement. Remove the catheter 4–6 hours after the last dose and after coagulation status has been assessed; restart heparin 1 hour after removal. Monitor for motor block postoperatively and use the lowest effective local anaesthetic concentration to detect a haematoma early.', grade: 'IA' } }
     },
     catheter: {
-      std: 'Non è suggerito mantenere cateteri neurassiali o di plesso profondo in corso di anticoagulazione piena in cardiochirurgia. Se l’eparinizzazione è imprevista, monitorare lo stato neurologico e usare la minima concentrazione di anestetico locale. [A, IIC]'
+      std: 'Maintaining neuraxial or deep plexus catheters during full anticoagulation in cardiac surgery is not suggested. If heparinization is unexpected, monitor neurological status and use the lowest effective local anaesthetic concentration. [A, IIC]'
     },
     extra: [
-      'Terapia con ENF > 4 giorni: controllare la conta piastrinica prima del blocco o della rimozione del catetere (HIT). [A, IC]',
-      'Puntura ematica o difficoltosa: non ci sono dati a sostegno della cancellazione obbligatoria del caso. Comunicare con il chirurgo e decidere caso per caso. [A, IA]',
-      'L’anestesia neurassiale non è raccomandata in corso di anticoagulazione ad alta dose e bypass cardiopolmonare. [A]'
+      'UFH therapy >4 days: check the platelet count before block placement or catheter removal (HIT). [A, IC]',
+      'Bloody or difficult needle placement: there is no evidence supporting mandatory cancellation of the case. Communicate with the surgeon and make an individualized decision. [A, IA]',
+      'Neuraxial anaesthesia is not recommended during high-dose anticoagulation and cardiopulmonary bypass. [A]'
     ]
   },
 
   {
     id: 'ufh-sc-low',
-    label: 'ENF sottocute — dose bassa',
-    brand: 'Eparina calcica / sodica s.c.',
-    group: 'Eparina non frazionata',
+    label: 'Subcutaneous UFH — low dose',
+    brand: 'Subcutaneous calcium / sodium heparin',
+    group: 'Unfractionated heparin',
     renal: 'no',
-    gate: 'In alternativa all’attesa: stato coagulativo valutato e normale.',
-    doses: [{ id: 'std', label: '5000 UI ×2 o ×3/die', hint: 'Tromboprofilassi. ESAIC: ≤ 200 UI/kg/die s.c.' }],
+    gate: 'In alternativa all’waiting: stato coagulativo valutato e normale.',
+    doses: [{ id: 'std', label: '5000 IU ×2 o three times daily', hint: 'Thromboprophylaxis. ESAIC: ≤200 IU/kg/day SC.' }],
     deep: {
       std: {
-        A: [{ when: {}, r: T.range(4, 6, 'h', { grade: 'IIC', text: 'Con ENF s.c. a dose bassa preoperatoria (5000 UI ×2 o ×3/die) la puntura deve avvenire almeno 4–6 h dopo la somministrazione, oppure con stato coagulativo valutato e normale.' }) }],
-        E: [{ when: {}, r: T.h(4, { grade: '1C', text: 'Ultima somministrazione almeno 4 h prima della procedura neurassiale.' }) }]
+        A: [{ when: {}, r: T.range(4, 6, 'h', { grade: 'IIC', text: 'With preoperative low-dose SC UFH (5,000 IU twice or three times daily), needle placement should occur at least 4–6 hours after administration, or after coagulation status has been assessed and found normal.' }) }],
+        E: [{ when: {}, r: T.h(4, { grade: '1C', text: 'Last administration at least 4 hours before the neuraxial procedure.' }) }]
       }
     },
     resume: {
-      std: { A: { text: 'Non c’è controindicazione a mantenere un catetere neurassiale con ENF a dose bassa. Rimuovere il catetere almeno 4–6 h dopo la somministrazione; l’eparina successiva può essere data subito dopo la rimozione.', grade: 'IIC' } }
+      std: { A: { text: 'There is no contraindication to maintaining a neuraxial catheter with low-dose UFH. Remove the catheter at least 4–6 hours after administration; the next heparin dose may be given immediately after removal.', grade: 'IIC' } }
     },
-    catheter: { std: 'Revisione quotidiana della terapia per identificare altri farmaci che agiscono sull’emostasi (antiaggreganti, EBPM, anticoagulanti orali). [A, IB]' },
-    extra: ['Terapia con ENF > 4 giorni: controllare la conta piastrinica prima del blocco o della rimozione del catetere (HIT). [A, IC]']
+    catheter: { std: 'Review medication daily to identify other drugs that affect haemostasis (antiplatelet agents, LMWH, oral anticoagulants). [A, IB]' },
+    extra: ['UFH therapy >4 days: check the platelet count before block placement or catheter removal (HIT). [A, IC]']
   },
 
   {
     id: 'ufh-sc-high',
-    label: 'ENF sottocute — dose alta',
-    brand: 'Eparina calcica / sodica s.c.',
-    group: 'Eparina non frazionata',
+    label: 'Subcutaneous UFH — high dose',
+    brand: 'Subcutaneous calcium / sodium heparin',
+    group: 'Unfractionated heparin',
     renal: 'no',
-    gate: 'Conferma di stato coagulativo normale (aPTT).',
+    gate: 'Confirmation of normal coagulation status (aPTT).',
     doses: [
-      { id: 'mid', label: '7500–10 000 UI ×2/die o ≤ 20 000 UI/die', hint: 'Dose intermedia.' },
-      { id: 'high', label: '> 10 000 UI per dose o > 20 000 UI/die', hint: 'Dose alta.' }
+      { id: 'mid', label: '7500–10 000 IU twice daily o ≤ 20 000 IU/die', hint: 'Intermediate dose.' },
+      { id: 'high', label: '>10,000 IU per dose or >20,000 IU/day', hint: 'High dose.' }
     ],
     deep: {
       mid: {
-        A: [{ when: {}, r: T.h(12, { grade: 'IIC', gate: true, text: 'Con 7500–10 000 UI ×2/die o una dose giornaliera ≤ 20 000 UI, il blocco neurassiale deve avvenire almeno 12 h dopo la somministrazione s.c., con conferma di stato coagulativo normale.' }) }],
-        E: [{ when: {}, r: T.h(12, { grade: '2C', gate: true, text: 'ENF ad alta dose s.c.: proposta un’ultima somministrazione almeno 12 h prima; la procedura può essere eseguita se anti-Xa, aPTT o ACT sono nel range normale del laboratorio locale.' }) }]
+        A: [{ when: {}, r: T.h(12, { grade: 'IIC', gate: true, text: 'With 7,500–10,000 IU twice daily or a total daily dose ≤20,000 IU, the neuraxial block should occur at least 12 hours after SC administration, with confirmation of normal coagulation status.' }) }],
+        E: [{ when: {}, r: T.h(12, { grade: '2C', gate: true, text: 'High-dose subcutaneous UFH: a last administration at least 12 hours beforehand is suggested; the procedure may be performed if anti-Xa, aPTT or ACT are within the local laboratory\'s normal range.' }) }]
       },
       high: {
-        A: [{ when: {}, r: T.h(24, { grade: 'IIC', gate: true, text: 'Con > 10 000 UI per dose o > 20 000 UI/die, il blocco neurassiale deve avvenire almeno 24 h dopo la somministrazione s.c., con conferma di stato coagulativo normale.' }) }],
-        E: [{ when: {}, r: T.h(12, { grade: '2C', gate: true, text: 'ESAIC non distingue questa fascia: per l’ENF ad alta dose s.c. (> 200 UI/kg/die) propone almeno 12 h e il rientro dei test nel range normale del laboratorio locale.' }) }]
+        A: [{ when: {}, r: T.h(24, { grade: 'IIC', gate: true, text: 'With >10,000 IU per dose or >20,000 IU/day, the neuraxial block should occur at least 24 hours after SC administration, with confirmation of normal coagulation status.' }) }],
+        E: [{ when: {}, r: T.h(12, { grade: '2C', gate: true, text: 'ESAIC does not distinguish this dose category: for high-dose SC UFH (>200 IU/kg/day), it suggests at least 12 hours and return of tests to the local laboratory\'s normal range.' }) }]
       }
     },
     resume: {
-      mid: { A: { text: 'La sicurezza dei cateteri neurassiali con dosi > 5000 UI per volta o > 15 000 UI/die non è stabilita. Valutare rischi e benefici caso per caso, potenziare il monitoraggio neurologico e usare soluzioni che minimizzino il blocco sensitivo-motorio.', grade: 'IIC' } },
-      high: { A: { text: 'La sicurezza dei cateteri neurassiali con dosi > 5000 UI per volta o > 15 000 UI/die non è stabilita. Valutare rischi e benefici caso per caso, potenziare il monitoraggio neurologico e usare soluzioni che minimizzino il blocco sensitivo-motorio.', grade: 'IIC' } }
+      mid: { A: { text: 'The safety of neuraxial catheters with doses >5,000 IU for administration or >15,000 IU/day has not been established. Assess risks and benefits individually, increase neurological monitoring, and use solutions that minimize sensory and motor block.', grade: 'IIC' } },
+      high: { A: { text: 'The safety of neuraxial catheters with doses >5,000 IU for administration or >15,000 IU/day has not been established. Assess risks and benefits individually, increase neurological monitoring, and use solutions that minimize sensory and motor block.', grade: 'IIC' } }
     },
     catheter: {
-      mid: 'Sicurezza non stabilita. Decisione individuale + monitoraggio neurologico potenziato. [A, IIC]',
-      high: 'Sicurezza non stabilita. Decisione individuale + monitoraggio neurologico potenziato. [A, IIC]'
+      mid: 'Safety not established. Individualized decision + enhanced neurological monitoring. [A, IIC]',
+      high: 'Safety not established. Individualized decision + enhanced neurological monitoring. [A, IIC]'
     },
     extra: [
-      'L’effetto dell’ENF non è lineare: dosi > 5000 UI aumentano intensità e durata dell’effetto in modo sproporzionato. [A]',
-      'Terapia con ENF > 4 giorni: controllare la conta piastrinica (HIT). [A, IC]'
+      'The effect of UFH is not linear: doses >5,000 IU disproportionately increase the intensity and duration of the effect. [A]',
+      'UFH therapy >4 days: check the platelet count (HIT). [A, IC]'
     ]
   },
 
@@ -378,101 +378,101 @@ const DRUGS = [
     id: 'fondaparinux',
     label: 'Fondaparinux',
     brand: 'Arixtra',
-    group: 'Inibitore parenterale del fattore Xa',
+    group: 'Parenteral factor Xa inhibitor',
     renal: 'required',
     age: 'required',
-    assay: 'Attività anti-Xa calibrata sul fondaparinux ≤ 0,1 UI/mL.',
+    assay: 'activity anti-Xa calibrata sul fondaparinux ≤ 0,1 IU/mL.',
     elderlyCut: 75,
     doses: [
-      { id: 'low', label: 'Dose bassa', hint: '2,5 mg/die — profilassi VTE.' },
-      { id: 'high', label: 'Dose alta', hint: '5–10 mg/die — trattamento di TVP ed EP acute.' }
+      { id: 'low', label: 'Low dose', hint: '2,5 mg/day — prophylaxis VTE.' },
+      { id: 'high', label: 'High dose', hint: '5–10 mg/day — treatment of acute DVT and PE.' }
     ],
     deep: {
       low: {
         A: [
-          { when: { crclMax: 30 }, r: T.against({ grade: 'IIC', text: 'Con insufficienza renale severa (ClCr < 30 mL/min) ASRA sconsiglia i blocchi neurassiali e di plesso/nervo profondo, per l’emivita di 72 h. Il farmaco è comunque controindicato con ClCr < 30 e nei pazienti < 50 kg.' }) },
-          { when: { crclMin: 30, crclMax: 50 }, r: T.h(58, { grade: 'IIC', text: 'Con insufficienza renale moderata (ClCr 30–50 mL/min) sospendere il fondaparinux per almeno 58 h.' }) },
-          { when: { ageMin: 75 }, r: T.h(42, { grade: 'IIC', ageInferred: true, text: 'Nel paziente anziano con funzione renale normale sospendere la dose bassa (2,5 mg/die) per 42 h.' }) },
-          { when: {}, r: T.h(36, { grade: 'IIC', ageInferred: true, text: 'Nel paziente giovane con funzione renale normale sospendere la dose bassa (2,5 mg/die) per 36 h.' }) }
+          { when: { crclMax: 30 }, r: T.against({ grade: 'IIC', text: 'In severe renal impairment (CrCl <30 mL/min), ASRA advises against neuraxial and deep plexus/peripheral nerve blocks because the half-life is 72 hours. The drug is also contraindicated with CrCl <30 and in patients weighing <50 kg.' }) },
+          { when: { crclMin: 30, crclMax: 50 }, r: T.h(58, { grade: 'IIC', text: 'With moderate renal impairment (CrCl 30–50 mL/min), withhold fondaparinux for at least 58 hours.' }) },
+          { when: { ageMin: 75 }, r: T.h(42, { grade: 'IIC', ageInferred: true, text: 'In older patients with normal renal function, withhold the low dose (2.5 mg/day) for 42 hours.' }) },
+          { when: {}, r: T.h(36, { grade: 'IIC', ageInferred: true, text: 'In younger patients with normal renal function, withhold the low dose (2.5 mg/day) for 36 hours.' }) }
         ],
         E: [
-          { when: { crclMax: 50 }, r: T.h(72, { grade: '1C', text: 'Con ClCr < 50 mL/min l’ultima dose bassa deve precedere di almeno 72 h la procedura, oppure ridurre il fondaparinux a 1,5 mg/die.' }) },
-          { when: {}, r: T.h(36, { grade: '1C', text: 'Ultima somministrazione a dose bassa (≤ 2,5 mg/die) almeno 36 h prima della procedura neurassiale.' }) }
+          { when: { crclMax: 50 }, r: T.h(72, { grade: '1C', text: 'With CrCl <50 mL/min, the last low dose should be at least 72 hours before the procedure, or fondaparinux should be reduced to 1.5 mg/day.' }) },
+          { when: {}, r: T.h(36, { grade: '1C', text: 'Last low-dose administration (≤ 2.5 mg/day) at least 36 hours before the neuraxial procedure.' }) }
         ]
       },
       high: {
         A: [
-          { when: { crclMax: 30 }, r: T.against({ grade: 'IIC', text: 'Fondaparinux controindicato con ClCr < 30 mL/min; ASRA sconsiglia i blocchi neurassiali e profondi per l’emivita di 72 h.' }) },
-          { when: { ageMin: 75 }, r: T.h(105, { grade: 'IIC', ageInferred: true, text: 'Nel paziente anziano con funzione renale normale sospendere la dose alta (5–10 mg/die) per almeno 105 h.' }) },
-          { when: {}, r: T.h(70, { grade: 'IIC', ageInferred: true, text: 'Nel paziente giovane con funzione renale normale sospendere la dose alta (5–10 mg/die) per almeno 70 h.' }) }
+          { when: { crclMax: 30 }, r: T.against({ grade: 'IIC', text: 'Fondaparinux is contraindicated with CrCl < 30 mL/min; ASRA advises against neuraxial and deep blocks because of its 72-hour half-life.' }) },
+          { when: { ageMin: 75 }, r: T.h(105, { grade: 'IIC', ageInferred: true, text: 'In older patients with normal renal function, withhold the high dose (5–10 mg/day) for at least 105 hours.' }) },
+          { when: {}, r: T.h(70, { grade: 'IIC', ageInferred: true, text: 'In younger patients with normal renal function, withhold the high dose (5–10 mg/day) for at least 70 hours.' }) }
         ],
-        E: [{ when: {}, r: T.against({ grade: '1C', escape: true, text: 'Con dosi alte di fondaparinux (> 2,5 mg/die) ESAIC non raccomanda le procedure neurassiali. Se inevitabili (es. rimozione del catetere), eseguirle solo con anti-Xa calibrato rientrato nel range normale del laboratorio locale (2C); è proposto un intervallo di circa 4 giorni (2C).' }) }]
+        E: [{ when: {}, r: T.against({ grade: '1C', escape: true, text: 'With high-dose fondaparinux (> 2.5 mg/day), ESAIC does not recommend neuraxial procedures. If unavoidable (e.g. catheter removal), perform them only when fondaparinux-calibrated anti-Xa has returned to the local laboratory\'s normal range (2C); an interval of approximately 4 days is suggested (2C).' }) }]
       }
     },
     resume: {
-      low: { A: { text: 'I cateteri neurassiali vanno rimossi almeno 6 h prima della prima dose postoperatoria.', grade: 'IIC' } },
-      high: { A: { text: 'I cateteri neurassiali vanno rimossi almeno 6 h prima della prima dose postoperatoria.', grade: 'IIC' } }
+      low: { A: { text: 'Neuraxial catheters should be removed at least 6 hours before the first postoperative dose.', grade: 'IIC' } },
+      high: { A: { text: 'Neuraxial catheters should be removed at least 6 hours before the first postoperative dose.', grade: 'IIC' } }
     },
     catheter: {
-      low: 'Se si considera la puntura prima degli intervalli raccomandati, testare l’attività anti-Xa calibrata sul fondaparinux (≤ 0,1 UI/mL). [A, IIC]',
-      high: 'Se si considera la puntura prima degli intervalli raccomandati, testare l’attività anti-Xa calibrata sul fondaparinux (≤ 0,1 UI/mL). [A, IIC]'
+      low: 'If needle placement is considered before the recommended intervals, test fondaparinux-calibrated anti-Xa activity (≤ 0.1 IU/mL). [A, IIC]',
+      high: 'If needle placement is considered before the recommended intervals, test fondaparinux-calibrated anti-Xa activity (≤ 0.1 IU/mL). [A, IIC]'
     },
     extra: [
-      'Emivita plasmatica: 17 h nel giovane sano, 21 h nell’anziano sano, 29 h con ClCr 30–50, 72 h con ClCr < 30. La protamina non è efficace. [A]',
-      'ASRA non definisce numericamente “giovane” e “anziano”. Questa app usa 75 anni come soglia: è un’inferenza dell’app, non un dato della linea guida.'
+      'Plasma half-life: 17 hours in healthy younger adults, 21 hours in healthy older adults, 29 hours with CrCl 30–50, and 72 hours with CrCl < 30. Protamine is ineffective. [A]',
+      'ASRA does not define “younger” and “older” numerically. This app uses 75 years as the threshold; this is an app-specific inference, not a guideline statement.'
     ]
   },
 
   /* ===================== Antiaggreganti ===================== */
   {
     id: 'aspirin',
-    label: 'Acido acetilsalicilico',
-    brand: 'Aspirina, Cardioaspirin',
-    group: 'Antiaggregante — COX-1',
+    label: 'Acetylsalicylic acid',
+    brand: 'Aspirin, Cardioaspirin',
+    group: 'Antiplatelet — COX-1 inhibitor',
     renal: 'no',
     doses: [
-      { id: 'low', label: 'Dose bassa (< 200 mg/die)', hint: 'Cardioaspirin 100 mg. ESAIC: < 200 mg/die.' },
-      { id: 'high', label: 'Dose alta (≥ 200 mg/die)', hint: 'ESAIC: ≥ 200 mg/die.' }
+      { id: 'low', label: 'Low dose (< 200 mg/day)', hint: 'Cardioaspirin 100 mg. ESAIC: < 200 mg/day.' },
+      { id: 'high', label: 'High dose (≥ 200 mg/day)', hint: 'ESAIC: ≥ 200 mg/day.' }
     ],
     deep: {
       low: {
-        A: [{ when: {}, r: T.zero({ grade: 'IC', text: 'FANS e aspirina non rappresentano un rischio aggiuntivo di sanguinamento maggiore dopo tecniche loco-regionali e non comportano un livello di rischio tale da interferire con l’esecuzione di blocchi neurassiali o di plesso/nervo profondo. Nessuna indicazione specifica su timing della singola iniezione, tecniche con catetere, monitoraggio postoperatorio o timing di rimozione del catetere.' }) }],
-        E: [{ when: {}, r: T.zero({ grade: '1C', text: 'L’aspirina a basse dosi (< 200 mg) non è una controindicazione alle procedure neurassiali, se l’analisi rischio–beneficio è favorevole. L’anestesia spinale single-shot è preferibile alla peridurale (1C).' }) }]
+        A: [{ when: {}, r: T.zero({ grade: 'IC', text: 'NSAIDs and aspirin do not represent an additional risk of major bleeding after regional techniques and do not create a level of risk that interferes with neuraxial or deep plexus/peripheral nerve blocks. There is no specific recommendation for timing of a single injection, catheter techniques, postoperative monitoring or catheter removal.' }) }],
+        E: [{ when: {}, r: T.zero({ grade: '1C', text: 'Low-dose aspirin (< 200 mg) is not a contraindication to neuraxial procedures when the risk–benefit assessment is favourable. Single-shot spinal anaesthesia is preferred to epidural anaesthesia (1C).' }) }]
       },
       high: {
-        A: [{ when: {}, r: T.zero({ grade: 'IC', text: 'ASRA non distingue per dose: FANS e aspirina non creano un livello di rischio tale da interferire con l’esecuzione dei blocchi. Divergenza rispetto a ESAIC, che per dosi ≥ 200 mg propone 3–7 giorni.' }) }],
-        E: [{ when: {}, r: T.range(3, 7, 'd', { grade: '1C', text: 'Con dosi alte di aspirina (≥ 200 mg) l’ultima assunzione dovrebbe precedere di almeno 3 giorni (con conta piastrinica normale), fino a 7 giorni, la procedura neurassiale. Considerare test specifici di funzione piastrinica.' }) }]
+        A: [{ when: {}, r: T.zero({ grade: 'IC', text: 'ASRA does not distinguish by dose: NSAIDs and aspirin do not create a level of risk that interferes with block performance. This differs from ESAIC, which suggests 3–7 days for doses ≥200 mg.' }) }],
+        E: [{ when: {}, r: T.range(3, 7, 'd', { grade: '1C', text: 'With high-dose aspirin (≥ 200 mg), the last dose should be taken at least 3 days (with a normal platelet count), and up to 7 days, before the neuraxial procedure. Consider specific platelet-function testing.' }) }]
       }
     },
     resume: {
-      low: { A: { text: 'Nessuna indicazione specifica di timing. ESAIC: la dose successiva può essere data al punto orario normalmente prescritto.', grade: 'IC' } },
-      high: { A: { text: 'ESAIC: la dose alta successiva può essere somministrata almeno 6 h dopo la procedura neurassiale (2C).', grade: '—' } }
+      low: { A: { text: 'No specific timing recommendation. ESAIC: the next dose may be given at its normally scheduled time.', grade: 'IC' } },
+      high: { A: { text: 'ESAIC: the next high dose may be administered at least 6 hours after the neuraxial procedure (2C).', grade: '—' } }
     },
     catheter: {
-      low: 'Nessuna preoccupazione specifica sul timing di rimozione del catetere. [A, IC]',
-      high: 'Nessuna preoccupazione specifica sul timing di rimozione del catetere secondo ASRA. [A, IC]'
+      low: 'No specific concern regarding catheter-removal timing. [A, IC]',
+      high: 'ASRA has no specific concern regarding catheter-removal timing. [A, IC]'
     },
-    extra: ['I FANS da soli non aumentano significativamente il rischio di ematoma spinale, ma l’associazione con ENF, EBPM, anticoagulanti orali e trombolitici aumenta la frequenza di complicanze emorragiche. [A]']
+    extra: ['NSAIDs alone do not significantly increase the risk of spinal haematoma, but combination with UFH, LMWH, oral anticoagulants and thrombolytics increases the frequency of bleeding complications. [A]']
   },
 
   {
     id: 'clopidogrel',
     label: 'Clopidogrel',
     brand: 'Plavix',
-    group: 'Antiaggregante — tienopiridina, P2Y12',
+    group: 'Antiplatelet — thienopyridine, P2Y12 inhibitor',
     renal: 'no',
-    doses: [{ id: 'std', label: '75 mg/die (o dose di carico)', hint: 'Steady state in 7 giorni con 75 mg/die; in 2–15 h con carico 300–600 mg.' }],
+    doses: [{ id: 'std', label: '75 mg/day (or loading dose)', hint: 'Steady state in 7 days with 75 mg/day; in 2–15 hours with a 300–600 mg loading dose.' }],
     deep: {
       std: {
-        A: [{ when: {}, r: T.range(5, 7, 'd', { grade: 'IIC', text: 'L’intervallo suggerito fra sospensione del clopidogrel e puntura è 5–7 giorni. Gli intervalli riflettono la scheda tecnica e il recupero della funzione piastrinica: la maggior parte dei pazienti recupera al tempo più breve, ma i pazienti ad alto rischio emorragico richiedono intervalli più lunghi.' }) }],
-        E: [{ when: {}, r: T.range(5, 7, 'd', { grade: '1C', text: 'Indipendentemente dalla dose, l’ultima assunzione deve precedere di 5–7 giorni la procedura neurassiale. Una conta piastrinica normale e/o un test di aggregazione possono aiutare a orientarsi verso i 5 giorni.' }) }]
+        A: [{ when: {}, r: T.range(5, 7, 'd', { grade: 'IIC', text: 'The suggested interval between stopping clopidogrel and needle placement is 5–7 days. These intervals reflect product information and platelet-function recovery: most patients recover by the shorter interval, but patients at high bleeding risk require longer intervals.' }) }],
+        E: [{ when: {}, r: T.range(5, 7, 'd', { grade: '1C', text: 'Regardless of dose, the last dose should be 5–7 days before the neuraxial procedure. A normal platelet count and/or platelet aggregation test may help support using the 5-day interval.' }) }]
       }
     },
     resume: {
-      std: { A: { text: 'La tienopiridina può essere ripresa subito dopo la puntura o la rimozione del catetere, purché non venga somministrata una dose di carico. Se viene data una dose di carico, si suggerisce un intervallo di 6 h fra rimozione del catetere e somministrazione.', grade: 'IIC' } }
+      std: { A: { text: 'The thienopyridine may be restarted immediately after needle placement or catheter removal, provided no loading dose is given. If a loading dose is administered, a 6-hour interval between catheter removal and administration is suggested.', grade: 'IIC' } }
     },
     catheter: {
-      std: 'I cateteri neurassiali e di plesso profondo possono essere mantenuti per 1–2 giorni con clopidogrel, purché non venga somministrata una dose di carico (l’effetto antiaggregante non è immediato). [A, IIC]'
+      std: 'Neuraxial and deep plexus catheters may be maintained for 1–2 days with clopidogrel, provided no loading dose is administered (the antiplatelet effect is not immediate). [A, IIC]'
     },
     extra: []
   },
@@ -481,91 +481,91 @@ const DRUGS = [
     id: 'prasugrel',
     label: 'Prasugrel',
     brand: 'Efient',
-    group: 'Antiaggregante — tienopiridina, P2Y12',
+    group: 'Antiplatelet — thienopyridine, P2Y12 inhibitor',
     renal: 'no',
     doses: [{ id: 'std', label: 'Dose standard', hint: '' }],
     deep: {
       std: {
-        A: [{ when: {}, r: T.range(7, 10, 'd', { grade: 'IIC', text: 'L’intervallo suggerito fra sospensione del prasugrel e puntura è 7–10 giorni.' }) }],
-        E: [{ when: {}, r: T.d(7, { grade: '1C', text: 'Indipendentemente dalla dose, l’ultima assunzione deve precedere di 7 giorni la procedura neurassiale.' }) }]
+        A: [{ when: {}, r: T.range(7, 10, 'd', { grade: 'IIC', text: 'The suggested interval between stopping prasugrel and needle placement is 7–10 days.' }) }],
+        E: [{ when: {}, r: T.d(7, { grade: '1C', text: 'Regardless of dose, the last dose should be 7 days before the neuraxial procedure.' }) }]
       }
     },
     resume: {
-      std: { A: { text: 'Può essere ripreso subito dopo la puntura o la rimozione del catetere, purché non venga somministrata una dose di carico; se si somministra un carico, attendere 6 h dalla rimozione. ESAIC: dose successiva almeno 24 h dopo la procedura (2C).', grade: 'IIC' } }
+      std: { A: { text: 'It may be restarted immediately after needle placement or catheter removal, provided no loading dose is given; if a loading dose is administered, wait 6 hours after removal. ESAIC: the next dose should be given at least 24 hours after the procedure (2C).', grade: 'IIC' } }
     },
     catheter: {
-      std: 'I cateteri neurassiali e di plesso profondo non vanno mantenuti con il prasugrel, per la rapidità d’azione. [A, IIC]'
+      std: 'Neuraxial and deep plexus catheters should not be maintained with prasugrel because of its rapid onset of action. [A, IIC]'
     },
-    extra: ['Recupero della reattività piastrinica dopo sospensione: ≥ 50 % dei pazienti in 6ª giornata, ≥ 75 % in 7ª, ≥ 90 % in 9ª. [A]']
+    extra: ['Recovery of platelet reactivity after discontinuation: ≥50% of patients by day 6, ≥75% by day 7, and ≥90% by day 9. [A]']
   },
 
   {
     id: 'ticagrelor',
     label: 'Ticagrelor',
     brand: 'Brilique',
-    group: 'Antiaggregante — P2Y12 reversibile',
+    group: 'Antiplatelet — reversible P2Y12 inhibitor',
     renal: 'no',
     doses: [{ id: 'std', label: 'Dose standard', hint: '' }],
     deep: {
       std: {
-        A: [{ when: {}, r: T.d(5, { grade: '2C', text: 'L’intervallo raccomandato fra sospensione del ticagrelor e puntura è 5 giorni. Modificato rispetto alla 4ª edizione, che indicava 5–7 giorni.' }) }],
-        E: [{ when: {}, r: T.d(5, { grade: '1C', text: 'Indipendentemente dalla dose, l’ultima assunzione deve precedere di 5 giorni la procedura neurassiale.' }) }]
+        A: [{ when: {}, r: T.d(5, { grade: '2C', text: 'The recommended interval between discontinuing ticagrelor and needle placement is 5 days. This differs from the 4th edition, which indicated 5–7 days.' }) }],
+        E: [{ when: {}, r: T.d(5, { grade: '1C', text: 'Regardless of dose, the last dose should be 5 days before the neuraxial procedure.' }) }]
       }
     },
     resume: {
-      std: { A: { text: 'Può essere ripreso subito dopo la puntura o la rimozione del catetere, purché non venga somministrata una dose di carico; se si somministra un carico, attendere 6 h dalla rimozione. ESAIC: dose successiva almeno 24 h dopo la procedura (2C).', grade: 'IIC' } }
+      std: { A: { text: 'It may be restarted immediately after needle placement or catheter removal, provided no loading dose is given; if a loading dose is administered, wait 6 hours after removal. ESAIC: the next dose should be given at least 24 hours after the procedure (2C).', grade: 'IIC' } }
     },
     catheter: {
-      std: 'I cateteri neurassiali non vanno mantenuti con il ticagrelor, per la rapidità d’azione. [A, IIC]'
+      std: 'Neuraxial catheters should not be maintained with ticagrelor because of its rapid onset of action. [A, IIC]'
     },
-    extra: ['Dopo la sospensione la funzione piastrinica recupera del 70 % in 3 giorni e torna al basale in 5 giorni. [A]']
+    extra: ['After discontinuation, platelet function recovers by 70% in 3 days and returns to baseline in 5 days. [A]']
   },
 
   {
     id: 'cangrelor',
     label: 'Cangrelor',
     brand: 'Kengrexal',
-    group: 'Antiaggregante — P2Y12 e.v. reversibile',
+    group: 'Antiplatelet — reversible IV P2Y12 inhibitor',
     renal: 'no',
-    doses: [{ id: 'std', label: 'Infusione e.v.', hint: '30 µg/kg bolo + 4 µg/kg/min.' }],
+    doses: [{ id: 'std', label: 'Infusione IV', hint: '30 µg/kg bolo + 4 µg/kg/min.' }],
     deep: {
       std: {
-        A: [{ when: {}, r: T.h(3, { grade: 'IIC', text: 'Il rischio di sanguinamento in presenza di effetto residuo del cangrelor è ignoto. Sulla base dell’emivita di eliminazione, evitare la puntura per 3 h dopo la sospensione.' }) }],
+        A: [{ when: {}, r: T.h(3, { grade: 'IIC', text: 'The bleeding risk in the presence of residual cangrelor effect is unknown. Based on its elimination half-life, avoid needle placement for 3 hours after discontinuation.' }) }],
         E: []
       }
     },
     resume: {
-      std: { A: { text: 'La prima dose postoperatoria di cangrelor va somministrata 8 h dopo la rimozione del catetere neurassiale o di plesso profondo.', grade: 'IIC' } }
+      std: { A: { text: 'The first postoperative dose of cangrelor should be administered 8 hours after removal of the neuraxial or deep plexus catheter.', grade: 'IIC' } }
     },
-    catheter: { std: 'I cateteri vanno rimossi prima di reintrodurre il cangrelor nel postoperatorio. [A, IIC]' },
-    extra: ['Emivita plasmatica 3–6 min; recupero piastrinico dell’80 % a 60 min e del 90 % a 90 min. ESAIC non lo copre. [A]']
+    catheter: { std: 'Catheters should be removed before cangrelor is restarted postoperatively. [A, IIC]' },
+    extra: ['Plasma half-life 3–6 minutes; platelet recovery 80% at 60 minutes and 90% at 90 minutes. Not covered by ESAIC. [A]']
   },
 
   {
     id: 'cilostazol',
-    label: 'Cilostazolo',
+    label: 'Cilostazol',
     brand: 'Pletal',
-    group: 'Antiaggregante — inibitore PDE III',
+    group: 'Antiplatelet — PDE III inhibitor',
     renal: 'no',
     doses: [{ id: 'std', label: 'Dose standard', hint: '' }],
     deep: {
       std: {
-        A: [{ when: {}, r: T.d(2, { grade: 'IIC', text: 'Il rischio di sanguinamento in presenza di effetto residuo del cilostazolo è ignoto. Sulla base dell’emivita di eliminazione, evitare la puntura per 2 giorni dopo la sospensione.' }) }],
+        A: [{ when: {}, r: T.d(2, { grade: 'IIC', text: 'The bleeding risk in the presence of residual cilostazol effect is unknown. Based on its elimination half-life, avoid needle placement for 2 days after discontinuation.' }) }],
         E: []
       }
     },
     resume: {
-      std: { A: { text: 'La prima dose postoperatoria di cilostazolo va somministrata 6 h dopo la rimozione del catetere neurassiale o di plesso profondo.', grade: 'IIC' } }
+      std: { A: { text: 'The first postoperative dose of cilostazol should be administered 6 hours after removal of the neuraxial or deep plexus catheter.', grade: 'IIC' } }
     },
-    catheter: { std: 'I cateteri vanno rimossi prima di reintrodurre il cilostazolo nel postoperatorio. [A, IIC]' },
-    extra: ['Emivita 11 h, prolungata nell’insufficienza renale severa; emivita terminale del metabolita attivo 21 h. ESAIC non lo copre. [A]']
+    catheter: { std: 'Catheters should be removed before cilostazol is restarted postoperatively. [A, IIC]' },
+    extra: ['Half-life 11 hours, prolonged in severe renal impairment; terminal half-life of the active metabolite 21 hours. Not covered by ESAIC. [A]']
   },
 
   {
     id: 'gp2b3a',
-    label: 'Inibitori GP IIb/IIIa',
+    label: 'GP IIb/IIIa inhibitors',
     brand: 'Abciximab, eptifibatide, tirofiban',
-    group: 'Antiaggregante — antagonisti GP IIb/IIIa',
+    group: 'Antiplatelet — GP IIb/IIIa antagonists',
     renal: 'no',
     doses: [
       { id: 'abciximab', label: 'Abciximab (ReoPro)', hint: '' },
@@ -573,66 +573,66 @@ const DRUGS = [
     ],
     deep: {
       abciximab: {
-        A: [{ when: {}, r: T.range(24, 48, 'h', { grade: 'IC', gate: true, text: 'Il tempo di normalizzazione dell’aggregazione piastrinica dopo abciximab è 24–48 h. Evitare la puntura finché la funzione piastrinica non è recuperata. Cautela nel paziente in duplice terapia con possibile effetto residuo da FANS.' }) }],
+        A: [{ when: {}, r: T.range(24, 48, 'h', { grade: 'IC', gate: true, text: 'Platelet aggregation returns to normal 24–48 hours after abciximab. Avoid needle placement until platelet function has recovered. Use caution in patients receiving dual therapy with possible residual NSAID effect.' }) }],
         E: []
       },
       eptifibatide: {
-        A: [{ when: {}, r: T.range(4, 8, 'h', { grade: 'IC', gate: true, text: 'Il tempo di normalizzazione dell’aggregazione piastrinica dopo eptifibatide o tirofiban è 4–8 h. Evitare la puntura finché la funzione piastrinica non è recuperata.' }) }],
+        A: [{ when: {}, r: T.range(4, 8, 'h', { grade: 'IC', gate: true, text: 'Platelet aggregation returns to normal 4–8 hours after eptifibatide or tirofiban. Avoid needle placement until platelet function has recovered.' }) }],
         E: []
       }
     },
     resume: {
-      abciximab: { A: { text: 'Sono controindicati entro 4 settimane da un intervento. Se somministrati in emergenza dopo una tecnica neurassiale o di plesso profondo, limitare l’infusione a farmaci che minimizzano il blocco sensitivo-motorio e monitorare attentamente il paziente sul piano neurologico.', grade: 'IC' } },
-      eptifibatide: { A: { text: 'Sono controindicati entro 4 settimane da un intervento. Se somministrati in emergenza dopo una tecnica neurassiale o di plesso profondo, limitare l’infusione a farmaci che minimizzano il blocco sensitivo-motorio e monitorare attentamente il paziente sul piano neurologico.', grade: 'IC' } }
+      abciximab: { A: { text: 'These agents are contraindicated within 4 weeks of surgery. If administered in an emergency after a neuraxial or deep plexus technique, limit the infusion to drugs that minimize sensory and motor block and monitor the patient closely for neurological changes.', grade: 'IC' } },
+      eptifibatide: { A: { text: 'These agents are contraindicated within 4 weeks of surgery. If administered in an emergency after a neuraxial or deep plexus technique, limit the infusion to drugs that minimize sensory and motor block and monitor the patient closely for neurological changes.', grade: 'IC' } }
     },
     catheter: {
-      abciximab: 'Il timing di rimozione dipende dal rischio trombotico in atto, dalla necessità di proseguire la terapia antitrombotica e dal rischio emorragico durante gestione e rimozione. [A, IIC]',
-      eptifibatide: 'Il timing di rimozione dipende dal rischio trombotico in atto, dalla necessità di proseguire la terapia antitrombotica e dal rischio emorragico durante gestione e rimozione. [A, IIC]'
+      abciximab: 'The timing of removal depends on the current thrombotic risk, the need to continue antithrombotic therapy, and the bleeding risk during catheter management and removal. [A, IIC]',
+      eptifibatide: 'The timing of removal depends on the current thrombotic risk, the need to continue antithrombotic therapy, and the bleeding risk during catheter management and removal. [A, IIC]'
     },
-    extra: ['La trombocitopenia è un effetto collaterale noto. ESAIC non li copre nella ricerca sistematica. [A]']
+    extra: ['Thrombocytopenia is a known adverse effect. ESAIC did not include these agents in its systematic review. [A]']
   },
 
   /* ===================== Inibitori diretti della trombina parenterali ===================== */
   {
     id: 'dti-parenteral',
-    label: 'Inibitori parenterali della trombina',
-    brand: 'Argatroban, bivalirudina, desirudina',
-    group: 'Anticoagulante parenterale',
+    label: 'Inibitori parenterali of the trombina',
+    brand: 'Argatroban, bivalirudin, desirudin',
+    group: 'Parenteral anticoagulant',
     renal: 'no',
-    doses: [{ id: 'std', label: 'Qualsiasi regime', hint: 'Tipicamente pazienti con HIT che richiedono livelli terapeutici.' }],
+    doses: [{ id: 'std', label: 'any regime', hint: 'Typically used in patients with HIT who require therapeutic anticoagulation.' }],
     deep: {
       std: {
-        A: [{ when: {}, r: T.against({ grade: 'IIC', text: 'Nei pazienti che ricevono inibitori parenterali della trombina, ASRA sconsiglia le tecniche neurassiali. Non esiste antidoto e l’effetto antitrombinico non è reversibile farmacologicamente.' }) }],
-        E: [{ when: {}, r: T.against({ grade: '2C', escape: true, text: 'ESAIC non li include nella ricerca sistematica. In caso di indicazione urgente con catetere già in sede, gestione interdisciplinare con dosaggi di laboratorio e monitoraggio neurologico; il catetere può essere rimosso dopo aver sospeso i farmaci a breve durata d’azione per 4–5 emivite (es. argatroban 4 h).' }) }]
+        A: [{ when: {}, r: T.against({ grade: 'IIC', text: 'ASRA advises against neuraxial techniques in patients receiving parenteral thrombin inhibitors. There is no antidote, and the antithrombin effect cannot be reversed pharmacologically.' }) }],
+        E: [{ when: {}, r: T.against({ grade: '2C', escape: true, text: 'ESAIC did not include these agents in its systematic review. If urgently indicated while a catheter is already in place, use multidisciplinary management with laboratory assays and neurological monitoring; the catheter may be removed after short-acting drugs have been withheld for 4–5 half-lives (e.g. argatroban 4 hours).' }) }]
       }
     },
-    resume: { std: { A: { text: 'ASRA non fornisce raccomandazioni di ripresa: sconsiglia il blocco.', grade: '—' } } },
-    catheter: { std: 'ESAIC: rimozione dopo pausa di 4–5 emivite del farmaco a breve durata d’azione (argatroban ≈ 4 h). [E, 2C]' },
-    extra: ['L’effetto è monitorato con aPTT e persiste 1–3 h dopo somministrazione e.v. [A]']
+    resume: { std: { A: { text: 'ASRA does not provide restart recommendations because it advises against the block.', grade: '—' } } },
+    catheter: { std: 'ESAIC: remove the catheter after withholding the short-acting drug for 4–5 half-lives (argatroban ≈4 hours). [E, 2C]' },
+    extra: ['The effect is monitored with aPTT and persists for 1–3 hours after IV administration. [A]']
   },
 
-  /* ===================== Fibrinolitici / trombolitici ===================== */
+  /* ===================== Fibrinolytics / thrombolytics ===================== */
   {
     id: 'thrombolytic',
-    label: 'Fibrinolitici / trombolitici',
-    brand: 'Alteplase, tenecteplase, streptochinasi, urochinasi',
-    group: 'Trombolitico',
+    label: 'Fibrinolytics / thrombolytics',
+    brand: 'Alteplase, tenecteplase, streptokinase, urokinase',
+    group: 'Thrombolytic',
     renal: 'no',
-    gate: 'Documentazione della normalizzazione degli esami coagulativi, incluso il fibrinogeno.',
-    doses: [{ id: 'std', label: 'Qualsiasi regime', hint: '' }],
+    gate: 'Document normalization of coagulation tests, including fibrinogen.',
+    doses: [{ id: 'std', label: 'any regime', hint: '' }],
     deep: {
       std: {
-        A: [{ when: {}, r: T.h(48, { grade: 'IA', gate: true, text: 'Nei pazienti che hanno ricevuto fibrinolitici o trombolitici, ASRA raccomanda di non eseguire la puntura per almeno 48 h ed è suggerita la documentazione della normalizzazione degli esami coagulativi, incluso il fibrinogeno. Le linee guida originali sui trombolitici suggeriscono di evitare questi farmaci per 10 giorni dopo la puntura di vasi non comprimibili (grado IA).' }) }],
+        A: [{ when: {}, r: T.h(48, { grade: 'IA', gate: true, text: 'In patients who have received fibrinolytic or thrombolytic therapy, ASRA recommends avoiding needle placement for at least 48 hours and suggests documenting normalization of coagulation tests, including fibrinogen. Original thrombolytic guidelines suggest avoiding these drugs for 10 days after puncture of not-compressible vessels (grade IA).' }) }],
         E: []
       }
     },
     resume: {
-      std: { A: { text: 'Nei pazienti che hanno ricevuto un blocco neurassiale in prossimità della terapia fibrinolitica, monitoraggio neurologico frequente (es. ogni 2 h) per almeno 48 h dall’ultima dose. Se il blocco è associato a infusione peridurale continua, limitare l’infusione a farmaci che minimizzano il blocco sensitivo-motorio.', grade: 'IC' } }
+      std: { A: { text: 'In patients who received a neuraxial block close to fibrinolytic therapy, perform frequent neurological monitoring (e.g. every 2 hours) for at least 48 hours after the last dose. If the block is associated with a continuous epidural infusion, limit the infusion to drugs that minimize sensory and motor block.', grade: 'IC' } }
     },
     catheter: {
-      std: 'Non esiste una raccomandazione definitiva per la rimozione del catetere nel paziente che riceve fibrinolitici in modo imprevisto durante l’infusione peridurale. Si suggerisce di misurare il fibrinogeno (uno degli ultimi fattori a recuperare) per valutare l’effetto residuo e il timing di rimozione. Monitoraggio neurologico frequente per almeno 48 h dopo la rimozione. [A, IIC]'
+      std: 'There is no definitive recommendation for catheter removal in a patient who unexpectedly receives fibrinolytics during an epidural infusion. Measuring fibrinogen (one of the last factors to recover) is suggested to assess residual effect and removal timing. Perform frequent neurological monitoring for at least 48 hours after removal. [A, IIC]'
     },
-    extra: ['Fibrinogeno e plasminogeno sono massimamente depressi a 5 h e ancora significativamente depressi a 27 h dalla terapia. [A]']
+    extra: ['Fibrinogen and plasminogen are maximally depressed at 5 hours and remain significantly depressed 27 hours after therapy. [A]']
   }
 ];
 
@@ -642,23 +642,23 @@ const DRUGS = [
 const BLOCKS = {
   deep: {
     id: 'deep',
-    label: 'Neurassiale o nervoso profondo',
-    sub: 'Alto rischio emorragico',
-    examples: 'Spinale · peridurale · paravertebrale toracico e lombare · plesso lombare · compartimento dello psoas · infraclavicolare · plesso cervicale profondo · ganglio stellato · sciatico prossimale · simpatico lombare · sacrale · quadrato dei lombi · fascia transversalis · PENG',
-    note: 'ASRA: per i blocchi di plesso profondo o nervo periferico profondo si raccomanda di applicare le stesse regole del blocco neurassiale (grado IC).'
+    label: 'Neuraxial or deep peripheral nerve block',
+    sub: 'High bleeding risk',
+    examples: 'Spinal · epidural · thoracic and lumbar paravertebral · lumbar plexus · psoas compartment · infraclavicular · deep cervical plexus · stellate ganglion · proximal sciatic · lumbar sympathetic · sacral · quadratus lumborum · transversalis fascia · PENG',
+    note: 'ASRA: for deep plexus or deep peripheral nerve blocks, the same rules as for neuraxial blocks are recommended (grade IC).'
   },
   superficial: {
     id: 'superficial',
-    label: 'Nervoso superficiale',
-    sub: 'Basso rischio emorragico — sede comprimibile',
-    examples: 'Interscalenico · sopraclavicolare · ascellare · soprascapolare · femorale · triangolo femorale · canale degli adduttori · sciatico (subgluteo, popliteo) · fascia iliaca · ESP · serrato · intercostale · TAP · guaina dei retti · ilioinguinale · iliopogastrico · pudendo · peribulbare · sub-Tenon · plesso cervicale superficiale',
-    note: 'ESAIC: i blocchi superficiali possono essere eseguiti in presenza di anticoagulanti o antiaggreganti (R37, 1C); gli intervalli liberi da terapia non si applicano. ASRA è meno esplicita: per le tecniche di plesso o nervo periferico diverse da quelle profonde, suggerisce di decidere in base a comprimibilità della sede, vascolarizzazione e conseguenze di un eventuale sanguinamento (grado IIC).'
+    label: 'Superficial peripheral nerve block',
+    sub: 'Low bleeding risk — compressible site',
+    examples: 'Interscalene · supraclavicular · axillary · suprascapular · femoral · femoral triangle · adductor canal · sciatic (subgluteal, popliteal) · fascia iliaca · ESP · serratus · intercostal · TAP · rectus sheath · ilioinguinal · iliohypogastric · pudendal · peribulbar · sub-Tenon · superficial cervical plexus',
+    note: 'ESAIC: superficial blocks may be performed in patients receiving anticoagulants or antiplatelet agents (R37, 1C); drug-free intervals do not apply. ASRA is less explicit: for plexus or peripheral nerve techniques other than deep blocks, decisions should be based on site compressibility, vascularity, and the consequences of potential bleeding (grade IIC).'
   }
 };
 
 const SUPERFICIAL_ESAIC = {
-  zero: 'Nessun intervallo libero da terapia richiesto. Dose successiva al punto orario normalmente prescritto. Nessun test di laboratorio di routine (considerare un dosaggio specifico se si sospetta accumulo, es. insufficienza renale). [E, Tab. 4]',
-  range: 'Nessun intervallo libero da terapia richiesto, purché il valore sia entro o al di sotto del range terapeutico individuale del paziente. Per i DOAC i range terapeutici non sono ancora definiti. [E, Tab. 4]'
+  zero: 'No drug-free interval is required. Give the next dose at its normally scheduled time. No routine laboratory testing is required (consider a specific assay if accumulation is suspected, e.g. renal impairment). [E, Table 4]',
+  range: 'No drug-free interval is required, provided the value is within or below the patient\'s individual therapeutic range. Therapeutic ranges for DOACs have not yet been defined. [E, Table 4]'
 };
 
 /* Categoria ESAIC per i blocchi superficiali (Tab. 4) */
@@ -696,61 +696,61 @@ const SUPERFICIAL_CLASS = {
    ============================================================ */
 
 const BRIDGE = {
-  scope: 'Il bridging riguarda gli antagonisti della vitamina K. Nessuna delle due linee guida tratta il bridging pre-operatorio dei DOAC: la loro emivita breve rende l’interruzione già di per sé sufficiente. Se ti serve quella logica, serve una terza fonte.',
+  scope: 'Bridging applies to vitamin K antagonists. Neither guideline addresses preoperative bridging of DOACs: their short half-lives generally make interruption sufficient. A separate source is required for that approach.',
 
   /* soglie che definiscono le fasce — ASRA Tab. 3 */
   levels: {
-    high:     { label: 'Alto',     def: '> 10 %/anno di tromboembolismo arterioso, oppure > 10 %/mese di TEV' },
-    moderate: { label: 'Moderato', def: '4–10 %/anno di tromboembolismo arterioso, oppure 4–10 %/mese di TEV' },
-    low:      { label: 'Basso',    def: '< 4 %/anno di tromboembolismo arterioso, oppure < 2 %/mese di TEV' }
+    high:     { label: 'High',     def: '>10%/year risk of arterial thromboembolism, or >10%/month risk of VTE' },
+    moderate: { label: 'Moderate', def: '4–10%/year risk of arterial thromboembolism, or 4–10%/month risk of VTE' },
+    low:      { label: 'Low',    def: '<4%/year risk of arterial thromboembolism, or <2%/month risk of VTE' }
   },
 
-  strokeRF: 'FA · pregresso ictus/TIA (compreso l’ictus/TIA occorso durante una precedente interruzione dell’anticoagulante) · pregressa trombosi valvolare · cardiopatia reumatica · ipertensione · diabete · scompenso cardiaco · età ≥ 75 anni.',
-  cancerHigh: 'Pancreas · disordini mieloproliferativi · tumore cerebrale primitivo · stomaco · esofago.',
+  strokeRF: 'AF · previous stroke/TIA (including stroke/TIA during a previous interruption of anticoagulation) · previous valve thrombosis · rheumatic heart disease · hypertension · diabetes · heart failure · age ≥75 years.',
+  cancerHigh: 'Pancreas · myeloproliferative disorders · primary brain tumour · stomach · oesophagus.',
 
   indications: {
     valve: {
-      label: 'Protesi valvolare meccanica',
+      label: 'Mechanical heart valve',
       fields: [
-        { id: 'vtype', type: 'select', label: 'Tipo e posizione della protesi', options: [
-          ['avr', 'Aortica bileaflet'],
-          ['mvr', 'Mitralica meccanica'],
-          ['cage', 'Caged ball o tilting disc (aortica o mitralica)']
+        { id: 'vtype', type: 'select', label: 'Valve type and position', options: [
+          ['avr', 'Bileaflet aortic valve'],
+          ['mvr', 'Mechanical mitral valve'],
+          ['cage', 'Caged-ball or tilting-disc valve (aortic or mitral)']
         ]},
-        { id: 'vrf', type: 'check', label: 'Fattori di rischio maggiori per ictus', hintKey: 'strokeRF' },
-        { id: 'vstroke', type: 'check', label: 'Ictus o TIA negli ultimi 3 mesi' }
+        { id: 'vrf', type: 'check', label: 'Major stroke risk factors', hintKey: 'strokeRF' },
+        { id: 'vstroke', type: 'check', label: 'Stroke or TIA within the last 3 months' }
       ]
     },
     af: {
-      label: 'Fibrillazione atriale',
+      label: 'Atrial fibrillation',
       fields: [
         { id: 'chads', type: 'number', label: 'CHA₂DS₂-VASc', min: 0, max: 9,
-          hint: 'Equivalenze ASRA Tab. 3: CHA₂DS₂-VASc ≥ 7 ≈ CHADS₂ 5–6 (alto) · 5–6 ≈ CHADS₂ 3–4 (moderato) · 1–4 ≈ CHADS₂ 0–2 (basso).' },
-        { id: 'astroke', type: 'check', label: 'Ictus o TIA negli ultimi 3 mesi' },
-        { id: 'aprior', type: 'check', label: 'Pregresso ictus o TIA (in qualsiasi momento)' },
-        { id: 'arheum', type: 'check', label: 'Cardiopatia valvolare reumatica' }
+          hint: 'ASRA Table 3 equivalences: CHA₂DS₂-VASc ≥7 ≈ CHADS₂ 5–6 (high) · 5–6 ≈ CHADS₂ 3–4 (moderate) · 1–4 ≈ CHADS₂ 0–2 (low).' },
+        { id: 'astroke', type: 'check', label: 'Stroke or TIA within the last 3 months' },
+        { id: 'aprior', type: 'check', label: 'Previous stroke or TIA (at any time)' },
+        { id: 'arheum', type: 'check', label: 'Rheumatic valvular heart disease' }
       ]
     },
     vte: {
-      label: 'Tromboembolismo venoso',
+      label: 'Venous thromboembolism',
       fields: [
-        { id: 'when', type: 'select', label: 'Tempo dall’evento tromboembolico', options: [
-          ['m1', 'Meno di 1 mese'],
-          ['m3', '1–3 mesi'],
-          ['m12', '3–12 mesi'],
-          ['old', 'Più di 12 mesi']
+        { id: 'when', type: 'select', label: 'Time since thromboembolic event', options: [
+          ['m1', 'Less than 1 month'],
+          ['m3', '1–3 months'],
+          ['m12', '3–12 months'],
+          ['old', 'More than 12 months']
         ]},
-        { id: 'recur', type: 'check', label: 'TEV ricorrente' },
-        { id: 'thromb', type: 'select', label: 'Trombofilia', options: [
-          ['no', 'Assente'],
-          ['mild', 'Non severa (eterozigosi fattore V Leiden o protrombina G20210A)'],
-          ['severe', 'Severa (deficit di proteina C, proteina S o antitrombina; omozigosi FVL o G20210A; doppia eterozigosi; trombofilie multiple)']
+        { id: 'recur', type: 'check', label: 'Recurrent VTE' },
+        { id: 'thromb', type: 'select', label: 'Thrombophilia', options: [
+          ['no', 'Absent'],
+          ['mild', 'Non-severe (heterozygous factor V Leiden or prothrombin G20210A)'],
+          ['severe', 'Severe (protein C, protein S or antithrombin deficiency; homozygous factor V Leiden or prothrombin G20210A; double heterozygosity; multiple thrombophilias)']
         ]},
-        { id: 'apl', type: 'check', label: 'Anticorpi antifosfolipidi' },
-        { id: 'cancer', type: 'select', label: 'Neoplasia', options: [
-          ['no', 'Assente'],
-          ['recent', 'Attiva o anamnesi recente di neoplasia'],
-          ['high', 'Attiva, ad alto rischio di TEV']
+        { id: 'apl', type: 'check', label: 'Antiphospholipid antibodies' },
+        { id: 'cancer', type: 'select', label: 'Cancer', options: [
+          ['no', 'Absent'],
+          ['recent', 'Active cancer or recent history of cancer'],
+          ['high', 'Active cancer with high VTE risk']
         ], hintKey: 'cancerHigh' }
       ]
     }
@@ -759,75 +759,75 @@ const BRIDGE = {
   /* protocollo pre-operatorio, alto rischio — testo ASRA */
   protocol: {
     steps: [
-      { key: 'stop',  t: 'Ultima dose di warfarin', d: 'Scegliere prima la data della procedura, poi sospendere il warfarin 5 giorni prima.' },
-      { key: 'start', t: 'Inizio EBPM', d: 'L’enoxaparina 1 mg/kg ×2/die si inizia quando l’INR è sceso sotto il limite inferiore del range target. Non è un giorno fisso del calendario: è un evento guidato dall’INR.' },
-      { key: 'last',  t: 'Ultima dose di EBPM', d: 'La mattina del giorno precedente la procedura.' },
-      { key: 'block', t: 'Blocco', d: 'INR misurato e normalizzato secondo il laboratorio locale. Vale anche l’intervallo dell’EBPM a dose alta: almeno 24 h (ASRA, IC).' }
+      { key: 'stop',  t: 'Last warfarin dose', d: 'Select the procedure date first, then withhold warfarin 5 days beforehand.' },
+      { key: 'start', t: 'Start LMWH', d: 'Start enoxaparin 1 mg/kg twice daily when the INR falls below the lower limit of the target range. This is not a fixed calendar day; it is an INR-guided event.' },
+      { key: 'last',  t: 'Last LMWH dose', d: 'On the morning of the day before the procedure.' },
+      { key: 'block', t: 'Block', d: 'INR measured and normalized according to the local laboratory. The high-dose LMWH interval also applies: at least 24 hours (ASRA, IC).' }
     ],
-    prereq: 'Prima di usare l’EBPM verificare che ClCr ≥ 30 mL/min e piastrine ≥ 100 × 10⁹/L. Nell’insufficienza renale severa usare in alternativa ENF endovena.',
-    dose: 'Enoxaparina 1 mg/kg ×2/die.',
-    noBridge: 'Nei pazienti a rischio tromboembolico basso-moderato non è indicato alcun bridging eparinico, né prima né dopo la procedura. Il warfarin si sospende 5 giorni prima e si riprende dopo la procedura; nell’intervallo è indicata un’adeguata tromboprofilassi.',
-    accp: 'Le linee guida ACCP raccomandano contro il bridging eparinico nel rischio tromboembolico basso-moderato. Il bridging può essere usato nei pazienti ad alto rischio, definito come rischio di trombosi arteriosa > 10 %/anno o rischio di TEV > 10 %/mese.'
+    prereq: 'Before using LMWH, verify CrCl ≥ 30 mL/min and platelets ≥ 100 × 10⁹/L. In severe renal impairment, use IV UFH as an alternative.',
+    dose: 'Enoxaparin 1 mg/kg twice daily.',
+    noBridge: 'In patients at low-to-moderate thromboembolic risk, heparin bridging is not indicated before or after the procedure. Withhold warfarin 5 days before and restart after the procedure; appropriate thromboprophylaxis is indicated during the interval.',
+    accp: 'ACCP guidelines recommend against heparin bridging in patients at low-to-moderate thromboembolic risk. Bridging may be used in high-risk patients, defined as an arterial thromboembolism risk > 10%/year or a VTE risk > 10%/month.'
   },
 
   /* regole indicazione-specifiche sul bridging — testo ASRA */
   perIndication: {
     valve: {
-      avoid: 'Per le procedure a più alto rischio emorragico, nel paziente con protesi aortica meccanica bileaflet e nessun altro fattore di rischio il rischio tromboembolico è sufficientemente basso da poter evitare il bridging.',
-      reasonable: 'Nel paziente con protesi aortica meccanica e fattori di rischio tromboembolico associati, con protesi aortica meccanica di vecchia generazione, o con protesi mitralica meccanica, il bridging con EBPM è ragionevole quando il warfarin è stato sospeso e l’INR è subterapeutico.'
+      avoid: 'For procedures with the highest bleeding risk, thromboembolic risk is sufficiently low to avoid bridging in patients with a bileaflet mechanical aortic valve and no other risk factors.',
+      reasonable: 'In patients with a mechanical aortic valve plus thromboembolic risk factors, an older-generation mechanical aortic valve, or a mechanical mitral valve, LMWH bridging is reasonable when warfarin has been withheld and the INR is subtherapeutic.'
     },
     vte: {
-      consider: 'Nel paziente in warfarin per TEV il bridging con EBPM può essere considerato se l’evento trombotico si è verificato entro 3 mesi dalla procedura prevista, se è presente una neoplasia attiva, o se è documentata una trombofilia severa.'
+      consider: 'In patients taking warfarin for VTE, LMWH bridging may be considered if the thrombotic event occurred within 3 months of the planned procedures, active cancer is present, or severe thrombophilia is documented.'
     }
   },
 
   /* fase post-operatoria */
   post: {
     asra: {
-      restart: 'Al di fuori delle variabili sopra, il warfarin si sospende semplicemente 5 giorni prima della procedura e si riprende dopo. Nell’intervallo periprocedurale, prima della ripresa terapeutica del warfarin, è indicata un’adeguata tromboprofilassi per TVP.',
-      catheter: 'Le iniezioni neurassiali e la rimozione dei cateteri peridurali risultano sicure se eseguite entro 24 h dall’inizio del warfarin. Parvizi et al non hanno osservato ematomi spinali in oltre 12 000 pazienti con cateteri rimossi entro 24–48 h dall’inizio della terapia. Nessun ematoma spinale dopo rimozione 12–14 h dopo il warfarin, anche con INR 1,5–1,9. I cateteri vanno rimossi con INR < 1,5.',
+      restart: 'Outside the circumstances listed above, simply withhold warfarin 5 days before the procedure and restart it afterwards. Appropriate DVT thromboprophylaxis is indicated during the peri-procedural interval before therapeutic warfarin is resumed.',
+      catheter: 'Neuraxial injections and epidural catheter removal appear safe when performed within 24 hours of starting warfarin. Parvizi et al. observed no spinal haematomas in more than 12,000 patients whose catheters were removed within 24–48 hours of starting therapy. No spinal haematoma occurred after removal 12–14 hours after warfarin, even with INR 1.5–1.9. Catheters should be removed with INR <1.5.',
       grade: 'IIC / IA'
     },
     esaic: {
-      text: 'Dopo le procedure neurassiali la dose successiva di AVK va somministrata secondo le linee guida sulla tromboprofilassi postoperatoria o sull’anticoagulazione terapeutica (1C). In presenza di un catetere neurassiale in sede, la dose successiva di AVK va somministrata solo dopo la sua rimozione (1C). Nel frattempo si può usare una dose bassa di EBPM mentre il catetere resta in sede (2C).',
+      text: 'After neuraxial procedures, the next VKA dose should follow postoperative thromboprophylaxis or therapeutic anticoagulation guidelines (1C). If a neuraxial catheter is in place, the next VKA dose should be given only after its removal (1C). Low-dose LMWH may be used while the catheter remains in place (2C).',
       grade: '1C / 2C',
-      rec: 'Raccomandazione 1 — Delphi: Consensus 9/12'
+      rec: 'Recommendation 1 — Delphi: Consensus 9/12'
     },
-    divergence: 'ASRA considera sicura la rimozione del catetere entro 24 h dall’inizio del warfarin e la documenta su oltre 12 000 pazienti. ESAIC prescrive l’opposto: nessuna dose di AVK finché il catetere è in sede (1C). Non è una sfumatura, è una contraddizione operativa: o riprendi il warfarin con il catetere dentro, o no.',
-    lmwhResume: 'Ripresa dell’EBPM a dose alta: 24 h dopo chirurgia non ad alto rischio emorragico, 48–72 h dopo chirurgia ad alto rischio emorragico. Il catetere va rimosso 4 h prima della prima dose postoperatoria, e la prima dose postoperatoria va data almeno 24 h dopo la puntura o il posizionamento del catetere — vale l’intervallo più lungo. [ASRA, IC]',
-    gap: 'Nessuna delle due fonti specifica la durata dell’overlap EBPM–AVK fino al raggiungimento dell’INR terapeutico. La regola classica (sovrapposizione ≥ 5 giorni e INR ≥ 2 per 2 giorni consecutivi) viene da ACCP e non è in questi documenti: non la codifico.'
+    divergence: 'ASRA considers catheter removal within 24 hours of starting warfarin safe, supported by data from more than 12,000 patients. ESAIC recommends the opposite: no VKA dose while the catheter remains in place (1C). This is an operational contradiction, not a nuance: either warfarin is restarted with the catheter in place or it is not.',
+    lmwhResume: 'Restart high-dose LMWH: 24 hours after surgery that is not at high bleeding risk, and 48–72 hours after high-bleeding-risk surgery. Remove the catheter 4 hours before the first postoperative dose, and give that dose at least 24 hours after needle placement or catheter insertion — use whichever interval is longer. [ASRA, IC]',
+    gap: 'Neither source specifies the duration of LMWH–VKA overlap until the therapeutic INR is reached. The classic rule (overlap ≥ 5 days and INR ≥ 2 for 2 consecutive days) comes from ACCP, not these documents, and is not encoded here.'
   }
 };
 
 
 /* ---- Ponte antiaggregante — ESAIC R17, R20, R21 + farmacologia ASRA ---- */
 BRIDGE.dapt = {
-  scenario: 'Scenario ESAIC R20: catetere neurassiale o di nervo profondo già in sede, e il paziente ha bisogno con urgenza di una doppia antiaggregazione — tipicamente una sindrome coronarica acuta o uno stent nel postoperatorio. Il catetere non si può rimuovere sotto DAPT, e la DAPT non si può rimandare.',
-  interdisc: 'Se è necessaria la somministrazione urgente di combinazioni di antitrombotici quando un catetere neurassiale è già in sede, è suggerita una gestione interdisciplinare, insieme a dosaggi di laboratorio dei farmaci e monitoraggio neurologico dopo le procedure neurassiali. [E, R20, 2C]',
-  strategy: 'In caso di trattamento combinato antiaggregante e anticoagulante, il catetere neurassiale può essere rimosso dopo aver ridotto la dose dell’anticoagulante o dopo aver sostituito l’antiaggregante con un antiaggregante a breve durata d’azione (per esempio tirofiban, eptifibatide, cangrelor). [E, R20, 2C]',
-  aspirin: 'Mantenere o ridurre l’aspirina alla dose bassa (per esempio 100 mg) e sostituire il secondo antiaggregante con il tirofiban o il cangrelor a breve durata d’azione come ponte.',
-  loading: 'Con dosi di carico di aspirina e clopidogrel, il catetere neurassiale può essere rimosso immediatamente, prima che il clopidogrel raggiunga il pieno effetto. [E, R20, 2C]',
-  next: 'Riguardo al catetere neurassiale in sede, la dose successiva di inibitore del P2Y12 va somministrata solo dopo la sua rimozione. [E, R17, 2C]',
-  nextDose: 'Dopo le procedure neurassiali la dose successiva di inibitore del P2Y12 può essere somministrata senza ritardo (clopidogrel 75 mg), con un minimo di 24 h (prasugrel, ticagrelor) o un minimo di 2 giorni (clopidogrel 300 mg). [E, R17, 2C]',
+  scenario: 'ESAIC R20 scenario: a neuraxial or deep nerve catheter is already in place, and the patient urgently requires dual antiplatelet therapy (DAPT), typically for acute coronary syndrome or a postoperative stent. The catheter cannot be removed while the patient is on DAPT, and DAPT cannot be delayed.',
+  interdisc: 'If urgent administration of combined antithrombotic agents is required while a neuraxial catheter is already in place, multidisciplinary management is suggested, together with drug laboratory assays and neurological monitoring after neuraxial procedures. [E, R20, 2C]',
+  strategy: 'With combined antiplatelet and anticoagulant treatment, the neuraxial catheter may be removed after reducing the anticoagulant dose or replacing the antiplatelet agent with a short-acting antiplatelet agent (e.g. tirofiban, eptifibatide or cangrelor). [E, R20, 2C]',
+  aspirin: 'Maintain or reduce aspirin to a low dose (e.g. 100 mg) and replace the second antiplatelet agent with the short-acting agent tirofiban or cangrelor as a bridge.',
+  loading: 'After aspirin and clopidogrel loading doses, the neuraxial catheter may be removed immediately, before clopidogrel reaches its full effect. [E, R20, 2C]',
+  next: 'With a neuraxial catheter in place, the next dose of a P2Y12 inhibitor should be administered only after catheter removal. [E, R17, 2C]',
+  nextDose: 'After neuraxial procedures, the next P2Y12 inhibitor dose may be given without delay (clopidogrel 75 mg), after a minimum of 24 hours (prasugrel, ticagrelor), or after a minimum of 2 days (clopidogrel 300 mg). [E, R17, 2C]',
 
   agents: {
-    tirofiban:  { label: 'Tirofiban',  stop: 8, src: 'E', text: 'Il tirofiban può essere sospeso 8 h prima della rimozione del catetere. [E, R20]',
-                  cross: 'ASRA non dà un intervallo per il ponte, ma colloca la normalizzazione dell’aggregazione piastrinica dopo eptifibatide o tirofiban a 4–8 h. Le 8 h di ESAIC coincidono con l’estremo superiore: le due fonti concordano.' },
-    cangrelor:  { label: 'Cangrelor',  stop: 3, src: 'E', text: 'Il cangrelor può essere sospeso 3 h prima della rimozione del catetere. [E, R20]',
-                  cross: 'ASRA indipendentemente arriva a 3 h per il cangrelor prima della puntura, sulla base dell’emivita di eliminazione (3–6 min; recupero piastrinico 80 % a 60 min, 90 % a 90 min). Le due fonti concordano.' }
+    tirofiban:  { label: 'Tirofiban',  stop: 8, src: 'E', text: 'Tirofiban may be discontinued 8 hours before catheter removal. [E, R20]',
+                  cross: 'ASRA does not specify a bridging interval, but places normalization of platelet aggregation after eptifibatide or tirofiban at 4–8 hours. ESAIC\'s 8 hours matches the upper end of this range; the two sources agree.' },
+    cangrelor:  { label: 'Cangrelor',  stop: 3, src: 'E', text: 'Cangrelor may be discontinued 3 hours before catheter removal. [E, R20]',
+                  cross: 'ASRA independently arrives at 3 hours for cangrelor before needle placement, based on its elimination half-life (3–6 minutes; platelet recovery 80% at 60 minutes and 90% at 90 minutes). The two sources agree.' }
   },
 
   anticoag: {
-    none: { label: 'Nessuno', stop: null },
-    ufh:  { label: 'ENF a dose bassa', stop: 4,  text: 'ENF a dose bassa: pausa di 4 h prima della rimozione del catetere. [E]' },
-    lmwh: { label: 'EBPM a dose bassa', stop: 12, text: 'EBPM a dose bassa: pausa di 12 h prima della rimozione del catetere. [E]' }
+    none: { label: 'None', stop: null },
+    ufh:  { label: 'Low-dose UFH', stop: 4,  text: 'Low-dose UFH: withhold for 4 hours before catheter removal. [E]' },
+    lmwh: { label: 'Low-dose LMWH', stop: 12, text: 'Low-dose LMWH: withhold for 12 hours before catheter removal. [E]' }
   },
 
   /* interazione recettoriale cangrelor / P2Y12 orali — testo ASRA */
   cangrelorInteraction: {
-    blocked: 'Clopidogrel e prasugrel <b>non funzionano</b> durante l’infusione di cangrelor: il loro metabolita non riesce a legare il recettore mentre è occupato dal cangrelor. Vanno quindi somministrati <b>subito dopo</b> la sospensione del cangrelor. [A]',
-    ok: 'Il ticagrelor ha un sito di legame distinto da quello del cangrelor: può essere somministrato <b>durante</b> l’infusione o subito dopo. [A]',
-    restart: 'La prima dose postoperatoria di cangrelor va somministrata 8 h dopo la rimozione del catetere neurassiale o di plesso profondo. [A, IIC]'
+    blocked: 'Clopidogrel and prasugrel <b>do not work</b> during cangrelor infusion: their active metabolites cannot bind to the receptor while it is occupied by cangrelor. They should therefore be administered <b>immediately after</b> cangrelor is discontinued. [A]',
+    ok: 'Ticagrelor has a binding site distinct from that of cangrelor: it may be administered <b>during</b> the infusion or immediately afterwards. [A]',
+    restart: 'The first postoperative dose of cangrelor should be administered 8 hours after removal of the neuraxial or deep plexus catheter. [A, IIC]'
   },
 
   p2y12: {
@@ -836,8 +836,8 @@ BRIDGE.dapt = {
     ticagrelor:  { label: 'Ticagrelor',  blockedByCangrelor: false }
   },
 
-  monitor: 'Le misurazioni della funzione piastrinica e plasmatica andrebbero considerate prima delle procedure neurassiali, profonde o superficiali. Test specifici della funzione piastrinica nel range normale del laboratorio locale possono essere considerati come obiettivo per le procedure neurassiali o di nervo profondo. [E, R30, 2C]',
-  gap: 'Il ponte antiaggregante è tutto di grado 2C — il livello più debole. Non esistono studi che lo confrontino con l’alternativa (lasciare il catetere in sede sotto DAPT, o rimuoverlo sotto DAPT). ESAIC lo propone come gestione ragionevole di uno scenario in cui ogni opzione è cattiva, non come pratica dimostrata.'
+  monitor: 'Platelet and plasma function measurements should be considered before neuraxial, deep or superficial procedures. Specific platelet-function tests within the local laboratory\'s normal range may be considered as a target before neuraxial or deep nerve procedures. [E, R30, 2C]',
+  gap: 'The antiplatelet bridging recommendations are all grade 2C — the weakest level. No studies compare bridging with the alternatives (leaving the catheter in place during DAPT or removing it during DAPT). ESAIC proposes this as a reasonable approach to a scenario in which every option carries risk, not as an established practice.'
 };
 
 globalThis.INTERVALLO_RULES = { META, DRUGS, BLOCKS, SUPERFICIAL_CLASS, SUPERFICIAL_ESAIC, BRIDGE };

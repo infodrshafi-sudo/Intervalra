@@ -589,3 +589,56 @@ details.more[open] > summary{border-bottom:1px solid var(--rule-soft)}
 .chk div{flex:1}
 .chk label{margin:0;font-size:13.5px;font-weight:500;color:var(--ink);cursor:pointer}
 .chk .hint{margin-top:3px}
+
+
+/* Intervalra English — refreshed mobile-first visual layer */
+:root{
+  --paper:#f2f7f7; --card:#ffffff; --ink:#102a33; --ink-2:#425d66;
+  --ink-3:#71868c; --rule:#d7e4e5; --rule-soft:#e8eff0;
+  --clear:#087e70; --clear-bg:#e2f4ef; --wait:#9a5a00; --wait-bg:#fff2dc;
+  --stop:#b4233c; --stop-bg:#ffeaed; --steel:#176b78; --steel-bg:#e5f2f4;
+  --r:14px; --pad:18px;
+}
+body{background:linear-gradient(180deg,#eaf4f4 0,#f5f8f8 230px,#f5f8f8 100%);font-size:15px}
+.wrap{max-width:760px;padding:0 16px}
+.masthead{background:linear-gradient(125deg,#102f39,#145a62 70%,#167b78);padding:24px 0 22px;margin-bottom:16px;border-bottom:4px solid #69c4ae}
+.masthead h1{font-size:clamp(24px,5vw,32px);font-weight:700;letter-spacing:-.04em}
+.masthead .sub{font-family:var(--sans);font-size:11px;letter-spacing:.04em;text-transform:none;color:#c5dddd;line-height:1.6}
+.masthead .sub b{color:#fff}
+.edition{display:inline-block;vertical-align:middle;margin-left:8px;padding:4px 7px;border:1px solid #79b9b2;border-radius:999px;font:600 9px var(--sans);letter-spacing:.12em;color:#bdece0}
+.panel,.warn,.verdict,.guide .src,.more,.diverge{border-radius:var(--r);box-shadow:0 5px 18px rgba(16,42,51,.045)}
+.panel{border:1px solid #dce8e8;padding:20px;margin-bottom:14px}
+.panel>h2{font-family:var(--sans);font-size:12px;letter-spacing:.09em;color:#52717a;border-bottom-color:#e6eeee}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.tabs button{border:1px solid #d4e4e3;border-radius:12px;background:#fff;padding:13px 10px;color:#31535b;font-weight:700}
+.tabs button.on{background:#0e5961;border-color:#0e5961;color:#fff;box-shadow:0 5px 12px rgba(14,89,97,.16)}
+.tabs button span{display:block;font-size:10px;font-weight:500;opacity:.8;margin-top:4px}
+select,input{border-radius:10px;border-color:#cbdcdd;background:#fbfdfd;min-height:48px}
+.seg label{border-radius:10px;padding:11px 12px}
+.seg input:checked+label{background:#0e5961;border-color:#0e5961}
+.hint{font-size:12px;line-height:1.55}
+.warn{background:#fff8eb;border:1px solid #f0dfbf;border-left:4px solid #d49b36;padding:18px;margin:16px 0;color:#594622}
+.warn h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.warn p{font-size:13px;line-height:1.6;margin:8px 0}
+.verdict{overflow:hidden;border-radius:16px}
+.v-head{padding:22px}
+.v-state{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.v-num{font-size:clamp(30px,7vw,44px);font-weight:700;letter-spacing:-.045em}
+.v-line{line-height:1.65}
+.v-gate,.v-flag,.diverge{border-radius:10px}
+.guide{gap:12px}
+.guide .src{border:1px solid #dce8e8;overflow:hidden}
+.src-head{padding:12px 14px;background:#f6fafa}
+.src-body{padding:14px}
+.more{border:1px solid #dce8e8;background:#fff;margin:12px 0}
+.more summary{padding:14px 16px;font-weight:700;color:#20545d}
+.more-body{padding:0 16px 16px}
+.colophon{font-size:10px;color:#819398;line-height:1.6;padding:8px 2px}
+button,select,input{touch-action:manipulation}
+@media(max-width:420px){
+ .wrap{padding:0 11px}
+ .panel{padding:15px}
+ .masthead{padding:19px 0}
+ .seg>div{flex-basis:calc(50% - 6px)}
+ .tabs button{font-size:13px}
+}
