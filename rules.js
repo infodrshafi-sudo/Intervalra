@@ -15,8 +15,8 @@
    ============================================================ */
 
 const META = {
-  version: '1.2.0-en',
-  built: '2026-07-17',
+  version: '1.3.0-en',
+  built: '2026-11-27',
   sources: {
     A: {
       short: 'ASRA PM, 5th ed.',
@@ -724,11 +724,15 @@ const BRIDGE = {
     af: {
       label: 'Atrial fibrillation',
       fields: [
-        { id: 'chads', type: 'number', label: 'CHA₂DS₂-VASc', min: 0, max: 9,
-          hint: 'ASRA Table 3 equivalences: CHA₂DS₂-VASc ≥7 ≈ CHADS₂ 5–6 (high) · 5–6 ≈ CHADS₂ 3–4 (moderate) · 1–4 ≈ CHADS₂ 0–2 (low).' },
-        { id: 'astroke', type: 'check', label: 'Stroke or TIA within the last 3 months' },
-        { id: 'aprior', type: 'check', label: 'Previous stroke or TIA (at any time)' },
-        { id: 'arheum', type: 'check', label: 'Rheumatic valvular heart disease' }
+        { id: 'chads', type: 'score', label: 'CHA₂DS₂-VASc',
+          hint: 'Calculated automatically from age and sex in Patient details plus the risk factors below. The score feeds the existing ASRA Table 3 risk screen; it does not independently decide whether to bridge. ASRA Table 3 equivalences: CHA₂DS₂-VASc ≥7 ≈ CHADS₂ 5–6 (high) · 5–6 ≈ CHADS₂ 3–4 (moderate) · 1–4 ≈ CHADS₂ 0–2 (low).' },
+        { id: 'af_hf', type: 'check', label: 'Congestive heart failure or left ventricular dysfunction (1 point)' },
+        { id: 'af_htn', type: 'check', label: 'Hypertension (1 point)' },
+        { id: 'af_dm', type: 'check', label: 'Diabetes mellitus (1 point)' },
+        { id: 'aprior', type: 'check', label: 'Previous stroke, TIA or systemic thromboembolism (2 points)' },
+        { id: 'af_vascular', type: 'check', label: 'Vascular disease: prior myocardial infarction, peripheral arterial disease or aortic plaque (1 point)' },
+        { id: 'astroke', type: 'check', label: 'Stroke or TIA within the last 3 months (high-risk feature; included in the 2-point stroke history)' },
+        { id: 'arheum', type: 'check', label: 'Rheumatic valvular heart disease (high-risk feature; not part of CHA₂DS₂-VASc)' }
       ]
     },
     vte: {

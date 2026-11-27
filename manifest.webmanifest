@@ -1,7 +1,7 @@
 {
   "name": "Intervalra – English",
   "short_name": "Intervalra",
-  "description": "Clinical reference for antithrombotic management before neuraxial and peripheral regional anaesthesia. ASRA PM 5th edition 2025 and ESAIC/ESRA 2022.",
+  "description": "Mobile-first clinical reference for antithrombotic management and CHA₂DS₂-VASc risk scoring in the AF bridging pathway. ASRA PM 5th edition 2025 and ESAIC/ESRA 2022.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

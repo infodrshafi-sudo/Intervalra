@@ -171,5 +171,40 @@ T('TEV alto: "si puo" vs "considerare" = accordo', DIV('vte',vte('m1')), 'concor
 T('TEV vecchio + antifosfolipidi: generica si, specifica no', DIV('vte',vte('old',{apl:true})), 'DIVERGE');
 T('FA: nessuna regola specifica',               DIV('af',af(7)), 'n/d');
 
+
+console.log('\n— CHA₂DS₂-VASc automatic calculator —');
+const SCORE = (age, sex, factors={}) => {
+  const r = globalThis.INTERVALLO_ENGINE.computeCHA2DS2VASc(age, sex, factors);
+  return r ? r.score : null;
+};
+T('CHA₂DS₂-VASc male <65, no risk factors', SCORE(54,'M'), 0);
+T('CHA₂DS₂-VASc female <65, sex category', SCORE(54,'F'), 1);
+T('CHA₂DS₂-VASc age 65–74 male', SCORE(70,'M'), 1);
+T('CHA₂DS₂-VASc age ≥75 male', SCORE(80,'M'), 2);
+T('CHA₂DS₂-VASc heart failure + hypertension + diabetes', SCORE(60,'M',{af_hf:true,af_htn:true,af_dm:true}), 3);
+T('CHA₂DS₂-VASc previous stroke counts 2 points', SCORE(60,'M',{aprior:true}), 2);
+T('CHA₂DS₂-VASc recent stroke included once', SCORE(60,'M',{astroke:true}), 2);
+T('CHA₂DS₂-VASc vascular disease', SCORE(60,'M',{af_vascular:true}), 1);
+T('CHA₂DS₂-VASc maximum female score', SCORE(80,'F',{af_hf:true,af_htn:true,af_dm:true,aprior:true,af_vascular:true}), 9);
+T('CHA₂DS₂-VASc missing age', SCORE(null,'M'), null);
+T('CHA₂DS₂-VASc missing sex', SCORE(60,null), null);
+
+
+console.log('\n— CHA₂DS₂-VASc → existing ASRA Table 3 screen —');
+const AUTO_RISK = (age, sex, factors={}) => {
+  const c = globalThis.INTERVALLO_ENGINE.computeCHA2DS2VASc(age, sex, factors);
+  if (!c) return 'MISSING';
+  const r = globalThis.INTERVALLO_ENGINE.assessRisk('af', Object.assign({}, factors, {
+    chads: c.score,
+    aprior: !!factors.aprior
+  }));
+  return r.gap ? 'GAP' : r.missing ? 'MISSING' : r.level;
+};
+T('automatic score 7 maps to high', AUTO_RISK(75,'M',{aprior:true,af_hf:true,af_htn:true,af_dm:true}), 'high');
+T('automatic score 6 maps to moderate', AUTO_RISK(70,'M',{aprior:true,af_hf:true,af_htn:true,af_dm:true}), 'moderate');
+T('automatic score 1 maps to low without prior stroke', AUTO_RISK(70,'M'), 'low');
+T('recent stroke remains high-risk override', AUTO_RISK(60,'M',{astroke:true}), 'high');
+T('prior stroke with score 1–4 remains unclassified by existing table', AUTO_RISK(60,'M',{aprior:true}), 'GAP');
+
 console.log(`\nTOTALE: ${pass} passati, ${fail} falliti\n`);
 process.exit(fail?1:0);

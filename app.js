@@ -23,6 +23,54 @@ function ibwDevine(sex, hCm) {
   return (sex === 'F' ? 45.5 : 50) + 2.3 * over;
 }
 
+/* ============================================================
+   CHA2DS2-VASc — atrial fibrillation risk score
+   Age and sex are read from the Patient details section.
+   The calculator is kept separate from the ASRA bridging
+   risk-category mapping below.
+   ============================================================ */
+function computeCHA2DS2VASc(age, sex, factors) {
+  if (age === null || age === undefined || age === '' || !Number.isFinite(Number(age)) ||
+      (sex !== 'M' && sex !== 'F')) return null;
+
+  var agePoints = Number(age) >= 75 ? 2 : Number(age) >= 65 ? 1 : 0;
+  var priorStroke = !!(factors.aprior || factors.astroke);
+  var components = [
+    { key: 'age', label: Number(age) >= 75 ? 'Age ≥75 years' : Number(age) >= 65 ? 'Age 65–74 years' : 'Age <65 years', points: agePoints, active: agePoints > 0 },
+    { key: 'hf', label: 'Heart failure / left ventricular dysfunction', points: factors.af_hf ? 1 : 0, active: !!factors.af_hf },
+    { key: 'htn', label: 'Hypertension', points: factors.af_htn ? 1 : 0, active: !!factors.af_htn },
+    { key: 'dm', label: 'Diabetes mellitus', points: factors.af_dm ? 1 : 0, active: !!factors.af_dm },
+    { key: 'stroke', label: 'Previous stroke, TIA or systemic thromboembolism', points: priorStroke ? 2 : 0, active: priorStroke },
+    { key: 'vascular', label: 'Vascular disease', points: factors.af_vascular ? 1 : 0, active: !!factors.af_vascular },
+    { key: 'sex', label: sex === 'F' ? 'Female sex category' : 'Male sex category', points: sex === 'F' ? 1 : 0, active: sex === 'F' }
+  ];
+  return {
+    score: components.reduce(function (sum, item) { return sum + item.points; }, 0),
+    components: components,
+    agePoints: agePoints,
+    sexPoints: sex === 'F' ? 1 : 0
+  };
+}
+
+function renderAfScore(result) {
+  var box = $('#afScoreSummary');
+  if (!box) return;
+  if (!result) {
+    box.innerHTML = '<div class="af-score-empty"><b>Score not yet available</b><span>Enter the patient\'s age and select sex in Patient details below. The score will update automatically.</span></div>';
+    return;
+  }
+  var active = result.components.filter(function (item) { return item.active; });
+  var breakdown = active.length
+    ? active.map(function (item) {
+        return '<span class="af-score-chip">' + esc(item.label) + ' <b>+' + item.points + '</b></span>';
+      }).join('')
+    : '<span class="af-score-none">No additional points selected.</span>';
+  box.innerHTML =
+    '<div class="af-score-top"><div><span class="af-score-kicker">Calculated CHA₂DS₂-VASc</span><strong>' + result.score + '</strong><small>/ 9 points</small></div>' +
+    '<span class="af-score-auto">AUTO-CALCULATED</span></div>' +
+    '<div class="af-score-breakdown">' + breakdown + '</div>';
+}
+
 function computeCrCl({ age, sex, weight, height, cr, unit }) {
   if (!age || !sex || !weight || !cr) return null;
   const scr = unit === 'umol' ? cr / 88.4 : cr;
@@ -510,7 +558,11 @@ function buildIndFields() {
   BRIDGE.indications[state.ind].fields.forEach(function (f) {
     var hint = f.hintKey ? BRIDGE[f.hintKey] : f.hint;
     var w = el('div');
-    if (f.type === 'check') {
+    if (f.type === 'score') {
+      w.className = 'af-score-field';
+      w.innerHTML = '<div class="af-score-summary" id="afScoreSummary" aria-live="polite"><div class="af-score-empty"><b>Score not yet available</b><span>Enter the patient\'s age and select sex in Patient details below. The score will update automatically.</span></div></div>' +
+        (hint ? '<p class="hint">' + esc(hint) + '</p>' : '');
+    } else if (f.type === 'check') {
       w.className = 'chk';
       w.innerHTML = '<input type="checkbox" id="iv-' + f.id + '" ' + (state.iv[f.id] ? 'checked' : '') + '>' +
         '<div><label for="iv-' + f.id + '">' + esc(f.label) + '</label>' +
@@ -527,6 +579,7 @@ function buildIndFields() {
         (hint ? '<p class="hint">' + esc(hint) + '</p>' : '');
     }
     box.appendChild(w);
+    if (f.type === 'score') return;
     var input = w.querySelector('#iv-' + f.id);
     if (f.type === 'select' && state.iv[f.id] === undefined) state.iv[f.id] = f.options[0][0];
     input.addEventListener(f.type === 'check' ? 'change' : 'input', function () {
@@ -547,11 +600,18 @@ function atHour(d, h) { var x = new Date(d.getTime()); x.setHours(h, 0, 0, 0); r
 function renderVka() {
   var out = $('#out');
   var v = state.iv, ind = state.ind;
-  var res = assessRisk(ind, v);
+  var pt = readPatient();
+  var scoreResult = ind === 'af' ? computeCHA2DS2VASc(pt.age, pt.sex, v) : null;
+  if (ind === 'af') renderAfScore(scoreResult);
+  var riskValues = Object.assign({}, v);
+  if (ind === 'af') {
+    riskValues.chads = scoreResult ? scoreResult.score : null;
+    riskValues.aprior = !!v.aprior;
+  }
+  var res = assessRisk(ind, riskValues);
   var pv = $('#procDate').value;
   var proc = pv ? new Date(pv) : null;
   if (proc && isNaN(proc.getTime())) proc = null;
-  var pt = readPatient();
   var crcl = renderCrCl(pt, true);
   $('#panelPt').hidden = false;
   $('#panelPt').querySelector('h2').textContent = 'Patient — weight is required for LMWH dosing and CrCl for the prerequisite assessment';
@@ -869,6 +929,6 @@ if (typeof document !== 'undefined' && document.querySelector('#segBlock')) {
 }
 
 /* Motore esposto per i test (node test.cjs) */
-globalThis.INTERVALLO_ENGINE = { evaluate, label, hoursOf, computeCrCl, ibwDevine, fmtDur, assessRisk, bridgeDecision };
+globalThis.INTERVALLO_ENGINE = { evaluate, label, hoursOf, computeCrCl, ibwDevine, fmtDur, assessRisk, bridgeDecision, computeCHA2DS2VASc };
 
 })();

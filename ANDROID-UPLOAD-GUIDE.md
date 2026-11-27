@@ -19,9 +19,21 @@ The ZIP contains the project files directly inside `Intervalra-main/`. GitHub's 
 - Updated the PWA theme and cache version so the browser loads the new interface.
 
 ## What did not change
-- `rules.js` guideline data, thresholds, intervals, dose categories and recommendation grades.
-- The calculation logic in `app.js` (only user-facing language fragments were corrected).
-- Clinical decision pathways.
+- All existing drug-specific withholding intervals, renal thresholds, dose categories and guideline recommendation grades.
+- The existing ASRA Table 3 bridging risk thresholds and indication-specific decision pathways.
+- Existing renal function and timing calculations. A separate CHA₂DS₂-VASc scoring function was added for the atrial-fibrillation pathway.
 
 ## Verification
-Run `node test.cjs` or `node test.mjs` in a Node.js environment. The test suite checks 105 assertions. Clinical recommendations still require review against the original guideline and local protocol before professional use.
+Run `node test.cjs` or `node test.mjs` in a Node.js environment. The test suite checks 121 assertions. Clinical recommendations still require review against the original guideline and local protocol before professional use.
+
+
+## CHA₂DS₂-VASc calculator update
+- In Bridging → Atrial fibrillation, CHA₂DS₂-VASc is now calculated automatically.
+- Age and sex are read from Patient details below.
+- Select heart failure/LV dysfunction, hypertension, diabetes, prior stroke/TIA/systemic embolism and vascular disease as applicable.
+- Recent stroke/TIA remains a separate high-risk flag and is counted only once in the score.
+- Rheumatic valvular disease remains a separate high-risk flag, not a CHA₂DS₂-VASc component.
+
+- CHA₂DS₂-VASc scoring: age 65–74 = 1; age ≥75 = 2; female sex category = 1; heart failure/LV dysfunction = 1; hypertension = 1; diabetes = 1; prior stroke/TIA/systemic thromboembolism = 2; vascular disease = 1.
+- Age and sex are taken from the Patient details section. If either is missing, the score is not displayed as a calculated number.
+- Recent stroke/TIA is counted once in the score and remains a separate high-risk override in the existing ASRA risk screen.
