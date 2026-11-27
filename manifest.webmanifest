@@ -1,13 +1,13 @@
 {
   "name": "Intervalra – English",
   "short_name": "Intervalra",
-  "description": "Mobile-first clinical reference for antithrombotic management and CHA₂DS₂-VASc risk scoring in the AF bridging pathway. ASRA PM 5th edition 2025 and ESAIC/ESRA 2022.",
+  "description": "Intervalra – English. Mobile-first regional anaesthesia and anticoagulation reference with drug-free interval, bridging and CHA₂DS₂-VASc calculation.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f3f8f8",
-  "theme_color": "#123f46",
+  "background_color": "#fffaf5",
+  "theme_color": "#fffaf5",
   "lang": "en",
   "categories": [
     "medical",

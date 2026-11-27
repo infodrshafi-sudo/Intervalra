@@ -37,3 +37,7 @@ Run `node test.cjs` or `node test.mjs` in a Node.js environment. The test suite 
 - CHA₂DS₂-VASc scoring: age 65–74 = 1; age ≥75 = 2; female sex category = 1; heart failure/LV dysfunction = 1; hypertension = 1; diabetes = 1; prior stroke/TIA/systemic thromboembolism = 2; vascular disease = 1.
 - Age and sex are taken from the Patient details section. If either is missing, the score is not displayed as a calculated number.
 - Recent stroke/TIA is counted once in the score and remains a separate high-risk override in the existing ASRA risk screen.
+
+
+## Purple / ivory theme update
+This release updates the visual design to a warm ivory and purple palette with rounded cards, input fields and navigation. It also updates the PWA theme colour, app icon and service-worker cache version. No clinical calculations or recommendation rules were changed in this visual-only update.

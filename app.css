@@ -710,3 +710,285 @@ details.more[open] > summary::after { content: "−"; }
 }
 .af-score-empty b { color: var(--brand-strong); font-size: 13px; }
 .af-score-empty span { color: var(--ink-3); }
+
+
+/* ============================================================
+   Intervalra – warm ivory / purple visual theme
+   Inspired by the user's RiverShore OT Planner reference.
+   Presentation-only overrides; no clinical logic is changed.
+   ============================================================ */
+:root {
+  --page: #fffaf5;
+  --surface: #ffffff;
+  --surface-soft: #fcf9ff;
+  --ink: #302c38;
+  --ink-2: #514b5b;
+  --ink-3: #817b88;
+  --line: #e6e0e9;
+  --line-soft: #f0ebf2;
+  --brand: #68469a;
+  --brand-strong: #5b3b8d;
+  --brand-soft: #f0e9fa;
+  --clear: #287d68;
+  --clear-bg: #eaf5ef;
+  --wait: #95631d;
+  --wait-bg: #fff4df;
+  --stop: #b13b50;
+  --stop-bg: #fff0f1;
+  --info: #5e548a;
+  --info-bg: #f2effa;
+  --radius: 25px;
+  --radius-sm: 16px;
+  --pad: 19px;
+  --shadow: 0 3px 14px rgba(55, 39, 69, .045);
+}
+
+html {
+  scroll-padding-top: 92px;
+  background: var(--page);
+}
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -.008em;
+}
+.wrap {
+  width: min(100% - 28px, 760px);
+}
+
+/* Quiet, product-like brand header: no oversized gradient */
+.masthead {
+  padding: calc(19px + env(safe-area-inset-top)) 0 17px;
+  margin-bottom: 10px;
+  color: var(--ink);
+  background: var(--page);
+  border-bottom: 0;
+}
+.masthead h1 {
+  gap: 8px;
+  color: var(--ink);
+  font-size: clamp(24px, 6.6vw, 30px);
+  font-weight: 750;
+  letter-spacing: -.055em;
+}
+.edition {
+  min-height: 23px;
+  padding: 5px 9px;
+  border: 1px solid #e2d6f0;
+  border-radius: 999px;
+  color: var(--brand-strong);
+  background: #f2ebfb;
+  font-size: 8px;
+  letter-spacing: .09em;
+}
+.masthead .sub {
+  margin-top: 5px;
+  color: var(--ink-3);
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.masthead .sub b { color: var(--ink-2); }
+
+/* Rounded segmented top navigation */
+.tabs {
+  gap: 9px;
+  padding: 7px 0 12px;
+  margin-bottom: 13px;
+  background: rgba(255, 250, 245, .96);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.tabs button {
+  min-height: 68px;
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 23px;
+  color: var(--ink-2);
+  background: #fff;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+.tabs button span {
+  color: var(--ink-3);
+  font-size: 10px;
+  font-weight: 500;
+}
+.tabs button.on {
+  color: #fff;
+  background: var(--brand);
+  border-color: var(--brand);
+  box-shadow: 0 4px 10px rgba(91, 59, 141, .12);
+}
+.tabs button.on span { color: #eee6f8; }
+
+/* Calm white cards, consistent roundness */
+.panel {
+  padding: var(--pad);
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: 0 2px 10px rgba(55, 39, 69, .025);
+}
+.panel > h2 {
+  padding-bottom: 11px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line-soft);
+  color: #776d80;
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+label, .lbl {
+  color: var(--ink-2);
+  font-weight: 650;
+}
+select, input:not([type="radio"]):not([type="checkbox"]) {
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid #ded8e3;
+  border-radius: 16px;
+  color: var(--ink);
+  background: #fffefd;
+  box-shadow: none;
+}
+select:focus-visible, input:focus-visible, button:focus-visible,
+.seg input:focus-visible + label, .more summary:focus-visible {
+  outline: 3px solid rgba(104, 70, 154, .20);
+  border-color: var(--brand);
+}
+.hint { color: #89828f; }
+
+/* Option tiles */
+.seg { gap: 9px; }
+.seg label {
+  min-height: 54px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  color: var(--ink-2);
+  background: #fff;
+  box-shadow: none;
+  font-size: 13px;
+}
+.seg input:checked + label {
+  border-color: var(--brand);
+  color: #fff;
+  background: var(--brand);
+  box-shadow: 0 3px 9px rgba(91, 59, 141, .12);
+}
+.seg input:checked + label .s { color: #eee6f8; }
+
+/* Patient renal estimate */
+.crcl {
+  border: 1px solid #e0d8ef;
+  border-left: 4px solid var(--brand);
+  border-radius: 16px;
+  color: var(--ink-2);
+  background: #f7f3fc;
+}
+.crcl .v { color: var(--brand-strong); }
+.crcl .m { color: #776d80; }
+
+/* Result cards keep clinically meaningful status colours */
+.verdict {
+  border-radius: 25px;
+  box-shadow: 0 3px 14px rgba(55, 39, 69, .045);
+}
+.v-head { padding: 21px 20px 18px; }
+.v-num { color: var(--ink); }
+.v-gate {
+  border-left-color: var(--info);
+  border-radius: 15px;
+  color: #51496f;
+  background: var(--info-bg);
+}
+.v-gate b { color: var(--info); }
+.v-flag, .diverge {
+  border-radius: 15px;
+}
+
+/* Guideline cards and expandable details */
+.src {
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  box-shadow: 0 2px 9px rgba(55, 39, 69, .025);
+}
+.src-head {
+  border-bottom-color: var(--line-soft);
+  background: #faf7fc;
+}
+.src-name { color: #776d80; }
+.src-val { color: var(--brand-strong); }
+details.more {
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  box-shadow: 0 2px 9px rgba(55, 39, 69, .025);
+}
+details.more > summary {
+  color: var(--ink-2);
+  background: #fff;
+}
+details.more > summary::after { color: var(--brand); }
+
+/* Bridging timeline and selection controls */
+.tl::before { background: #e8e1ee; }
+.tl-dot { border-color: #aa9abf; }
+.tl-step.key .tl-dot { border-color: var(--brand); background: var(--brand); }
+.tl-step.key .tl-when { color: var(--brand-strong); }
+.tl-tag {
+  color: var(--brand-strong);
+  background: #f0e9fa;
+}
+.chk input { accent-color: var(--brand); }
+.chk { border-bottom-color: var(--line-soft); }
+
+/* Warning remains noticeable but visually softer */
+.warn {
+  border: 1px solid #f0dfbd;
+  border-left: 4px solid #c28a35;
+  border-radius: 19px;
+  color: #69532f;
+  background: #fff8eb;
+  box-shadow: none;
+}
+.warn h2 { color: #8a641f; }
+
+/* Auto-score card follows the purple theme */
+.af-score-summary {
+  border-color: #e3d9f0;
+  border-radius: 18px;
+  background: #faf7fd;
+}
+.af-score-top strong { color: var(--brand-strong); }
+.af-score-auto {
+  border-color: #e1d5ef;
+  color: var(--brand-strong);
+  background: #f0e9fa;
+}
+.af-score-breakdown { border-top-color: #ebe3f2; }
+.af-score-chip {
+  border-color: #e8e0ef;
+  border-radius: 10px;
+  color: var(--ink-2);
+}
+.af-score-chip b { color: var(--brand-strong); }
+.af-score-empty b { color: var(--brand-strong); }
+
+/* Empty states and footer */
+.empty {
+  border-color: var(--line);
+  border-radius: 20px;
+  color: var(--ink-3);
+  background: #fff;
+}
+.colophon { color: #938b98; }
+
+@media (max-width: 390px) {
+  .wrap { width: min(100% - 22px, 760px); }
+  :root { --pad: 16px; }
+  .tabs button { min-height: 65px; padding: 10px 11px; border-radius: 20px; }
+  .panel { border-radius: 23px; }
+  select, input:not([type="radio"]):not([type="checkbox"]) { border-radius: 15px; }
+}

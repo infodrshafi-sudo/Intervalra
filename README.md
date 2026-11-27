@@ -79,3 +79,7 @@ The English release retains the original clinical rule values and calculation pa
 In the atrial-fibrillation bridging pathway, the score is calculated automatically using age and sex from Patient details, plus selectable risk factors: heart failure/LV dysfunction (1), hypertension (1), diabetes (1), previous stroke/TIA/systemic thromboembolism (2), and vascular disease (1). Female sex category adds 1; age 65–74 adds 1; age ≥75 adds 2. A recent stroke/TIA is also treated as a prior stroke for the score and remains a separate high-risk feature in the ASRA Table 3 screen. Rheumatic valvular heart disease remains a separate high-risk feature and is not included in CHA₂DS₂-VASc.
 
 The calculator is a data-entry aid. The ASRA Table 3 mapping and bridging decision logic are unchanged. Verify the scoring convention and patient-specific classification against the primary guideline and local protocol.
+
+
+## Visual theme (v1.5)
+The mobile interface uses a warm ivory background, restrained purple primary colour, white rounded cards, subtle borders and pastel score/result panels. The visual changes are presentation-only. Clinical rules and scoring logic are not changed in this theme release.
