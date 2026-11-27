@@ -1,13 +1,13 @@
 {
-  "name": "Intervalra – English | Regional Anaesthesia & Anticoagulation",
+  "name": "Intervalra – English",
   "short_name": "Intervalra",
   "description": "Clinical reference for antithrombotic management before neuraxial and peripheral regional anaesthesia. ASRA PM 5th edition 2025 and ESAIC/ESRA 2022.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f2f7f7",
-  "theme_color": "#0e2932",
+  "background_color": "#f3f8f8",
+  "theme_color": "#123f46",
   "lang": "en",
   "categories": [
     "medical",

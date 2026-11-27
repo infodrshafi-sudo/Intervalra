@@ -13,6 +13,10 @@ All calculations run locally in the browser. Patient data is not transmitted or 
 
 No guideline text is reproduced verbatim. The application presents paraphrased summaries and factual data (thresholds, intervals and recommendation grades), with source citations and DOI references.
 
+## Mobile-first interface
+
+The interface is designed phone-first for Android: large touch targets, responsive two-column patient fields where space allows, sticky section navigation, readable result cards, accessible live result announcements, and safe-area spacing. Tablet and desktop layouts expand progressively. The interface stylesheet is presentation-only; `rules.js` and the calculation paths in `app.js` retain the original clinical logic.
+
 ## Preserved design decisions
 
 - ASRA is the primary source for the countdown; ESAIC/ESRA is displayed alongside it. Differences are flagged rather than silently reconciled.

@@ -35,9 +35,9 @@ function computeCrCl({ age, sex, weight, height, cr, unit }) {
     if (bmi >= 30 && weight > ibw) {
       w = ibw + 0.4 * (weight - ibw);
       adjusted = true;
-      basis = 'adjusted body weight ' + w.toFixed(1) + ' kg — Devine IBW ' + ibw.toFixed(1) + ' kg + 0,4 × excess weight · BMI ' + bmi.toFixed(1);
+      basis = 'adjusted body weight ' + w.toFixed(1) + ' kg — Devine IBW ' + ibw.toFixed(1) + ' kg + 0.4 × excess weight · BMI ' + bmi.toFixed(1);
     } else if (weight < ibw) {
-      basis = 'actual body weight — inferiore all’IBW (' + ibw.toFixed(1) + ' kg) · BMI ' + bmi.toFixed(1);
+      basis = 'actual body weight — below IBW (' + ibw.toFixed(1) + ' kg) · BMI ' + bmi.toFixed(1);
     } else {
       basis = 'actual body weight · BMI ' + bmi.toFixed(1);
     }
@@ -253,7 +253,7 @@ function renderInterval() {
         '<span class="src-val">' + (cls === 'zero' ? '0 h' : 'range therapeutic') + '</span></div>' +
         '<div class="src-body"><p>' + esc(SUPERFICIAL_ESAIC[cls]) + '<span class="grade">1C / 2C</span></p>' +
         '<div class="cite">' + esc(META.sources.E.full) + ' · doi:' + esc(META.sources.E.doi) + '</div></div></div>' +
-        '<div class="src"><div class="src-head"><span class="src-name">ASRA PM · 5ª ed. 2025</span>' +
+        '<div class="src"><div class="src-head"><span class="src-name">ASRA PM · 5th ed. 2025</span>' +
         '<span class="src-val">case by case</span></div>' +
         '<div class="src-body"><p>For plexus or peripheral nerve techniques other than deep blocks, ASRA suggests basing the decision to perform the block and manage or remove a catheter on site compressibility, vascularity and the consequences of potential bleeding. not fissa intervals.<span class="grade">IIC</span></p>' +
         '<div class="cite">' + esc(META.sources.A.full) + ' · doi:' + esc(META.sources.A.doi) + '</div></div></div>' +
@@ -319,7 +319,7 @@ function renderInterval() {
       head = '<div class="v-state">A laboratory value is required, not a waiting period</div>' +
         '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">Assay</div>' +
         '<div class="v-line">' + esc(rA.text) + '</div>';
-      gate = '<div class="v-gate"><b>Soglia.</b> ' + esc(d.assay || d.gate || '') + '</div>';
+      gate = '<div class="v-gate"><b>Threshold.</b> ' + esc(d.assay || d.gate || '') + '</div>';
     } else if (st.k === 'zero') {
       head = '<div class="v-state">No interval required</div>' +
         '<div class="v-num">0<u>h</u></div>' +
@@ -338,23 +338,23 @@ function renderInterval() {
       if (st.k === 'wait') {
         head = '<div class="v-state">Wait</div>' +
           '<div class="v-num">' + esc(fmtDur(st.remain)) + '</div>' +
-          '<div class="v-line">Block may be performed from <b class="mono">' + esc(fmtWhen(st.target)) + '</b>. Required interval <b>' + esc(label(rA)) + '</b>, trascorse <b>' + esc(fmtDur(st.elapsed)) + '</b>.</div>';
+          '<div class="v-line">Block may be performed from <b class="mono">' + esc(fmtWhen(st.target)) + '</b>. Required interval <b>' + esc(label(rA)) + '</b>; elapsed <b>' + esc(fmtDur(st.elapsed)) + '</b>.</div>';
       } else if (st.k === 'gate') {
         head = '<div class="v-state">Time elapsed — laboratory value still required</div>' +
           '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">Test required</div>' +
-          '<div class="v-line">Trascorse <b>' + esc(fmtDur(st.elapsed)) + '</b>: the interval of <b>' + esc(label(rA)) + '</b> has elapsed. Time alone is not sufficient.</div>';
-        gate = '<div class="v-gate"><b>Condizione da soddisfare.</b> ' + esc(d.gate || '') + '</div>';
+          '<div class="v-line">Elapsed <b>' + esc(fmtDur(st.elapsed)) + '</b>: the interval of <b>' + esc(label(rA)) + '</b> has elapsed. Time alone is not sufficient.</div>';
+        gate = '<div class="v-gate"><b>Condition to meet.</b> ' + esc(d.gate || '') + '</div>';
       } else {
         head = '<div class="v-state">Interval completed</div>' +
           '<div class="v-num">' + esc(fmtDur(st.elapsed)) + '</div>' +
-          '<div class="v-line">Elapsed since the last administration. The required interval is <b>' + esc(label(rA)) + '</b>, raggiunto <b class="mono">' + esc(fmtWhen(st.target)) + '</b>.</div>';
+          '<div class="v-line">Elapsed since the last administration. The required interval is <b>' + esc(label(rA)) + '</b>; reached <b class="mono">' + esc(fmtWhen(st.target)) + '</b>.</div>';
       }
 
       bar = '<div class="bar-zone"><div class="bar"><div class="fill" style="width:' + pct.toFixed(1) + '%"></div>' +
         (tick !== null && tick < 100 ? '<div style="position:absolute;top:0;bottom:0;left:' + tick.toFixed(1) + '%;width:2px;background:#fff"></div>' : '') +
         '</div><div class="bar-ends">' +
         '<div>Last dose<b>' + esc(fmtWhen(lastDose)) + '</b></div>' +
-        '<div>Soglia<b>' + esc(fmtWhen(st.target)) + '</b></div></div>' +
+        '<div>Threshold<b>' + esc(fmtWhen(st.target)) + '</b></div></div>' +
         (tick !== null && tick < 100 ? '<p class="hint" style="margin-top:8px">The marker indicates the lower end of the range (' + esc(label(rA)) + '). The app calculates using the <b>upper</b> end of the range: this is the more conservative choice, consistent with ASRA\'s bleeding-avoidance approach.</p>' : '') +
         '</div>';
     }
@@ -393,7 +393,7 @@ function renderInterval() {
 
   out.innerHTML =
     '<div class="verdict ' + cls + '"><div class="v-head">' + head + '</div>' + bar + gate + flag + '</div>' +
-    '<div class="guide">' + srcCard('ASRA PM · 5ª ed. 2025', evA, 'A') + srcCard('ESAIC/ESRA · 2022', evE, 'E') + '</div>' +
+    '<div class="guide">' + srcCard('ASRA PM · 5th ed. 2025', evA, 'A') + srcCard('ESAIC/ESRA · 2022', evE, 'E') + '</div>' +
 
     '<details class="more"><summary>After the block</summary><div class="more-body">' +
       (resume ? '<h3>Resumption of therapy</h3><p>' + esc(resume.text) + (resume.grade && resume.grade !== '—' ? ' <span class="grade">' + esc(resume.grade) + '</span>' : '') + '</p>' : '') +
@@ -424,7 +424,7 @@ function renderInterval() {
 
 
 /* ============================================================
-   8. Bridging — stratificazione del risk (ASRA Tab. 3)
+   8. Bridging — stratificazione del risk (ASRA Table 3)
    ============================================================ */
 var RANK = { low: 1, moderate: 2, high: 3 };
 
@@ -560,10 +560,10 @@ function renderVka() {
   if (res.missing || res.gap) {
     out.innerHTML =
       '<div class="verdict is-lab"><div class="v-head">' +
-        '<div class="v-state">' + (res.gap ? 'Fuori dalla tabella' : 'Missing information') + '</div>' +
+        '<div class="v-state">' + (res.gap ? 'Outside the table' : 'Missing information') + '</div>' +
         '<div class="v-num" style="font-size:30px;letter-spacing:-.02em">' + (res.gap ? 'Not classified' : 'Cannot calculate') + '</div>' +
         '<div class="v-line">' + esc(res.gap || ('Enter ' + res.missing + ' to stratify thromboembolic risk.')) + '</div>' +
-      '</div>' + (res.gap ? '<div class="v-gate"><b>Cosa fare.</b> The authors describe Table 3 risk stratification as an empirical starting point to be combined with clinical judgement. Clinical judgement is essential here: assess the case with the cardiologist or haematologist.</div>' : '') +
+      '</div>' + (res.gap ? '<div class="v-gate"><b>What to do.</b> The authors describe Table 3 risk stratification as an empirical starting point to be combined with clinical judgement. Clinical judgement is essential here: assess the case with the cardiologist or haematologist.</div>' : '') +
       '</div>';
     stopTick(); return;
   }
@@ -644,13 +644,13 @@ function renderVka() {
     '<div class="verdict ' + cls + '"><div class="v-head">' + head + '</div>' + tl + flag + '</div>' +
 
     '<div class="guide">' +
-      '<div class="src"><div class="src-head"><span class="src-name">ASRA PM · 5ª ed., Tab. 3</span>' +
+      '<div class="src"><div class="src-head"><span class="src-name">ASRA PM · 5th ed., Table 3</span>' +
       '<span class="src-val">risk ' + esc(BRIDGE.levels[level].label.toLowerCase()) + '</span></div><div class="src-body">' +
       '<p>' + esc(BRIDGE.protocol.accp) + (dec.specificText ? ' ' + esc(dec.specificText) : '') + '</p>' +
       '<div class="cite">' + esc(META.sources.A.full) + ' · doi:' + esc(META.sources.A.doi) + '<br>Table 3 adapted from Douketis et al.</div></div></div>' +
-      (ind === 'valve' || ind === 'af' ? '<div class="src"><div class="src-head"><span class="src-name">Major stroke risk factors</span><span class="src-val">nota † Tab. 3</span></div>' +
+      (ind === 'valve' || ind === 'af' ? '<div class="src"><div class="src-head"><span class="src-name">Major stroke risk factors</span><span class="src-val">Note † Table 3</span></div>' +
         '<div class="src-body"><p>' + esc(BRIDGE.strokeRF) + '</p></div></div>' : '') +
-      (ind === 'vte' ? '<div class="src"><div class="src-head"><span class="src-name">Cancer with high VTE risk</span><span class="src-val">nota ‡ Tab. 3</span></div>' +
+      (ind === 'vte' ? '<div class="src"><div class="src-head"><span class="src-name">Cancer with high VTE risk</span><span class="src-val">Note ‡ Table 3</span></div>' +
         '<div class="src-body"><p>' + esc(BRIDGE.cancerHigh) + '</p></div></div>' : '') +
     '</div>' +
 
@@ -660,7 +660,7 @@ function renderVka() {
       '<h3>ESAIC/ESRA <span class="grade">' + esc(BRIDGE.post.esaic.grade) + '</span></h3>' +
       '<p>' + esc(BRIDGE.post.esaic.text) + '</p>' +
       '<p style="font-family:var(--mono);font-size:11px;color:var(--ink-3)">' + esc(BRIDGE.post.esaic.rec) + '</p>' +
-      '<h3>Ripresa dell’LMWH therapeutic</h3><p>' + esc(BRIDGE.post.lmwhResume) + '</p>' +
+      '<h3>Therapeutic LMWH restart</h3><p>' + esc(BRIDGE.post.lmwhResume) + '</p>' +
     '</div></details>' +
 
     '<div class="diverge"><b>The contradiction, clearly stated.</b> ' + esc(BRIDGE.post.divergence) + '</div>' +

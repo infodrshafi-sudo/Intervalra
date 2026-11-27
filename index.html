@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Intervalra – English | Regional Anaesthesia & Anticoagulation</title>
 <meta name="description" content="Clinical decision-support reference for antithrombotic management before neuraxial and peripheral regional anaesthesia. ASRA PM 5th edition 2025 and ESAIC/ESRA 2022.">
-<meta name="theme-color" content="#0e2932">
+<meta name="theme-color" content="#123f46">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Intervalra">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -30,7 +32,7 @@
 
 <main class="wrap">
 
-  <nav class="tabs" id="tabs" role="tablist">
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Application sections">
     <button type="button" role="tab" data-view="interval" class="on" aria-selected="true">Drug-free interval<span>When can I perform the block?</span></button>
     <button type="button" role="tab" data-view="bridge" aria-selected="false">Bridging<span>Is bridging indicated?</span></button>
   </nav>
@@ -43,7 +45,7 @@
 
     <div class="field">
       <span class="lbl">Block type</span>
-      <div class="seg" id="segBlock"></div>
+      <div class="seg" id="segBlock" role="radiogroup" aria-label="Block type"></div>
       <p class="hint" id="blockEx"></p>
     </div>
   </section>
@@ -59,7 +61,7 @@
 
     <div class="field">
       <span class="lbl">Dose category</span>
-      <div class="seg" id="segDose"></div>
+      <div class="seg" id="segDose" role="radiogroup" aria-label="Dose category"></div>
       <p class="hint" id="doseHint"></p>
     </div>
 
@@ -137,7 +139,7 @@
       </div>
       <div>
         <span class="lbl">Sex</span>
-        <div class="seg" id="segSex">
+        <div class="seg" id="segSex" role="radiogroup" aria-label="Sex">
           <div><input type="radio" name="sex" id="sexM" value="M"><label for="sexM">Male</label></div>
           <div><input type="radio" name="sex" id="sexF" value="F"><label for="sexF">Female</label></div>
         </div>
@@ -173,7 +175,7 @@
   </section>
 
   <!-- ---------------- RESULT ---------------- -->
-  <div id="out"></div>
+  <div id="out" aria-live="polite" aria-atomic="false"></div>
 
   <!-- ---------------- SAFETY NOTICE ---------------- -->
   <section class="warn">

@@ -1,6 +1,6 @@
 /* Service worker: app shell cache for offline use.
    Update CACHE whenever the guideline data changes. */
-const CACHE = 'intervalra-english-v1.2.0';
+const CACHE = 'intervalra-english-mobile-v1.3.0';
 const SHELL = ['./', './index.html', './app.css', './app.js', './rules.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {
